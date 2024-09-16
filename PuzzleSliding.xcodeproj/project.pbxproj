@@ -1,0 +1,587 @@
+// !$*UTF8*$!
+{
+	archiveVersion = 1;
+	classes = {
+	};
+	objectVersion = 56;
+	objects = {
+
+/* Begin PBXBuildFile section */
+		A3DB3FB52C97D7A50069D1F1 /* PuzzleSlidingApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = A3DB3FB42C97D7A50069D1F1 /* PuzzleSlidingApp.swift */; };
+		A3DB3FB72C97D7A50069D1F1 /* ContentView.swift in Sources */ = {isa = PBXBuildFile; fileRef = A3DB3FB62C97D7A50069D1F1 /* ContentView.swift */; };
+		A3DB3FB92C97D7A70069D1F1 /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = A3DB3FB82C97D7A70069D1F1 /* Assets.xcassets */; };
+		A3DB3FBC2C97D7A70069D1F1 /* Preview Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = A3DB3FBB2C97D7A70069D1F1 /* Preview Assets.xcassets */; };
+		A3DB3FC62C97D7A70069D1F1 /* PuzzleSlidingTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = A3DB3FC52C97D7A70069D1F1 /* PuzzleSlidingTests.swift */; };
+		A3DB3FD02C97D7A70069D1F1 /* PuzzleSlidingUITests.swift in Sources */ = {isa = PBXBuildFile; fileRef = A3DB3FCF2C97D7A70069D1F1 /* PuzzleSlidingUITests.swift */; };
+		A3DB3FD22C97D7A70069D1F1 /* PuzzleSlidingUITestsLaunchTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = A3DB3FD12C97D7A70069D1F1 /* PuzzleSlidingUITestsLaunchTests.swift */; };
+/* End PBXBuildFile section */
+
+/* Begin PBXContainerItemProxy section */
+		A3DB3FC22C97D7A70069D1F1 /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = A3DB3FA92C97D7A50069D1F1 /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = A3DB3FB02C97D7A50069D1F1;
+			remoteInfo = PuzzleSliding;
+		};
+		A3DB3FCC2C97D7A70069D1F1 /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = A3DB3FA92C97D7A50069D1F1 /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = A3DB3FB02C97D7A50069D1F1;
+			remoteInfo = PuzzleSliding;
+		};
+/* End PBXContainerItemProxy section */
+
+/* Begin PBXFileReference section */
+		A3DB3FB12C97D7A50069D1F1 /* PuzzleSliding.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = PuzzleSliding.app; sourceTree = BUILT_PRODUCTS_DIR; };
+		A3DB3FB42C97D7A50069D1F1 /* PuzzleSlidingApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PuzzleSlidingApp.swift; sourceTree = "<group>"; };
+		A3DB3FB62C97D7A50069D1F1 /* ContentView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ContentView.swift; sourceTree = "<group>"; };
+		A3DB3FB82C97D7A70069D1F1 /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
+		A3DB3FBB2C97D7A70069D1F1 /* Preview Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = "Preview Assets.xcassets"; sourceTree = "<group>"; };
+		A3DB3FC12C97D7A70069D1F1 /* PuzzleSlidingTests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = PuzzleSlidingTests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
+		A3DB3FC52C97D7A70069D1F1 /* PuzzleSlidingTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PuzzleSlidingTests.swift; sourceTree = "<group>"; };
+		A3DB3FCB2C97D7A70069D1F1 /* PuzzleSlidingUITests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = PuzzleSlidingUITests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
+		A3DB3FCF2C97D7A70069D1F1 /* PuzzleSlidingUITests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PuzzleSlidingUITests.swift; sourceTree = "<group>"; };
+		A3DB3FD12C97D7A70069D1F1 /* PuzzleSlidingUITestsLaunchTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PuzzleSlidingUITestsLaunchTests.swift; sourceTree = "<group>"; };
+/* End PBXFileReference section */
+
+/* Begin PBXFrameworksBuildPhase section */
+		A3DB3FAE2C97D7A50069D1F1 /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		A3DB3FBE2C97D7A70069D1F1 /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		A3DB3FC82C97D7A70069D1F1 /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXFrameworksBuildPhase section */
+
+/* Begin PBXGroup section */
+		A3DB3FA82C97D7A50069D1F1 = {
+			isa = PBXGroup;
+			children = (
+				A3DB3FB32C97D7A50069D1F1 /* PuzzleSliding */,
+				A3DB3FC42C97D7A70069D1F1 /* PuzzleSlidingTests */,
+				A3DB3FCE2C97D7A70069D1F1 /* PuzzleSlidingUITests */,
+				A3DB3FB22C97D7A50069D1F1 /* Products */,
+			);
+			sourceTree = "<group>";
+		};
+		A3DB3FB22C97D7A50069D1F1 /* Products */ = {
+			isa = PBXGroup;
+			children = (
+				A3DB3FB12C97D7A50069D1F1 /* PuzzleSliding.app */,
+				A3DB3FC12C97D7A70069D1F1 /* PuzzleSlidingTests.xctest */,
+				A3DB3FCB2C97D7A70069D1F1 /* PuzzleSlidingUITests.xctest */,
+			);
+			name = Products;
+			sourceTree = "<group>";
+		};
+		A3DB3FB32C97D7A50069D1F1 /* PuzzleSliding */ = {
+			isa = PBXGroup;
+			children = (
+				A3DB3FB42C97D7A50069D1F1 /* PuzzleSlidingApp.swift */,
+				A3DB3FB62C97D7A50069D1F1 /* ContentView.swift */,
+				A3DB3FB82C97D7A70069D1F1 /* Assets.xcassets */,
+				A3DB3FBA2C97D7A70069D1F1 /* Preview Content */,
+			);
+			path = PuzzleSliding;
+			sourceTree = "<group>";
+		};
+		A3DB3FBA2C97D7A70069D1F1 /* Preview Content */ = {
+			isa = PBXGroup;
+			children = (
+				A3DB3FBB2C97D7A70069D1F1 /* Preview Assets.xcassets */,
+			);
+			path = "Preview Content";
+			sourceTree = "<group>";
+		};
+		A3DB3FC42C97D7A70069D1F1 /* PuzzleSlidingTests */ = {
+			isa = PBXGroup;
+			children = (
+				A3DB3FC52C97D7A70069D1F1 /* PuzzleSlidingTests.swift */,
+			);
+			path = PuzzleSlidingTests;
+			sourceTree = "<group>";
+		};
+		A3DB3FCE2C97D7A70069D1F1 /* PuzzleSlidingUITests */ = {
+			isa = PBXGroup;
+			children = (
+				A3DB3FCF2C97D7A70069D1F1 /* PuzzleSlidingUITests.swift */,
+				A3DB3FD12C97D7A70069D1F1 /* PuzzleSlidingUITestsLaunchTests.swift */,
+			);
+			path = PuzzleSlidingUITests;
+			sourceTree = "<group>";
+		};
+/* End PBXGroup section */
+
+/* Begin PBXNativeTarget section */
+		A3DB3FB02C97D7A50069D1F1 /* PuzzleSliding */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = A3DB3FD52C97D7A70069D1F1 /* Build configuration list for PBXNativeTarget "PuzzleSliding" */;
+			buildPhases = (
+				A3DB3FAD2C97D7A50069D1F1 /* Sources */,
+				A3DB3FAE2C97D7A50069D1F1 /* Frameworks */,
+				A3DB3FAF2C97D7A50069D1F1 /* Resources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			name = PuzzleSliding;
+			productName = PuzzleSliding;
+			productReference = A3DB3FB12C97D7A50069D1F1 /* PuzzleSliding.app */;
+			productType = "com.apple.product-type.application";
+		};
+		A3DB3FC02C97D7A70069D1F1 /* PuzzleSlidingTests */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = A3DB3FD82C97D7A70069D1F1 /* Build configuration list for PBXNativeTarget "PuzzleSlidingTests" */;
+			buildPhases = (
+				A3DB3FBD2C97D7A70069D1F1 /* Sources */,
+				A3DB3FBE2C97D7A70069D1F1 /* Frameworks */,
+				A3DB3FBF2C97D7A70069D1F1 /* Resources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+				A3DB3FC32C97D7A70069D1F1 /* PBXTargetDependency */,
+			);
+			name = PuzzleSlidingTests;
+			productName = PuzzleSlidingTests;
+			productReference = A3DB3FC12C97D7A70069D1F1 /* PuzzleSlidingTests.xctest */;
+			productType = "com.apple.product-type.bundle.unit-test";
+		};
+		A3DB3FCA2C97D7A70069D1F1 /* PuzzleSlidingUITests */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = A3DB3FDB2C97D7A70069D1F1 /* Build configuration list for PBXNativeTarget "PuzzleSlidingUITests" */;
+			buildPhases = (
+				A3DB3FC72C97D7A70069D1F1 /* Sources */,
+				A3DB3FC82C97D7A70069D1F1 /* Frameworks */,
+				A3DB3FC92C97D7A70069D1F1 /* Resources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+				A3DB3FCD2C97D7A70069D1F1 /* PBXTargetDependency */,
+			);
+			name = PuzzleSlidingUITests;
+			productName = PuzzleSlidingUITests;
+			productReference = A3DB3FCB2C97D7A70069D1F1 /* PuzzleSlidingUITests.xctest */;
+			productType = "com.apple.product-type.bundle.ui-testing";
+		};
+/* End PBXNativeTarget section */
+
+/* Begin PBXProject section */
+		A3DB3FA92C97D7A50069D1F1 /* Project object */ = {
+			isa = PBXProject;
+			attributes = {
+				BuildIndependentTargetsInParallel = 1;
+				LastSwiftUpdateCheck = 1530;
+				LastUpgradeCheck = 1530;
+				TargetAttributes = {
+					A3DB3FB02C97D7A50069D1F1 = {
+						CreatedOnToolsVersion = 15.3;
+					};
+					A3DB3FC02C97D7A70069D1F1 = {
+						CreatedOnToolsVersion = 15.3;
+						TestTargetID = A3DB3FB02C97D7A50069D1F1;
+					};
+					A3DB3FCA2C97D7A70069D1F1 = {
+						CreatedOnToolsVersion = 15.3;
+						TestTargetID = A3DB3FB02C97D7A50069D1F1;
+					};
+				};
+			};
+			buildConfigurationList = A3DB3FAC2C97D7A50069D1F1 /* Build configuration list for PBXProject "PuzzleSliding" */;
+			compatibilityVersion = "Xcode 14.0";
+			developmentRegion = en;
+			hasScannedForEncodings = 0;
+			knownRegions = (
+				en,
+				Base,
+			);
+			mainGroup = A3DB3FA82C97D7A50069D1F1;
+			productRefGroup = A3DB3FB22C97D7A50069D1F1 /* Products */;
+			projectDirPath = "";
+			projectRoot = "";
+			targets = (
+				A3DB3FB02C97D7A50069D1F1 /* PuzzleSliding */,
+				A3DB3FC02C97D7A70069D1F1 /* PuzzleSlidingTests */,
+				A3DB3FCA2C97D7A70069D1F1 /* PuzzleSlidingUITests */,
+			);
+		};
+/* End PBXProject section */
+
+/* Begin PBXResourcesBuildPhase section */
+		A3DB3FAF2C97D7A50069D1F1 /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				A3DB3FBC2C97D7A70069D1F1 /* Preview Assets.xcassets in Resources */,
+				A3DB3FB92C97D7A70069D1F1 /* Assets.xcassets in Resources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		A3DB3FBF2C97D7A70069D1F1 /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		A3DB3FC92C97D7A70069D1F1 /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXResourcesBuildPhase section */
+
+/* Begin PBXSourcesBuildPhase section */
+		A3DB3FAD2C97D7A50069D1F1 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				A3DB3FB72C97D7A50069D1F1 /* ContentView.swift in Sources */,
+				A3DB3FB52C97D7A50069D1F1 /* PuzzleSlidingApp.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		A3DB3FBD2C97D7A70069D1F1 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				A3DB3FC62C97D7A70069D1F1 /* PuzzleSlidingTests.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		A3DB3FC72C97D7A70069D1F1 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				A3DB3FD02C97D7A70069D1F1 /* PuzzleSlidingUITests.swift in Sources */,
+				A3DB3FD22C97D7A70069D1F1 /* PuzzleSlidingUITestsLaunchTests.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXSourcesBuildPhase section */
+
+/* Begin PBXTargetDependency section */
+		A3DB3FC32C97D7A70069D1F1 /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			target = A3DB3FB02C97D7A50069D1F1 /* PuzzleSliding */;
+			targetProxy = A3DB3FC22C97D7A70069D1F1 /* PBXContainerItemProxy */;
+		};
+		A3DB3FCD2C97D7A70069D1F1 /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			target = A3DB3FB02C97D7A50069D1F1 /* PuzzleSliding */;
+			targetProxy = A3DB3FCC2C97D7A70069D1F1 /* PBXContainerItemProxy */;
+		};
+/* End PBXTargetDependency section */
+
+/* Begin XCBuildConfiguration section */
+		A3DB3FD32C97D7A70069D1F1 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				ASSETCATALOG_COMPILER_GENERATE_SWIFT_ASSET_SYMBOL_EXTENSIONS = YES;
+				CLANG_ANALYZER_NONNULL = YES;
+				CLANG_ANALYZER_NUMBER_OBJECT_CONVERSION = YES_AGGRESSIVE;
+				CLANG_CXX_LANGUAGE_STANDARD = "gnu++20";
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				CLANG_ENABLE_OBJC_WEAK = YES;
+				CLANG_WARN_BLOCK_CAPTURE_AUTORELEASING = YES;
+				CLANG_WARN_BOOL_CONVERSION = YES;
+				CLANG_WARN_COMMA = YES;
+				CLANG_WARN_CONSTANT_CONVERSION = YES;
+				CLANG_WARN_DEPRECATED_OBJC_IMPLEMENTATIONS = YES;
+				CLANG_WARN_DIRECT_OBJC_ISA_USAGE = YES_ERROR;
+				CLANG_WARN_DOCUMENTATION_COMMENTS = YES;
+				CLANG_WARN_EMPTY_BODY = YES;
+				CLANG_WARN_ENUM_CONVERSION = YES;
+				CLANG_WARN_INFINITE_RECURSION = YES;
+				CLANG_WARN_INT_CONVERSION = YES;
+				CLANG_WARN_NON_LITERAL_NULL_CONVERSION = YES;
+				CLANG_WARN_OBJC_IMPLICIT_RETAIN_SELF = YES;
+				CLANG_WARN_OBJC_LITERAL_CONVERSION = YES;
+				CLANG_WARN_OBJC_ROOT_CLASS = YES_ERROR;
+				CLANG_WARN_QUOTED_INCLUDE_IN_FRAMEWORK_HEADER = YES;
+				CLANG_WARN_RANGE_LOOP_ANALYSIS = YES;
+				CLANG_WARN_STRICT_PROTOTYPES = YES;
+				CLANG_WARN_SUSPICIOUS_MOVE = YES;
+				CLANG_WARN_UNGUARDED_AVAILABILITY = YES_AGGRESSIVE;
+				CLANG_WARN_UNREACHABLE_CODE = YES;
+				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
+				COPY_PHASE_STRIP = NO;
+				DEBUG_INFORMATION_FORMAT = dwarf;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				ENABLE_TESTABILITY = YES;
+				ENABLE_USER_SCRIPT_SANDBOXING = YES;
+				GCC_C_LANGUAGE_STANDARD = gnu17;
+				GCC_DYNAMIC_NO_PIC = NO;
+				GCC_NO_COMMON_BLOCKS = YES;
+				GCC_OPTIMIZATION_LEVEL = 0;
+				GCC_PREPROCESSOR_DEFINITIONS = (
+					"DEBUG=1",
+					"$(inherited)",
+				);
+				GCC_WARN_64_TO_32_BIT_CONVERSION = YES;
+				GCC_WARN_ABOUT_RETURN_TYPE = YES_ERROR;
+				GCC_WARN_UNDECLARED_SELECTOR = YES;
+				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
+				GCC_WARN_UNUSED_FUNCTION = YES;
+				GCC_WARN_UNUSED_VARIABLE = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 17.4;
+				LOCALIZATION_PREFERS_STRING_CATALOGS = YES;
+				MTL_ENABLE_DEBUG_INFO = INCLUDE_SOURCE;
+				MTL_FAST_MATH = YES;
+				ONLY_ACTIVE_ARCH = YES;
+				SDKROOT = iphoneos;
+				SWIFT_ACTIVE_COMPILATION_CONDITIONS = "DEBUG $(inherited)";
+				SWIFT_OPTIMIZATION_LEVEL = "-Onone";
+			};
+			name = Debug;
+		};
+		A3DB3FD42C97D7A70069D1F1 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				ASSETCATALOG_COMPILER_GENERATE_SWIFT_ASSET_SYMBOL_EXTENSIONS = YES;
+				CLANG_ANALYZER_NONNULL = YES;
+				CLANG_ANALYZER_NUMBER_OBJECT_CONVERSION = YES_AGGRESSIVE;
+				CLANG_CXX_LANGUAGE_STANDARD = "gnu++20";
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				CLANG_ENABLE_OBJC_WEAK = YES;
+				CLANG_WARN_BLOCK_CAPTURE_AUTORELEASING = YES;
+				CLANG_WARN_BOOL_CONVERSION = YES;
+				CLANG_WARN_COMMA = YES;
+				CLANG_WARN_CONSTANT_CONVERSION = YES;
+				CLANG_WARN_DEPRECATED_OBJC_IMPLEMENTATIONS = YES;
+				CLANG_WARN_DIRECT_OBJC_ISA_USAGE = YES_ERROR;
+				CLANG_WARN_DOCUMENTATION_COMMENTS = YES;
+				CLANG_WARN_EMPTY_BODY = YES;
+				CLANG_WARN_ENUM_CONVERSION = YES;
+				CLANG_WARN_INFINITE_RECURSION = YES;
+				CLANG_WARN_INT_CONVERSION = YES;
+				CLANG_WARN_NON_LITERAL_NULL_CONVERSION = YES;
+				CLANG_WARN_OBJC_IMPLICIT_RETAIN_SELF = YES;
+				CLANG_WARN_OBJC_LITERAL_CONVERSION = YES;
+				CLANG_WARN_OBJC_ROOT_CLASS = YES_ERROR;
+				CLANG_WARN_QUOTED_INCLUDE_IN_FRAMEWORK_HEADER = YES;
+				CLANG_WARN_RANGE_LOOP_ANALYSIS = YES;
+				CLANG_WARN_STRICT_PROTOTYPES = YES;
+				CLANG_WARN_SUSPICIOUS_MOVE = YES;
+				CLANG_WARN_UNGUARDED_AVAILABILITY = YES_AGGRESSIVE;
+				CLANG_WARN_UNREACHABLE_CODE = YES;
+				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
+				COPY_PHASE_STRIP = NO;
+				DEBUG_INFORMATION_FORMAT = "dwarf-with-dsym";
+				ENABLE_NS_ASSERTIONS = NO;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				ENABLE_USER_SCRIPT_SANDBOXING = YES;
+				GCC_C_LANGUAGE_STANDARD = gnu17;
+				GCC_NO_COMMON_BLOCKS = YES;
+				GCC_WARN_64_TO_32_BIT_CONVERSION = YES;
+				GCC_WARN_ABOUT_RETURN_TYPE = YES_ERROR;
+				GCC_WARN_UNDECLARED_SELECTOR = YES;
+				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
+				GCC_WARN_UNUSED_FUNCTION = YES;
+				GCC_WARN_UNUSED_VARIABLE = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 17.4;
+				LOCALIZATION_PREFERS_STRING_CATALOGS = YES;
+				MTL_ENABLE_DEBUG_INFO = NO;
+				MTL_FAST_MATH = YES;
+				SDKROOT = iphoneos;
+				SWIFT_COMPILATION_MODE = wholemodule;
+				VALIDATE_PRODUCT = YES;
+			};
+			name = Release;
+		};
+		A3DB3FD62C97D7A70069D1F1 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				DEVELOPMENT_ASSET_PATHS = "\"PuzzleSliding/Preview Content\"";
+				ENABLE_PREVIEWS = YES;
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_KEY_UIApplicationSceneManifest_Generation = YES;
+				INFOPLIST_KEY_UIApplicationSupportsIndirectInputEvents = YES;
+				INFOPLIST_KEY_UILaunchScreen_Generation = YES;
+				INFOPLIST_KEY_UISupportedInterfaceOrientations_iPad = "UIInterfaceOrientationPortrait UIInterfaceOrientationPortraitUpsideDown UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight";
+				INFOPLIST_KEY_UISupportedInterfaceOrientations_iPhone = "UIInterfaceOrientationPortrait UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight";
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+				);
+				MARKETING_VERSION = 1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = quy.PuzzleSliding;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SWIFT_EMIT_LOC_STRINGS = YES;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Debug;
+		};
+		A3DB3FD72C97D7A70069D1F1 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				DEVELOPMENT_ASSET_PATHS = "\"PuzzleSliding/Preview Content\"";
+				ENABLE_PREVIEWS = YES;
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_KEY_UIApplicationSceneManifest_Generation = YES;
+				INFOPLIST_KEY_UIApplicationSupportsIndirectInputEvents = YES;
+				INFOPLIST_KEY_UILaunchScreen_Generation = YES;
+				INFOPLIST_KEY_UISupportedInterfaceOrientations_iPad = "UIInterfaceOrientationPortrait UIInterfaceOrientationPortraitUpsideDown UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight";
+				INFOPLIST_KEY_UISupportedInterfaceOrientations_iPhone = "UIInterfaceOrientationPortrait UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight";
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+				);
+				MARKETING_VERSION = 1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = quy.PuzzleSliding;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SWIFT_EMIT_LOC_STRINGS = YES;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Release;
+		};
+		A3DB3FD92C97D7A70069D1F1 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_EMBED_SWIFT_STANDARD_LIBRARIES = YES;
+				BUNDLE_LOADER = "$(TEST_HOST)";
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				GENERATE_INFOPLIST_FILE = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 17.4;
+				MARKETING_VERSION = 1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = quy.PuzzleSlidingTests;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SWIFT_EMIT_LOC_STRINGS = NO;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = "1,2";
+				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/PuzzleSliding.app/$(BUNDLE_EXECUTABLE_FOLDER_PATH)/PuzzleSliding";
+			};
+			name = Debug;
+		};
+		A3DB3FDA2C97D7A70069D1F1 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_EMBED_SWIFT_STANDARD_LIBRARIES = YES;
+				BUNDLE_LOADER = "$(TEST_HOST)";
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				GENERATE_INFOPLIST_FILE = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 17.4;
+				MARKETING_VERSION = 1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = quy.PuzzleSlidingTests;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SWIFT_EMIT_LOC_STRINGS = NO;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = "1,2";
+				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/PuzzleSliding.app/$(BUNDLE_EXECUTABLE_FOLDER_PATH)/PuzzleSliding";
+			};
+			name = Release;
+		};
+		A3DB3FDC2C97D7A70069D1F1 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_EMBED_SWIFT_STANDARD_LIBRARIES = YES;
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				GENERATE_INFOPLIST_FILE = YES;
+				MARKETING_VERSION = 1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = quy.PuzzleSlidingUITests;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SWIFT_EMIT_LOC_STRINGS = NO;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = "1,2";
+				TEST_TARGET_NAME = PuzzleSliding;
+			};
+			name = Debug;
+		};
+		A3DB3FDD2C97D7A70069D1F1 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_EMBED_SWIFT_STANDARD_LIBRARIES = YES;
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				GENERATE_INFOPLIST_FILE = YES;
+				MARKETING_VERSION = 1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = quy.PuzzleSlidingUITests;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SWIFT_EMIT_LOC_STRINGS = NO;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = "1,2";
+				TEST_TARGET_NAME = PuzzleSliding;
+			};
+			name = Release;
+		};
+/* End XCBuildConfiguration section */
+
+/* Begin XCConfigurationList section */
+		A3DB3FAC2C97D7A50069D1F1 /* Build configuration list for PBXProject "PuzzleSliding" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				A3DB3FD32C97D7A70069D1F1 /* Debug */,
+				A3DB3FD42C97D7A70069D1F1 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		A3DB3FD52C97D7A70069D1F1 /* Build configuration list for PBXNativeTarget "PuzzleSliding" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				A3DB3FD62C97D7A70069D1F1 /* Debug */,
+				A3DB3FD72C97D7A70069D1F1 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		A3DB3FD82C97D7A70069D1F1 /* Build configuration list for PBXNativeTarget "PuzzleSlidingTests" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				A3DB3FD92C97D7A70069D1F1 /* Debug */,
+				A3DB3FDA2C97D7A70069D1F1 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		A3DB3FDB2C97D7A70069D1F1 /* Build configuration list for PBXNativeTarget "PuzzleSlidingUITests" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				A3DB3FDC2C97D7A70069D1F1 /* Debug */,
+				A3DB3FDD2C97D7A70069D1F1 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+/* End XCConfigurationList section */
+	};
+	rootObject = A3DB3FA92C97D7A50069D1F1 /* Project object */;
+}
