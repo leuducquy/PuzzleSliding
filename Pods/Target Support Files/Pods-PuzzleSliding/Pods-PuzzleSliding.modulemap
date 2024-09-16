@@ -1,0 +1,6 @@
+framework module Pods_PuzzleSliding {
+  umbrella header "Pods-PuzzleSliding-umbrella.h"
+
+  export *
+  module * { export * }
+}
