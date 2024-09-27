@@ -7,6 +7,13 @@
 	objects = {
 
 /* Begin PBXBuildFile section */
+		259ABE032AEBC0017791660A /* Pods_PuzzleSliding.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = B4519D218B0986776F5F2423 /* Pods_PuzzleSliding.framework */; };
+		2ABE46A6DD5291221EED9197 /* Pods_PuzzleSlidingTests.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 7E9913694BDC14C48C295CCF /* Pods_PuzzleSlidingTests.framework */; };
+		6EC37916EB0E6AB21F5FF4C4 /* Pods_PuzzleSliding_PuzzleSlidingUITests.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 1EB8CB7EA2E6071EC652739D /* Pods_PuzzleSliding_PuzzleSlidingUITests.framework */; };
+		A313C1CC2CA65DF400D7F3DD /* InterstitialViewModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = A313C1CB2CA65DEF00D7F3DD /* InterstitialViewModel.swift */; };
+		A313C1CF2CA6603000D7F3DD /* CountdownTimer.swift in Sources */ = {isa = PBXBuildFile; fileRef = A313C1CE2CA6602200D7F3DD /* CountdownTimer.swift */; };
+		A313C1D22CA6901900D7F3DD /* UpdateChecker.swift in Sources */ = {isa = PBXBuildFile; fileRef = A313C1D12CA6900A00D7F3DD /* UpdateChecker.swift */; };
+		A36CD2D32CA510C20092C0C9 /* BannerAdView.swift in Sources */ = {isa = PBXBuildFile; fileRef = A36CD2D22CA510BE0092C0C9 /* BannerAdView.swift */; };
 		A3DB3FB52C97D7A50069D1F1 /* PuzzleSlidingApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = A3DB3FB42C97D7A50069D1F1 /* PuzzleSlidingApp.swift */; };
 		A3DB3FB72C97D7A50069D1F1 /* ContentView.swift in Sources */ = {isa = PBXBuildFile; fileRef = A3DB3FB62C97D7A50069D1F1 /* ContentView.swift */; };
 		A3DB3FB92C97D7A70069D1F1 /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = A3DB3FB82C97D7A70069D1F1 /* Assets.xcassets */; };
@@ -14,6 +21,11 @@
 		A3DB3FC62C97D7A70069D1F1 /* PuzzleSlidingTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = A3DB3FC52C97D7A70069D1F1 /* PuzzleSlidingTests.swift */; };
 		A3DB3FD02C97D7A70069D1F1 /* PuzzleSlidingUITests.swift in Sources */ = {isa = PBXBuildFile; fileRef = A3DB3FCF2C97D7A70069D1F1 /* PuzzleSlidingUITests.swift */; };
 		A3DB3FD22C97D7A70069D1F1 /* PuzzleSlidingUITestsLaunchTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = A3DB3FD12C97D7A70069D1F1 /* PuzzleSlidingUITestsLaunchTests.swift */; };
+		A3DB3FDF2C97D7C70069D1F1 /* GameModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = A3DB3FDE2C97D7C70069D1F1 /* GameModel.swift */; };
+		A3DB3FE12C97D7E10069D1F1 /* PuzzleView.swift in Sources */ = {isa = PBXBuildFile; fileRef = A3DB3FE02C97D7E10069D1F1 /* PuzzleView.swift */; };
+		A3DB3FE32C97D8B20069D1F1 /* TitleView.swift in Sources */ = {isa = PBXBuildFile; fileRef = A3DB3FE22C97D8B20069D1F1 /* TitleView.swift */; };
+		A3DB3FE72C97E5F60069D1F1 /* Launch Screen.storyboard in Resources */ = {isa = PBXBuildFile; fileRef = A3DB3FE62C97E5F60069D1F1 /* Launch Screen.storyboard */; };
+		A3DB3FE92C9830F30069D1F1 /* Constanst.swift in Sources */ = {isa = PBXBuildFile; fileRef = A3DB3FE82C9830F30069D1F1 /* Constanst.swift */; };
 /* End PBXBuildFile section */
 
 /* Begin PBXContainerItemProxy section */
@@ -34,6 +46,17 @@
 /* End PBXContainerItemProxy section */
 
 /* Begin PBXFileReference section */
+		1347DFE72B0018D5E7E4CED6 /* Pods-PuzzleSlidingTests.debug.xcconfig */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xcconfig; name = "Pods-PuzzleSlidingTests.debug.xcconfig"; path = "Target Support Files/Pods-PuzzleSlidingTests/Pods-PuzzleSlidingTests.debug.xcconfig"; sourceTree = "<group>"; };
+		1EB8CB7EA2E6071EC652739D /* Pods_PuzzleSliding_PuzzleSlidingUITests.framework */ = {isa = PBXFileReference; explicitFileType = wrapper.framework; includeInIndex = 0; path = Pods_PuzzleSliding_PuzzleSlidingUITests.framework; sourceTree = BUILT_PRODUCTS_DIR; };
+		39637ECFD63CF6E3E9D6B19E /* Pods-PuzzleSlidingTests.release.xcconfig */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xcconfig; name = "Pods-PuzzleSlidingTests.release.xcconfig"; path = "Target Support Files/Pods-PuzzleSlidingTests/Pods-PuzzleSlidingTests.release.xcconfig"; sourceTree = "<group>"; };
+		41441ED08706CEB45C792399 /* Pods-PuzzleSliding-PuzzleSlidingUITests.release.xcconfig */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xcconfig; name = "Pods-PuzzleSliding-PuzzleSlidingUITests.release.xcconfig"; path = "Target Support Files/Pods-PuzzleSliding-PuzzleSlidingUITests/Pods-PuzzleSliding-PuzzleSlidingUITests.release.xcconfig"; sourceTree = "<group>"; };
+		456B5687FBF238F2083D5BBB /* Pods-PuzzleSliding.debug.xcconfig */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xcconfig; name = "Pods-PuzzleSliding.debug.xcconfig"; path = "Target Support Files/Pods-PuzzleSliding/Pods-PuzzleSliding.debug.xcconfig"; sourceTree = "<group>"; };
+		7E9913694BDC14C48C295CCF /* Pods_PuzzleSlidingTests.framework */ = {isa = PBXFileReference; explicitFileType = wrapper.framework; includeInIndex = 0; path = Pods_PuzzleSlidingTests.framework; sourceTree = BUILT_PRODUCTS_DIR; };
+		A313C1CB2CA65DEF00D7F3DD /* InterstitialViewModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = InterstitialViewModel.swift; sourceTree = "<group>"; };
+		A313C1CE2CA6602200D7F3DD /* CountdownTimer.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CountdownTimer.swift; sourceTree = "<group>"; };
+		A313C1D12CA6900A00D7F3DD /* UpdateChecker.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = UpdateChecker.swift; sourceTree = "<group>"; };
+		A36CD2D22CA510BE0092C0C9 /* BannerAdView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = BannerAdView.swift; sourceTree = "<group>"; };
+		A36CD2D42CA511740092C0C9 /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist; path = Info.plist; sourceTree = "<group>"; };
 		A3DB3FB12C97D7A50069D1F1 /* PuzzleSliding.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = PuzzleSliding.app; sourceTree = BUILT_PRODUCTS_DIR; };
 		A3DB3FB42C97D7A50069D1F1 /* PuzzleSlidingApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PuzzleSlidingApp.swift; sourceTree = "<group>"; };
 		A3DB3FB62C97D7A50069D1F1 /* ContentView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ContentView.swift; sourceTree = "<group>"; };
@@ -44,6 +67,14 @@
 		A3DB3FCB2C97D7A70069D1F1 /* PuzzleSlidingUITests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = PuzzleSlidingUITests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
 		A3DB3FCF2C97D7A70069D1F1 /* PuzzleSlidingUITests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PuzzleSlidingUITests.swift; sourceTree = "<group>"; };
 		A3DB3FD12C97D7A70069D1F1 /* PuzzleSlidingUITestsLaunchTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PuzzleSlidingUITestsLaunchTests.swift; sourceTree = "<group>"; };
+		A3DB3FDE2C97D7C70069D1F1 /* GameModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = GameModel.swift; sourceTree = "<group>"; };
+		A3DB3FE02C97D7E10069D1F1 /* PuzzleView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PuzzleView.swift; sourceTree = "<group>"; };
+		A3DB3FE22C97D8B20069D1F1 /* TitleView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TitleView.swift; sourceTree = "<group>"; };
+		A3DB3FE62C97E5F60069D1F1 /* Launch Screen.storyboard */ = {isa = PBXFileReference; lastKnownFileType = file.storyboard; path = "Launch Screen.storyboard"; sourceTree = "<group>"; };
+		A3DB3FE82C9830F30069D1F1 /* Constanst.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Constanst.swift; sourceTree = "<group>"; };
+		B4519D218B0986776F5F2423 /* Pods_PuzzleSliding.framework */ = {isa = PBXFileReference; explicitFileType = wrapper.framework; includeInIndex = 0; path = Pods_PuzzleSliding.framework; sourceTree = BUILT_PRODUCTS_DIR; };
+		BA07522DF50238AFB82B431E /* Pods-PuzzleSliding.release.xcconfig */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xcconfig; name = "Pods-PuzzleSliding.release.xcconfig"; path = "Target Support Files/Pods-PuzzleSliding/Pods-PuzzleSliding.release.xcconfig"; sourceTree = "<group>"; };
+		CA92E9AC968494BC03991995 /* Pods-PuzzleSliding-PuzzleSlidingUITests.debug.xcconfig */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xcconfig; name = "Pods-PuzzleSliding-PuzzleSlidingUITests.debug.xcconfig"; path = "Target Support Files/Pods-PuzzleSliding-PuzzleSlidingUITests/Pods-PuzzleSliding-PuzzleSlidingUITests.debug.xcconfig"; sourceTree = "<group>"; };
 /* End PBXFileReference section */
 
 /* Begin PBXFrameworksBuildPhase section */
@@ -51,6 +82,7 @@
 			isa = PBXFrameworksBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
+				259ABE032AEBC0017791660A /* Pods_PuzzleSliding.framework in Frameworks */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -58,6 +90,7 @@
 			isa = PBXFrameworksBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
+				2ABE46A6DD5291221EED9197 /* Pods_PuzzleSlidingTests.framework in Frameworks */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -65,12 +98,53 @@
 			isa = PBXFrameworksBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
+				6EC37916EB0E6AB21F5FF4C4 /* Pods_PuzzleSliding_PuzzleSlidingUITests.framework in Frameworks */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
 /* End PBXFrameworksBuildPhase section */
 
 /* Begin PBXGroup section */
+		0A9422180EA59E64A76EC5BD /* Pods */ = {
+			isa = PBXGroup;
+			children = (
+				456B5687FBF238F2083D5BBB /* Pods-PuzzleSliding.debug.xcconfig */,
+				BA07522DF50238AFB82B431E /* Pods-PuzzleSliding.release.xcconfig */,
+				CA92E9AC968494BC03991995 /* Pods-PuzzleSliding-PuzzleSlidingUITests.debug.xcconfig */,
+				41441ED08706CEB45C792399 /* Pods-PuzzleSliding-PuzzleSlidingUITests.release.xcconfig */,
+				1347DFE72B0018D5E7E4CED6 /* Pods-PuzzleSlidingTests.debug.xcconfig */,
+				39637ECFD63CF6E3E9D6B19E /* Pods-PuzzleSlidingTests.release.xcconfig */,
+			);
+			path = Pods;
+			sourceTree = "<group>";
+		};
+		0B35FB32EA4BAE1BAEA06189 /* Frameworks */ = {
+			isa = PBXGroup;
+			children = (
+				B4519D218B0986776F5F2423 /* Pods_PuzzleSliding.framework */,
+				1EB8CB7EA2E6071EC652739D /* Pods_PuzzleSliding_PuzzleSlidingUITests.framework */,
+				7E9913694BDC14C48C295CCF /* Pods_PuzzleSlidingTests.framework */,
+			);
+			name = Frameworks;
+			sourceTree = "<group>";
+		};
+		A313C1CD2CA65E0C00D7F3DD /* AdsModel */ = {
+			isa = PBXGroup;
+			children = (
+				A313C1CE2CA6602200D7F3DD /* CountdownTimer.swift */,
+				A313C1CB2CA65DEF00D7F3DD /* InterstitialViewModel.swift */,
+			);
+			path = AdsModel;
+			sourceTree = "<group>";
+		};
+		A313C1D02CA6900100D7F3DD /* UpdateApp */ = {
+			isa = PBXGroup;
+			children = (
+				A313C1D12CA6900A00D7F3DD /* UpdateChecker.swift */,
+			);
+			path = UpdateApp;
+			sourceTree = "<group>";
+		};
 		A3DB3FA82C97D7A50069D1F1 = {
 			isa = PBXGroup;
 			children = (
@@ -78,6 +152,8 @@
 				A3DB3FC42C97D7A70069D1F1 /* PuzzleSlidingTests */,
 				A3DB3FCE2C97D7A70069D1F1 /* PuzzleSlidingUITests */,
 				A3DB3FB22C97D7A50069D1F1 /* Products */,
+				0A9422180EA59E64A76EC5BD /* Pods */,
+				0B35FB32EA4BAE1BAEA06189 /* Frameworks */,
 			);
 			sourceTree = "<group>";
 		};
@@ -94,10 +170,19 @@
 		A3DB3FB32C97D7A50069D1F1 /* PuzzleSliding */ = {
 			isa = PBXGroup;
 			children = (
+				A313C1D02CA6900100D7F3DD /* UpdateApp */,
+				A313C1CD2CA65E0C00D7F3DD /* AdsModel */,
+				A36CD2D42CA511740092C0C9 /* Info.plist */,
+				A36CD2D22CA510BE0092C0C9 /* BannerAdView.swift */,
 				A3DB3FB42C97D7A50069D1F1 /* PuzzleSlidingApp.swift */,
 				A3DB3FB62C97D7A50069D1F1 /* ContentView.swift */,
 				A3DB3FB82C97D7A70069D1F1 /* Assets.xcassets */,
 				A3DB3FBA2C97D7A70069D1F1 /* Preview Content */,
+				A3DB3FDE2C97D7C70069D1F1 /* GameModel.swift */,
+				A3DB3FE02C97D7E10069D1F1 /* PuzzleView.swift */,
+				A3DB3FE22C97D8B20069D1F1 /* TitleView.swift */,
+				A3DB3FE62C97E5F60069D1F1 /* Launch Screen.storyboard */,
+				A3DB3FE82C9830F30069D1F1 /* Constanst.swift */,
 			);
 			path = PuzzleSliding;
 			sourceTree = "<group>";
@@ -134,9 +219,11 @@
 			isa = PBXNativeTarget;
 			buildConfigurationList = A3DB3FD52C97D7A70069D1F1 /* Build configuration list for PBXNativeTarget "PuzzleSliding" */;
 			buildPhases = (
+				F2B1454B927A9EEC902E79E2 /* [CP] Check Pods Manifest.lock */,
 				A3DB3FAD2C97D7A50069D1F1 /* Sources */,
 				A3DB3FAE2C97D7A50069D1F1 /* Frameworks */,
 				A3DB3FAF2C97D7A50069D1F1 /* Resources */,
+				B791132FC159FAC819350F35 /* [CP] Copy Pods Resources */,
 			);
 			buildRules = (
 			);
@@ -151,6 +238,7 @@
 			isa = PBXNativeTarget;
 			buildConfigurationList = A3DB3FD82C97D7A70069D1F1 /* Build configuration list for PBXNativeTarget "PuzzleSlidingTests" */;
 			buildPhases = (
+				391B2C086D45DBDB21AA3370 /* [CP] Check Pods Manifest.lock */,
 				A3DB3FBD2C97D7A70069D1F1 /* Sources */,
 				A3DB3FBE2C97D7A70069D1F1 /* Frameworks */,
 				A3DB3FBF2C97D7A70069D1F1 /* Resources */,
@@ -169,9 +257,11 @@
 			isa = PBXNativeTarget;
 			buildConfigurationList = A3DB3FDB2C97D7A70069D1F1 /* Build configuration list for PBXNativeTarget "PuzzleSlidingUITests" */;
 			buildPhases = (
+				5B955FFA30B7624205E10DD2 /* [CP] Check Pods Manifest.lock */,
 				A3DB3FC72C97D7A70069D1F1 /* Sources */,
 				A3DB3FC82C97D7A70069D1F1 /* Frameworks */,
 				A3DB3FC92C97D7A70069D1F1 /* Resources */,
+				760EC498A0BCEB4F4EBE7500 /* [CP] Copy Pods Resources */,
 			);
 			buildRules = (
 			);
@@ -191,7 +281,7 @@
 			attributes = {
 				BuildIndependentTargetsInParallel = 1;
 				LastSwiftUpdateCheck = 1530;
-				LastUpgradeCheck = 1530;
+				LastUpgradeCheck = 1600;
 				TargetAttributes = {
 					A3DB3FB02C97D7A50069D1F1 = {
 						CreatedOnToolsVersion = 15.3;
@@ -215,6 +305,8 @@
 				Base,
 			);
 			mainGroup = A3DB3FA82C97D7A50069D1F1;
+			packageReferences = (
+			);
 			productRefGroup = A3DB3FB22C97D7A50069D1F1 /* Products */;
 			projectDirPath = "";
 			projectRoot = "";
@@ -231,6 +323,7 @@
 			isa = PBXResourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
+				A3DB3FE72C97E5F60069D1F1 /* Launch Screen.storyboard in Resources */,
 				A3DB3FBC2C97D7A70069D1F1 /* Preview Assets.xcassets in Resources */,
 				A3DB3FB92C97D7A70069D1F1 /* Assets.xcassets in Resources */,
 			);
@@ -252,13 +345,124 @@
 		};
 /* End PBXResourcesBuildPhase section */
 
+/* Begin PBXShellScriptBuildPhase section */
+		391B2C086D45DBDB21AA3370 /* [CP] Check Pods Manifest.lock */ = {
+			isa = PBXShellScriptBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			inputFileListPaths = (
+			);
+			inputPaths = (
+				"${PODS_PODFILE_DIR_PATH}/Podfile.lock",
+				"${PODS_ROOT}/Manifest.lock",
+			);
+			name = "[CP] Check Pods Manifest.lock";
+			outputFileListPaths = (
+			);
+			outputPaths = (
+				"$(DERIVED_FILE_DIR)/Pods-PuzzleSlidingTests-checkManifestLockResult.txt",
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+			shellPath = /bin/sh;
+			shellScript = "diff \"${PODS_PODFILE_DIR_PATH}/Podfile.lock\" \"${PODS_ROOT}/Manifest.lock\" > /dev/null\nif [ $? != 0 ] ; then\n    # print error to STDERR\n    echo \"error: The sandbox is not in sync with the Podfile.lock. Run 'pod install' or update your CocoaPods installation.\" >&2\n    exit 1\nfi\n# This output is used by Xcode 'outputs' to avoid re-running this script phase.\necho \"SUCCESS\" > \"${SCRIPT_OUTPUT_FILE_0}\"\n";
+			showEnvVarsInLog = 0;
+		};
+		5B955FFA30B7624205E10DD2 /* [CP] Check Pods Manifest.lock */ = {
+			isa = PBXShellScriptBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			inputFileListPaths = (
+			);
+			inputPaths = (
+				"${PODS_PODFILE_DIR_PATH}/Podfile.lock",
+				"${PODS_ROOT}/Manifest.lock",
+			);
+			name = "[CP] Check Pods Manifest.lock";
+			outputFileListPaths = (
+			);
+			outputPaths = (
+				"$(DERIVED_FILE_DIR)/Pods-PuzzleSliding-PuzzleSlidingUITests-checkManifestLockResult.txt",
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+			shellPath = /bin/sh;
+			shellScript = "diff \"${PODS_PODFILE_DIR_PATH}/Podfile.lock\" \"${PODS_ROOT}/Manifest.lock\" > /dev/null\nif [ $? != 0 ] ; then\n    # print error to STDERR\n    echo \"error: The sandbox is not in sync with the Podfile.lock. Run 'pod install' or update your CocoaPods installation.\" >&2\n    exit 1\nfi\n# This output is used by Xcode 'outputs' to avoid re-running this script phase.\necho \"SUCCESS\" > \"${SCRIPT_OUTPUT_FILE_0}\"\n";
+			showEnvVarsInLog = 0;
+		};
+		760EC498A0BCEB4F4EBE7500 /* [CP] Copy Pods Resources */ = {
+			isa = PBXShellScriptBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			inputFileListPaths = (
+				"${PODS_ROOT}/Target Support Files/Pods-PuzzleSliding-PuzzleSlidingUITests/Pods-PuzzleSliding-PuzzleSlidingUITests-resources-${CONFIGURATION}-input-files.xcfilelist",
+			);
+			name = "[CP] Copy Pods Resources";
+			outputFileListPaths = (
+				"${PODS_ROOT}/Target Support Files/Pods-PuzzleSliding-PuzzleSlidingUITests/Pods-PuzzleSliding-PuzzleSlidingUITests-resources-${CONFIGURATION}-output-files.xcfilelist",
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+			shellPath = /bin/sh;
+			shellScript = "\"${PODS_ROOT}/Target Support Files/Pods-PuzzleSliding-PuzzleSlidingUITests/Pods-PuzzleSliding-PuzzleSlidingUITests-resources.sh\"\n";
+			showEnvVarsInLog = 0;
+		};
+		B791132FC159FAC819350F35 /* [CP] Copy Pods Resources */ = {
+			isa = PBXShellScriptBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			inputFileListPaths = (
+				"${PODS_ROOT}/Target Support Files/Pods-PuzzleSliding/Pods-PuzzleSliding-resources-${CONFIGURATION}-input-files.xcfilelist",
+			);
+			name = "[CP] Copy Pods Resources";
+			outputFileListPaths = (
+				"${PODS_ROOT}/Target Support Files/Pods-PuzzleSliding/Pods-PuzzleSliding-resources-${CONFIGURATION}-output-files.xcfilelist",
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+			shellPath = /bin/sh;
+			shellScript = "\"${PODS_ROOT}/Target Support Files/Pods-PuzzleSliding/Pods-PuzzleSliding-resources.sh\"\n";
+			showEnvVarsInLog = 0;
+		};
+		F2B1454B927A9EEC902E79E2 /* [CP] Check Pods Manifest.lock */ = {
+			isa = PBXShellScriptBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			inputFileListPaths = (
+			);
+			inputPaths = (
+				"${PODS_PODFILE_DIR_PATH}/Podfile.lock",
+				"${PODS_ROOT}/Manifest.lock",
+			);
+			name = "[CP] Check Pods Manifest.lock";
+			outputFileListPaths = (
+			);
+			outputPaths = (
+				"$(DERIVED_FILE_DIR)/Pods-PuzzleSliding-checkManifestLockResult.txt",
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+			shellPath = /bin/sh;
+			shellScript = "diff \"${PODS_PODFILE_DIR_PATH}/Podfile.lock\" \"${PODS_ROOT}/Manifest.lock\" > /dev/null\nif [ $? != 0 ] ; then\n    # print error to STDERR\n    echo \"error: The sandbox is not in sync with the Podfile.lock. Run 'pod install' or update your CocoaPods installation.\" >&2\n    exit 1\nfi\n# This output is used by Xcode 'outputs' to avoid re-running this script phase.\necho \"SUCCESS\" > \"${SCRIPT_OUTPUT_FILE_0}\"\n";
+			showEnvVarsInLog = 0;
+		};
+/* End PBXShellScriptBuildPhase section */
+
 /* Begin PBXSourcesBuildPhase section */
 		A3DB3FAD2C97D7A50069D1F1 /* Sources */ = {
 			isa = PBXSourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
+				A313C1D22CA6901900D7F3DD /* UpdateChecker.swift in Sources */,
+				A3DB3FE12C97D7E10069D1F1 /* PuzzleView.swift in Sources */,
 				A3DB3FB72C97D7A50069D1F1 /* ContentView.swift in Sources */,
 				A3DB3FB52C97D7A50069D1F1 /* PuzzleSlidingApp.swift in Sources */,
+				A36CD2D32CA510C20092C0C9 /* BannerAdView.swift in Sources */,
+				A3DB3FE92C9830F30069D1F1 /* Constanst.swift in Sources */,
+				A3DB3FDF2C97D7C70069D1F1 /* GameModel.swift in Sources */,
+				A3DB3FE32C97D8B20069D1F1 /* TitleView.swift in Sources */,
+				A313C1CF2CA6603000D7F3DD /* CountdownTimer.swift in Sources */,
+				A313C1CC2CA65DF400D7F3DD /* InterstitialViewModel.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -416,64 +620,84 @@
 		};
 		A3DB3FD62C97D7A70069D1F1 /* Debug */ = {
 			isa = XCBuildConfiguration;
+			baseConfigurationReference = 456B5687FBF238F2083D5BBB /* Pods-PuzzleSliding.debug.xcconfig */;
 			buildSettings = {
 				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
 				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
 				CODE_SIGN_STYLE = Automatic;
-				CURRENT_PROJECT_VERSION = 1;
+				CURRENT_PROJECT_VERSION = 18;
 				DEVELOPMENT_ASSET_PATHS = "\"PuzzleSliding/Preview Content\"";
+				DEVELOPMENT_TEAM = W55P3GMF82;
 				ENABLE_PREVIEWS = YES;
+				ENABLE_USER_SCRIPT_SANDBOXING = NO;
 				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_FILE = PuzzleSliding/Info.plist;
+				INFOPLIST_KEY_CFBundleDisplayName = "Brain Teaser Quest";
 				INFOPLIST_KEY_UIApplicationSceneManifest_Generation = YES;
 				INFOPLIST_KEY_UIApplicationSupportsIndirectInputEvents = YES;
 				INFOPLIST_KEY_UILaunchScreen_Generation = YES;
-				INFOPLIST_KEY_UISupportedInterfaceOrientations_iPad = "UIInterfaceOrientationPortrait UIInterfaceOrientationPortraitUpsideDown UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight";
-				INFOPLIST_KEY_UISupportedInterfaceOrientations_iPhone = "UIInterfaceOrientationPortrait UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight";
+				INFOPLIST_KEY_UISupportedInterfaceOrientations = UIInterfaceOrientationPortrait;
+				INFOPLIST_KEY_UISupportedInterfaceOrientations_iPad = "UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight UIInterfaceOrientationPortrait UIInterfaceOrientationPortraitUpsideDown";
+				IPHONEOS_DEPLOYMENT_TARGET = 16.0;
 				LD_RUNPATH_SEARCH_PATHS = (
 					"$(inherited)",
 					"@executable_path/Frameworks",
 				);
-				MARKETING_VERSION = 1.0;
+				MARKETING_VERSION = 1.1;
 				PRODUCT_BUNDLE_IDENTIFIER = quy.PuzzleSliding;
 				PRODUCT_NAME = "$(TARGET_NAME)";
+				SUPPORTED_PLATFORMS = "iphoneos iphonesimulator";
+				SUPPORTS_MACCATALYST = NO;
+				SUPPORTS_MAC_DESIGNED_FOR_IPHONE_IPAD = NO;
+				SUPPORTS_XR_DESIGNED_FOR_IPHONE_IPAD = NO;
 				SWIFT_EMIT_LOC_STRINGS = YES;
 				SWIFT_VERSION = 5.0;
-				TARGETED_DEVICE_FAMILY = "1,2";
+				TARGETED_DEVICE_FAMILY = 1;
 			};
 			name = Debug;
 		};
 		A3DB3FD72C97D7A70069D1F1 /* Release */ = {
 			isa = XCBuildConfiguration;
+			baseConfigurationReference = BA07522DF50238AFB82B431E /* Pods-PuzzleSliding.release.xcconfig */;
 			buildSettings = {
 				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
 				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
 				CODE_SIGN_STYLE = Automatic;
-				CURRENT_PROJECT_VERSION = 1;
+				CURRENT_PROJECT_VERSION = 18;
 				DEVELOPMENT_ASSET_PATHS = "\"PuzzleSliding/Preview Content\"";
+				DEVELOPMENT_TEAM = W55P3GMF82;
 				ENABLE_PREVIEWS = YES;
+				ENABLE_USER_SCRIPT_SANDBOXING = NO;
 				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_FILE = PuzzleSliding/Info.plist;
+				INFOPLIST_KEY_CFBundleDisplayName = "Brain Teaser Quest";
 				INFOPLIST_KEY_UIApplicationSceneManifest_Generation = YES;
 				INFOPLIST_KEY_UIApplicationSupportsIndirectInputEvents = YES;
 				INFOPLIST_KEY_UILaunchScreen_Generation = YES;
-				INFOPLIST_KEY_UISupportedInterfaceOrientations_iPad = "UIInterfaceOrientationPortrait UIInterfaceOrientationPortraitUpsideDown UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight";
-				INFOPLIST_KEY_UISupportedInterfaceOrientations_iPhone = "UIInterfaceOrientationPortrait UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight";
+				INFOPLIST_KEY_UISupportedInterfaceOrientations = UIInterfaceOrientationPortrait;
+				INFOPLIST_KEY_UISupportedInterfaceOrientations_iPad = "UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight UIInterfaceOrientationPortrait UIInterfaceOrientationPortraitUpsideDown";
+				IPHONEOS_DEPLOYMENT_TARGET = 16.0;
 				LD_RUNPATH_SEARCH_PATHS = (
 					"$(inherited)",
 					"@executable_path/Frameworks",
 				);
-				MARKETING_VERSION = 1.0;
+				MARKETING_VERSION = 1.1;
 				PRODUCT_BUNDLE_IDENTIFIER = quy.PuzzleSliding;
 				PRODUCT_NAME = "$(TARGET_NAME)";
+				SUPPORTED_PLATFORMS = "iphoneos iphonesimulator";
+				SUPPORTS_MACCATALYST = NO;
+				SUPPORTS_MAC_DESIGNED_FOR_IPHONE_IPAD = NO;
+				SUPPORTS_XR_DESIGNED_FOR_IPHONE_IPAD = NO;
 				SWIFT_EMIT_LOC_STRINGS = YES;
 				SWIFT_VERSION = 5.0;
-				TARGETED_DEVICE_FAMILY = "1,2";
+				TARGETED_DEVICE_FAMILY = 1;
 			};
 			name = Release;
 		};
 		A3DB3FD92C97D7A70069D1F1 /* Debug */ = {
 			isa = XCBuildConfiguration;
+			baseConfigurationReference = 1347DFE72B0018D5E7E4CED6 /* Pods-PuzzleSlidingTests.debug.xcconfig */;
 			buildSettings = {
-				ALWAYS_EMBED_SWIFT_STANDARD_LIBRARIES = YES;
 				BUNDLE_LOADER = "$(TEST_HOST)";
 				CODE_SIGN_STYLE = Automatic;
 				CURRENT_PROJECT_VERSION = 1;
@@ -491,8 +715,8 @@
 		};
 		A3DB3FDA2C97D7A70069D1F1 /* Release */ = {
 			isa = XCBuildConfiguration;
+			baseConfigurationReference = 39637ECFD63CF6E3E9D6B19E /* Pods-PuzzleSlidingTests.release.xcconfig */;
 			buildSettings = {
-				ALWAYS_EMBED_SWIFT_STANDARD_LIBRARIES = YES;
 				BUNDLE_LOADER = "$(TEST_HOST)";
 				CODE_SIGN_STYLE = Automatic;
 				CURRENT_PROJECT_VERSION = 1;
@@ -510,8 +734,8 @@
 		};
 		A3DB3FDC2C97D7A70069D1F1 /* Debug */ = {
 			isa = XCBuildConfiguration;
+			baseConfigurationReference = CA92E9AC968494BC03991995 /* Pods-PuzzleSliding-PuzzleSlidingUITests.debug.xcconfig */;
 			buildSettings = {
-				ALWAYS_EMBED_SWIFT_STANDARD_LIBRARIES = YES;
 				CODE_SIGN_STYLE = Automatic;
 				CURRENT_PROJECT_VERSION = 1;
 				GENERATE_INFOPLIST_FILE = YES;
@@ -527,8 +751,8 @@
 		};
 		A3DB3FDD2C97D7A70069D1F1 /* Release */ = {
 			isa = XCBuildConfiguration;
+			baseConfigurationReference = 41441ED08706CEB45C792399 /* Pods-PuzzleSliding-PuzzleSlidingUITests.release.xcconfig */;
 			buildSettings = {
-				ALWAYS_EMBED_SWIFT_STANDARD_LIBRARIES = YES;
 				CODE_SIGN_STYLE = Automatic;
 				CURRENT_PROJECT_VERSION = 1;
 				GENERATE_INFOPLIST_FILE = YES;
