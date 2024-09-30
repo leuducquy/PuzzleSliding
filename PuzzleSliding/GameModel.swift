@@ -10,6 +10,25 @@ import SwiftUI
 struct Tile: Identifiable {
     let id: Int
     var value: Int
+    func generateTiles(for level: String) -> [Tile] {
+        let tileCount: Int
+        switch level {
+        case "3x3":
+            tileCount = 9
+        case "4x4":
+            tileCount = 16
+        case "5x5":
+            tileCount = 25
+        default:
+            tileCount = 16 // Default to 4x4
+        }
+        
+        var tiles = [Tile]()
+        for i in 0..<tileCount {
+            tiles.append(Tile(id: i, value: i))
+        }
+        return tiles
+    }
 }
 
 import SwiftUI
