@@ -9,15 +9,15 @@ import SwiftUI
 
 struct ContentView: View {
     let levels = [
-          
+        (name: "3x3", locked: false),
            (name: "4x4", locked: false),
-//            (name: "5x5", locked: false),
-//            (name: "6x6", locked: false),
+            (name: "5x5", locked: false),
+            (name: "6x6", locked: false),
           
         ]
-        
+    @State private var selectedLevel: String = "" 
         @State private var showAlert = false
-        
+   
         var body: some View {
             NavigationView {
                 ZStack {
@@ -29,7 +29,7 @@ struct ContentView: View {
                     VStack {
                         ForEach(levels, id: \.name) { level in
                             if !level.locked {
-                                NavigationLink(destination: PuzzleView(level: level.name)) {
+                                NavigationLink(destination:  PuzzleView(game: PuzzleGame(level: level.name), level: level.name)) {
                                     HStack {
                                         Text(level.name)
                                             .font(.largeTitle)

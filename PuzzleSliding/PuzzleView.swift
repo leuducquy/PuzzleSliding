@@ -10,13 +10,14 @@ struct PuzzleView: View {
     private let viewModel = InterstitialViewModel()
     @StateObject private var countdownTimer = CountdownTimer()
     @State private var showGameOverAlert = false
-    @ObservedObject var game = PuzzleGame()
+    @ObservedObject var game: PuzzleGame  // No default initialization here
     @State private var showAlert = false
     @State private var alertMessage = ""
     @Environment(\.dismiss) var dismiss
    var  level: String = ""
     
     var columns: Int {
+     
         switch level {
         case "3x3":
             return 3
@@ -34,7 +35,14 @@ struct PuzzleView: View {
             return 4 // Default to 4x4
         }
     }
-    
+    // Dynamically calculate tile size
+    var tileSize: CGFloat {
+        let screenWidth = UIScreen.main.bounds.width
+        let spacing: CGFloat = 10 // Adjust spacing between tiles if needed
+        let sizeOftile = (screenWidth - CGFloat(columns + 1) * spacing) / CGFloat(columns)
+       
+        return sizeOftile
+    }
     var body: some View {
         VStack {
             Text("Your Points: \(game.points)")
@@ -44,9 +52,12 @@ struct PuzzleView: View {
             
             LazyVGrid(columns: Array(repeating: GridItem(.flexible()), count: columns), spacing: 10) {
                 ForEach(game.tiles) { tile in
-                    TileView(tile: tile)
+                    TileView(tile: tile, columns: columns )
+                        .frame(width: tileSize, height: tileSize)
                         .onTapGesture {
+                          
                             if tile.value != 0 {
+                              
                                 if let index = game.tiles.firstIndex(where: { $0.id == tile.id }) {
                                     game.moveTile(at: index)
                                     if game.checkSolution() {
@@ -97,6 +108,7 @@ struct PuzzleView: View {
             .buttonStyle(PlainButtonStyle())
         }
         .onAppear {
+            print("PuzzleView level: \(level)") // This will show if the level is passed correctly
               if !countdownTimer.isComplete {
                 startNewGame()
               }
