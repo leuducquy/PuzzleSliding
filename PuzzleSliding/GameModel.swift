@@ -21,13 +21,47 @@ class PuzzleGame: ObservableObject {
    
     
     init(level: String) {
-        // Determine grid size based on level
+    
         self.tiles = self.generateTiles(for: level)
+      
         emptyTileIndex = self.tiles.firstIndex(where: { $0.value == 0 }) ?? self.tiles.count - 1
                points = UserDefaults.standard.integer(forKey: pointsKey)
         self.shuffleTiles()
+
     }
-    
+    // test corect
+    private func setupTiles(level: String) {
+           var tileCount: Int = 0
+           
+           switch level {
+           case "3x3":
+               tileCount = 9
+               // Initialize tiles in correct order
+               tiles = (1..<tileCount).map { Tile(id: $0, value: $0) }
+           case "4x4":
+               tileCount = 16
+               tiles = (0..<tileCount).map { Tile(id: $0, value: $0) }
+           case "5x5":
+               tileCount = 25
+               tiles = (0..<tileCount).map { Tile(id: $0, value: $0) }
+           case "6x6":
+               tileCount = 36
+               tiles = (0..<tileCount).map { Tile(id: $0, value: $0) }
+           case "7x7":
+               tileCount = 49
+               tiles = (0..<tileCount).map { Tile(id: $0, value: $0) }
+           case "8x8":
+               tileCount = 64
+               tiles = (0..<tileCount).map { Tile(id: $0, value: $0) }
+           default:
+               tileCount = 9 // Default to 3x3
+               tiles = (0..<tileCount).map { Tile(id: $0, value: $0) }
+               tiles[8].value = 0 // Set the last tile as the empty one
+           }
+
+      
+          
+       }
     // Function to generate the tiles based on the grid size
     func generateTiles(for level: String) -> [Tile] {
        

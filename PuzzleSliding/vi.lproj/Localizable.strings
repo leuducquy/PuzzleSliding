@@ -1,0 +1,16 @@
+/* 
+  Localizable.strings
+  PuzzleSliding
+
+  Created by leu ducquy on 9/30/24.
+  
+*/
+"points" = "Điểm của bạn: ";
+"congratulations" = "Chúc mừng! Bạn đã giải được câu đố!";
+"keepTrying" = "Câu đố vẫn chưa được giải. Hãy tiếp tục cố gắng!";
+"shuffle" = "Tạo lại";
+"checkSolution" = "Kiểm tra kết quả";
+"updateApp" = "Có phiên bản mới";
+"newVersion" = "Phiên bản mới hơn của ứng dụng có sẵn trên App Store. Vui lòng cập nhật.";
+"later" ="Để sau";
+"update" = "Cặp nhật";

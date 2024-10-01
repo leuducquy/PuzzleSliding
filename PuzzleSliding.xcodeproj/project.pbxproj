@@ -13,6 +13,7 @@
 		A313C1CC2CA65DF400D7F3DD /* InterstitialViewModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = A313C1CB2CA65DEF00D7F3DD /* InterstitialViewModel.swift */; };
 		A313C1CF2CA6603000D7F3DD /* CountdownTimer.swift in Sources */ = {isa = PBXBuildFile; fileRef = A313C1CE2CA6602200D7F3DD /* CountdownTimer.swift */; };
 		A313C1D22CA6901900D7F3DD /* UpdateChecker.swift in Sources */ = {isa = PBXBuildFile; fileRef = A313C1D12CA6900A00D7F3DD /* UpdateChecker.swift */; };
+		A313C1D52CAA5DF100D7F3DD /* Localizable.strings in Resources */ = {isa = PBXBuildFile; fileRef = A313C1D32CAA5DF100D7F3DD /* Localizable.strings */; };
 		A36CD2D32CA510C20092C0C9 /* BannerAdView.swift in Sources */ = {isa = PBXBuildFile; fileRef = A36CD2D22CA510BE0092C0C9 /* BannerAdView.swift */; };
 		A3DB3FB52C97D7A50069D1F1 /* PuzzleSlidingApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = A3DB3FB42C97D7A50069D1F1 /* PuzzleSlidingApp.swift */; };
 		A3DB3FB72C97D7A50069D1F1 /* ContentView.swift in Sources */ = {isa = PBXBuildFile; fileRef = A3DB3FB62C97D7A50069D1F1 /* ContentView.swift */; };
@@ -55,6 +56,8 @@
 		A313C1CB2CA65DEF00D7F3DD /* InterstitialViewModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = InterstitialViewModel.swift; sourceTree = "<group>"; };
 		A313C1CE2CA6602200D7F3DD /* CountdownTimer.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CountdownTimer.swift; sourceTree = "<group>"; };
 		A313C1D12CA6900A00D7F3DD /* UpdateChecker.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = UpdateChecker.swift; sourceTree = "<group>"; };
+		A313C1D42CAA5DF100D7F3DD /* en */ = {isa = PBXFileReference; lastKnownFileType = text.plist.strings; name = en; path = en.lproj/Localizable.strings; sourceTree = "<group>"; };
+		A313C1D92CAA617800D7F3DD /* vi */ = {isa = PBXFileReference; lastKnownFileType = text.plist.strings; name = vi; path = vi.lproj/Localizable.strings; sourceTree = "<group>"; };
 		A36CD2D22CA510BE0092C0C9 /* BannerAdView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = BannerAdView.swift; sourceTree = "<group>"; };
 		A36CD2D42CA511740092C0C9 /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist; path = Info.plist; sourceTree = "<group>"; };
 		A3DB3FB12C97D7A50069D1F1 /* PuzzleSliding.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = PuzzleSliding.app; sourceTree = BUILT_PRODUCTS_DIR; };
@@ -183,6 +186,7 @@
 				A3DB3FE22C97D8B20069D1F1 /* TitleView.swift */,
 				A3DB3FE62C97E5F60069D1F1 /* Launch Screen.storyboard */,
 				A3DB3FE82C9830F30069D1F1 /* Constanst.swift */,
+				A313C1D32CAA5DF100D7F3DD /* Localizable.strings */,
 			);
 			path = PuzzleSliding;
 			sourceTree = "<group>";
@@ -303,6 +307,7 @@
 			knownRegions = (
 				en,
 				Base,
+				vi,
 			);
 			mainGroup = A3DB3FA82C97D7A50069D1F1;
 			packageReferences = (
@@ -324,6 +329,7 @@
 			buildActionMask = 2147483647;
 			files = (
 				A3DB3FE72C97E5F60069D1F1 /* Launch Screen.storyboard in Resources */,
+				A313C1D52CAA5DF100D7F3DD /* Localizable.strings in Resources */,
 				A3DB3FBC2C97D7A70069D1F1 /* Preview Assets.xcassets in Resources */,
 				A3DB3FB92C97D7A70069D1F1 /* Assets.xcassets in Resources */,
 			);
@@ -498,6 +504,18 @@
 		};
 /* End PBXTargetDependency section */
 
+/* Begin PBXVariantGroup section */
+		A313C1D32CAA5DF100D7F3DD /* Localizable.strings */ = {
+			isa = PBXVariantGroup;
+			children = (
+				A313C1D42CAA5DF100D7F3DD /* en */,
+				A313C1D92CAA617800D7F3DD /* vi */,
+			);
+			name = Localizable.strings;
+			sourceTree = "<group>";
+		};
+/* End PBXVariantGroup section */
+
 /* Begin XCBuildConfiguration section */
 		A3DB3FD32C97D7A70069D1F1 /* Debug */ = {
 			isa = XCBuildConfiguration;
@@ -625,7 +643,7 @@
 				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
 				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
 				CODE_SIGN_STYLE = Automatic;
-				CURRENT_PROJECT_VERSION = 1;
+				CURRENT_PROJECT_VERSION = 3;
 				DEVELOPMENT_ASSET_PATHS = "\"PuzzleSliding/Preview Content\"";
 				DEVELOPMENT_TEAM = W55P3GMF82;
 				ENABLE_PREVIEWS = YES;
@@ -643,7 +661,7 @@
 					"$(inherited)",
 					"@executable_path/Frameworks",
 				);
-				MARKETING_VERSION = 1.3;
+				MARKETING_VERSION = 1.4.1;
 				PRODUCT_BUNDLE_IDENTIFIER = quy.PuzzleSliding;
 				PRODUCT_NAME = "$(TARGET_NAME)";
 				SUPPORTED_PLATFORMS = "iphoneos iphonesimulator";
@@ -663,7 +681,7 @@
 				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
 				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
 				CODE_SIGN_STYLE = Automatic;
-				CURRENT_PROJECT_VERSION = 1;
+				CURRENT_PROJECT_VERSION = 3;
 				DEVELOPMENT_ASSET_PATHS = "\"PuzzleSliding/Preview Content\"";
 				DEVELOPMENT_TEAM = W55P3GMF82;
 				ENABLE_PREVIEWS = YES;
@@ -681,7 +699,7 @@
 					"$(inherited)",
 					"@executable_path/Frameworks",
 				);
-				MARKETING_VERSION = 1.3;
+				MARKETING_VERSION = 1.4.1;
 				PRODUCT_BUNDLE_IDENTIFIER = quy.PuzzleSliding;
 				PRODUCT_NAME = "$(TARGET_NAME)";
 				SUPPORTED_PLATFORMS = "iphoneos iphonesimulator";

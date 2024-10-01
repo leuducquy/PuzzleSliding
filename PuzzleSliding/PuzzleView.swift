@@ -38,22 +38,23 @@ struct PuzzleView: View {
     // Dynamically calculate tile size
     var tileSize: CGFloat {
         let screenWidth = UIScreen.main.bounds.width
-        let spacing: CGFloat = 10 // Adjust spacing between tiles if needed
-        let sizeOftile = (screenWidth - CGFloat(columns + 1) * spacing) / CGFloat(columns)
+      // Adjust spacing between tiles if needed
+        let sizeOftile = (screenWidth - CGFloat(columns ) ) / CGFloat(columns)
        
         return sizeOftile
     }
     var body: some View {
         VStack {
-            Text("Your Points: \(game.points)")
+            Text("\(NSLocalizedString("points", comment: "")) \(game.points)")
+         
                 .font(.title)
                 .padding()
                 .foregroundColor(.white)
             
-            LazyVGrid(columns: Array(repeating: GridItem(.flexible()), count: columns), spacing: 10) {
+            LazyVGrid(columns: Array(repeating: GridItem(.flexible(),spacing: 0), count: columns), spacing: 0) {
                 ForEach(game.tiles) { tile in
                     TileView(tile: tile, columns: columns )
-                        .frame(width: tileSize, height: tileSize)
+                        .frame(width: tileSize + 1, height: tileSize + 1)
                         .onTapGesture {
                           
                             if tile.value != 0 {
@@ -61,7 +62,7 @@ struct PuzzleView: View {
                                 if let index = game.tiles.firstIndex(where: { $0.id == tile.id }) {
                                     game.moveTile(at: index)
                                     if game.checkSolution() {
-                                        alertMessage = "Congratulations! You solved the puzzle!"
+                                        alertMessage = NSLocalizedString("congratulations", comment: "")
                                         showAlert = true
                                     }
                                 }
@@ -69,46 +70,48 @@ struct PuzzleView: View {
                         }
                 }
             }
-            .padding()
-            
+            .border(Color.brown, width: 5) // Thick border around the game board
+            .padding(0) // Remove padding inside LazyVGrid
+            Spacer().frame(height: 40)
             // Shuffle Button
             Button(action: {
-                game.shuffleTiles() // Call the shuffle method
+             
                 countdownTimer.pause()
                 startNewGame()
             }) {
-                Text("Shuffle")
+                Text("shuffle")
                     .font(.headline)
                     .padding(.all, 20)
                     .background(Constants.Colors.WoodColor)
                     .foregroundColor(.white)
-                    .cornerRadius(8)
-                    .shadow(color: Constants.Colors.WoodColor, radius: 10, x: 0, y: 5)
+                 
+                   
             }
             .buttonStyle(PlainButtonStyle())
       
             // Check Solution Button
             Button(action: {
                 if game.checkSolution() {
-                    alertMessage = "Congratulations! You solved the puzzle!"
-                    game.shuffleTiles() // Call the shuffle method
+                    alertMessage =  NSLocalizedString("congratulations", comment: "")
+                    countdownTimer.pause()
+                    startNewGame()
                 } else {
-                    alertMessage = "The puzzle is not yet solved. Keep trying!"
+                    alertMessage =  NSLocalizedString("keepTrying", comment: "")
                 }
                 showAlert = true
             }) {
-                Text("Check Solution")
+                Text(NSLocalizedString("checkSolution", comment: ""))
                     .font(.headline)
                     .padding(.all, 20)
                     .background(Constants.Colors.WoodColor)
                     .foregroundColor(.white)
                     .cornerRadius(8)
-                    .shadow(color: Constants.Colors.WoodColor, radius: 10, x: 0, y: 5)
+                  
             }
             .buttonStyle(PlainButtonStyle())
         }
         .onAppear {
-            print("PuzzleView level: \(level)") // This will show if the level is passed correctly
+          
               if !countdownTimer.isComplete {
                 startNewGame()
               }
@@ -129,7 +132,7 @@ struct PuzzleView: View {
        
         .alert(isPresented: $showAlert) {
             Alert(
-                title: Text("Puzzle Status"),
+                title: Text(""),
                 message: Text(alertMessage),
                 dismissButton: .default(
                     Text("OK"),
@@ -157,6 +160,7 @@ struct PuzzleView: View {
     }
     private func startNewGame() {
         countdownTimer.start()
+        game.shuffleTiles()
         Task {
           await viewModel.loadAd()
         }

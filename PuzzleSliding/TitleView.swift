@@ -24,7 +24,7 @@ struct TileView: View {
             } else {
                 Color.clear
             }
-        }
+        }.padding(0)
        
     }
     private func tileFontSize(for columns: Int) -> CGFloat {
