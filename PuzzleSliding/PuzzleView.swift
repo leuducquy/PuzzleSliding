@@ -7,6 +7,10 @@
 import SwiftUI
 import GoogleMobileAds
 struct PuzzleView: View {
+   
+    
+    @ObservedObject var inAppPurchaseManager = InAppPurchaseManager.shared
+  
     private let viewModel = InterstitialViewModel()
     @StateObject private var countdownTimer = CountdownTimer()
     @State private var showGameOverAlert = false
@@ -45,11 +49,33 @@ struct PuzzleView: View {
     }
     var body: some View {
         VStack {
+          
+                    if !UserDefaults.standard.bool(forKey: Constants.AppKey.AdRemoves){
+                        
+                        Button(action: {
+                            if let product = inAppPurchaseManager.products.first {
+                                inAppPurchaseManager.purchase(product: product)
+                               
+                            }
+                        }) {
+                            Text("Remove Ads")
+                                .font(.system(size: Constants.dynamicFontSize)) // Set dynamic font size
+                                .padding()
+                                .background(Color.green)
+                                .foregroundColor(.white)
+                                .cornerRadius(10)
+                                
+                        }.frame(width: nil, height: 40)
+                    }
+             
+           
+
             Text("\(NSLocalizedString("points", comment: "")) \(game.points)")
          
-                .font(.title)
+                .font(.system(size: Constants.dynamicFontSize)) // Set dynamic font size
                 .padding()
                 .foregroundColor(.white)
+              
             
             LazyVGrid(columns: Array(repeating: GridItem(.flexible(),spacing: 0), count: columns), spacing: 0) {
                 ForEach(game.tiles) { tile in
@@ -72,43 +98,53 @@ struct PuzzleView: View {
             }
             .border(Color.brown, width: 5) // Thick border around the game board
             .padding(0) // Remove padding inside LazyVGrid
-            Spacer().frame(height: 40)
+            Spacer().frame(height: Constants.dynamicFontSize)
             // Shuffle Button
-            Button(action: {
-             
-                countdownTimer.pause()
-                startNewGame()
-            }) {
-                Text("shuffle")
-                    .font(.headline)
-                    .padding(.all, 20)
-                    .background(Constants.Colors.WoodColor)
-                    .foregroundColor(.white)
+            HStack
+            {
+                Button(action: {
                  
-                   
-            }
-            .buttonStyle(PlainButtonStyle())
-      
-            // Check Solution Button
-            Button(action: {
-                if game.checkSolution() {
-                    alertMessage =  NSLocalizedString("congratulations", comment: "")
                     countdownTimer.pause()
                     startNewGame()
-                } else {
-                    alertMessage =  NSLocalizedString("keepTrying", comment: "")
+                }) {
+                    Text("shuffle")
+                        .font(.system(size: Constants.dynamicFontSize)) // Set dynamic font size
+                        .padding(.all, 10)
+                        .background(Constants.Colors.WoodColor)
+                        .foregroundColor(.white)
+                     
+                       
                 }
-                showAlert = true
-            }) {
-                Text(NSLocalizedString("checkSolution", comment: ""))
-                    .font(.headline)
-                    .padding(.all, 20)
-                    .background(Constants.Colors.WoodColor)
-                    .foregroundColor(.white)
-                    .cornerRadius(8)
-                  
+                .buttonStyle(PlainButtonStyle())
+                .frame(width: nil, height: Constants.dynamicFontSize )
+          
+                // Check Solution Button
+                Button(action: {
+                    if game.checkSolution() {
+                        alertMessage =  NSLocalizedString("congratulations", comment: "")
+                        countdownTimer.pause()
+                        startNewGame()
+                    } else {
+                        alertMessage =  NSLocalizedString("keepTrying", comment: "")
+                    }
+                    showAlert = true
+                }) {
+                    Text(NSLocalizedString("checkSolution", comment: ""))
+                        .font(.system(size: Constants.dynamicFontSize)) // Set dynamic font size
+                        .padding(.all, 10)
+                        .background(Constants.Colors.WoodColor)
+                        .foregroundColor(.white)
+                        .cornerRadius(8)
+                      
+                }
+                .buttonStyle(PlainButtonStyle())
             }
-            .buttonStyle(PlainButtonStyle())
+            if !inAppPurchaseManager.adsRemoved {
+                // Integrating the BannerAdView at the bottom
+                BannerAdView().frame(minWidth: 0, maxWidth: .infinity, minHeight: 0, maxHeight: 50)
+                    .frame(width: GADAdSizeBanner.size.width, height: GADAdSizeBanner.size.height)
+            }
+            Spacer()
         }
         .onAppear {
           
@@ -151,12 +187,11 @@ struct PuzzleView: View {
                         .foregroundStyle(Color.white)
                 }
             }
-        }
+        }.padding(.top,10)
+           
       
-        Spacer()
-                   // Integrating the BannerAdView at the bottom
-        BannerAdView().frame(minWidth: 0, maxWidth: .infinity, minHeight: 0, maxHeight: 50)
-                        .frame(width: GADAdSizeBanner.size.width, height: GADAdSizeBanner.size.height)
+        
+       
     }
     private func startNewGame() {
         countdownTimer.start()
@@ -165,6 +200,7 @@ struct PuzzleView: View {
           await viewModel.loadAd()
         }
       }
+    
 }
 
 

@@ -48,10 +48,15 @@ struct Constants {
         static let FullScrenAds = "ca-app-pub-3733116056188444/5638436186"
         static let bundleId = "quy.PuzzleSliding"
         static let AppUrl = "https://apps.apple.com/vn/app/brain-teaser-quest/id6689494597"
+        static let ProductId = "quy.PuzzleSliding.InAppPuchase"
+        static let AdRemoves = "adsRemoved"
         
     }
   
-    
+    static var dynamicFontSize: CGFloat {
+           let screenHeight = UIScreen.main.bounds.height
+           return screenHeight * 0.03 // Adjust this multiplier as needed
+       }
 }
 
 extension Color {

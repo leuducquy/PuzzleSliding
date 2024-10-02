@@ -14,6 +14,8 @@
 		A313C1CF2CA6603000D7F3DD /* CountdownTimer.swift in Sources */ = {isa = PBXBuildFile; fileRef = A313C1CE2CA6602200D7F3DD /* CountdownTimer.swift */; };
 		A313C1D22CA6901900D7F3DD /* UpdateChecker.swift in Sources */ = {isa = PBXBuildFile; fileRef = A313C1D12CA6900A00D7F3DD /* UpdateChecker.swift */; };
 		A313C1D52CAA5DF100D7F3DD /* Localizable.strings in Resources */ = {isa = PBXBuildFile; fileRef = A313C1D32CAA5DF100D7F3DD /* Localizable.strings */; };
+		A313C1DC2CABBEBC00D7F3DD /* InAppPurchaseManager.swift in Sources */ = {isa = PBXBuildFile; fileRef = A313C1DB2CABBEB900D7F3DD /* InAppPurchaseManager.swift */; };
+		A313C1DE2CABE68600D7F3DD /* TestStoreKit.storekit in Resources */ = {isa = PBXBuildFile; fileRef = A313C1DD2CABE68600D7F3DD /* TestStoreKit.storekit */; };
 		A36CD2D32CA510C20092C0C9 /* BannerAdView.swift in Sources */ = {isa = PBXBuildFile; fileRef = A36CD2D22CA510BE0092C0C9 /* BannerAdView.swift */; };
 		A3DB3FB52C97D7A50069D1F1 /* PuzzleSlidingApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = A3DB3FB42C97D7A50069D1F1 /* PuzzleSlidingApp.swift */; };
 		A3DB3FB72C97D7A50069D1F1 /* ContentView.swift in Sources */ = {isa = PBXBuildFile; fileRef = A3DB3FB62C97D7A50069D1F1 /* ContentView.swift */; };
@@ -58,6 +60,8 @@
 		A313C1D12CA6900A00D7F3DD /* UpdateChecker.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = UpdateChecker.swift; sourceTree = "<group>"; };
 		A313C1D42CAA5DF100D7F3DD /* en */ = {isa = PBXFileReference; lastKnownFileType = text.plist.strings; name = en; path = en.lproj/Localizable.strings; sourceTree = "<group>"; };
 		A313C1D92CAA617800D7F3DD /* vi */ = {isa = PBXFileReference; lastKnownFileType = text.plist.strings; name = vi; path = vi.lproj/Localizable.strings; sourceTree = "<group>"; };
+		A313C1DB2CABBEB900D7F3DD /* InAppPurchaseManager.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = InAppPurchaseManager.swift; sourceTree = "<group>"; };
+		A313C1DD2CABE68600D7F3DD /* TestStoreKit.storekit */ = {isa = PBXFileReference; lastKnownFileType = text; path = TestStoreKit.storekit; sourceTree = "<group>"; };
 		A36CD2D22CA510BE0092C0C9 /* BannerAdView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = BannerAdView.swift; sourceTree = "<group>"; };
 		A36CD2D42CA511740092C0C9 /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist; path = Info.plist; sourceTree = "<group>"; };
 		A3DB3FB12C97D7A50069D1F1 /* PuzzleSliding.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = PuzzleSliding.app; sourceTree = BUILT_PRODUCTS_DIR; };
@@ -148,6 +152,14 @@
 			path = UpdateApp;
 			sourceTree = "<group>";
 		};
+		A313C1DA2CABBEAF00D7F3DD /* InAppPurchase */ = {
+			isa = PBXGroup;
+			children = (
+				A313C1DB2CABBEB900D7F3DD /* InAppPurchaseManager.swift */,
+			);
+			path = InAppPurchase;
+			sourceTree = "<group>";
+		};
 		A3DB3FA82C97D7A50069D1F1 = {
 			isa = PBXGroup;
 			children = (
@@ -173,6 +185,7 @@
 		A3DB3FB32C97D7A50069D1F1 /* PuzzleSliding */ = {
 			isa = PBXGroup;
 			children = (
+				A313C1DA2CABBEAF00D7F3DD /* InAppPurchase */,
 				A313C1D02CA6900100D7F3DD /* UpdateApp */,
 				A313C1CD2CA65E0C00D7F3DD /* AdsModel */,
 				A36CD2D42CA511740092C0C9 /* Info.plist */,
@@ -187,6 +200,7 @@
 				A3DB3FE62C97E5F60069D1F1 /* Launch Screen.storyboard */,
 				A3DB3FE82C9830F30069D1F1 /* Constanst.swift */,
 				A313C1D32CAA5DF100D7F3DD /* Localizable.strings */,
+				A313C1DD2CABE68600D7F3DD /* TestStoreKit.storekit */,
 			);
 			path = PuzzleSliding;
 			sourceTree = "<group>";
@@ -328,6 +342,7 @@
 			isa = PBXResourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
+				A313C1DE2CABE68600D7F3DD /* TestStoreKit.storekit in Resources */,
 				A3DB3FE72C97E5F60069D1F1 /* Launch Screen.storyboard in Resources */,
 				A313C1D52CAA5DF100D7F3DD /* Localizable.strings in Resources */,
 				A3DB3FBC2C97D7A70069D1F1 /* Preview Assets.xcassets in Resources */,
@@ -459,6 +474,7 @@
 			isa = PBXSourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
+				A313C1DC2CABBEBC00D7F3DD /* InAppPurchaseManager.swift in Sources */,
 				A313C1D22CA6901900D7F3DD /* UpdateChecker.swift in Sources */,
 				A3DB3FE12C97D7E10069D1F1 /* PuzzleView.swift in Sources */,
 				A3DB3FB72C97D7A50069D1F1 /* ContentView.swift in Sources */,
@@ -643,7 +659,7 @@
 				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
 				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
 				CODE_SIGN_STYLE = Automatic;
-				CURRENT_PROJECT_VERSION = 4;
+				CURRENT_PROJECT_VERSION = 2;
 				DEVELOPMENT_ASSET_PATHS = "\"PuzzleSliding/Preview Content\"";
 				DEVELOPMENT_TEAM = W55P3GMF82;
 				ENABLE_PREVIEWS = YES;
@@ -651,17 +667,18 @@
 				GENERATE_INFOPLIST_FILE = YES;
 				INFOPLIST_FILE = PuzzleSliding/Info.plist;
 				INFOPLIST_KEY_CFBundleDisplayName = "Brain Teaser Quest";
+				INFOPLIST_KEY_LSApplicationCategoryType = "public.app-category.games";
+				INFOPLIST_KEY_NSUserTrackingUsageDescription = "This identifier will be used to deliver personalized ads to you.";
 				INFOPLIST_KEY_UIApplicationSceneManifest_Generation = YES;
 				INFOPLIST_KEY_UIApplicationSupportsIndirectInputEvents = YES;
 				INFOPLIST_KEY_UILaunchScreen_Generation = YES;
 				INFOPLIST_KEY_UISupportedInterfaceOrientations = UIInterfaceOrientationPortrait;
-				INFOPLIST_KEY_UISupportedInterfaceOrientations_iPad = "UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight UIInterfaceOrientationPortrait UIInterfaceOrientationPortraitUpsideDown";
-				IPHONEOS_DEPLOYMENT_TARGET = 16.0;
+				IPHONEOS_DEPLOYMENT_TARGET = 15.6;
 				LD_RUNPATH_SEARCH_PATHS = (
 					"$(inherited)",
 					"@executable_path/Frameworks",
 				);
-				MARKETING_VERSION = 1.4.1;
+				MARKETING_VERSION = 1.4.2;
 				PRODUCT_BUNDLE_IDENTIFIER = quy.PuzzleSliding;
 				PRODUCT_NAME = "$(TARGET_NAME)";
 				SUPPORTED_PLATFORMS = "iphoneos iphonesimulator";
@@ -681,7 +698,7 @@
 				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
 				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
 				CODE_SIGN_STYLE = Automatic;
-				CURRENT_PROJECT_VERSION = 4;
+				CURRENT_PROJECT_VERSION = 2;
 				DEVELOPMENT_ASSET_PATHS = "\"PuzzleSliding/Preview Content\"";
 				DEVELOPMENT_TEAM = W55P3GMF82;
 				ENABLE_PREVIEWS = YES;
@@ -689,17 +706,18 @@
 				GENERATE_INFOPLIST_FILE = YES;
 				INFOPLIST_FILE = PuzzleSliding/Info.plist;
 				INFOPLIST_KEY_CFBundleDisplayName = "Brain Teaser Quest";
+				INFOPLIST_KEY_LSApplicationCategoryType = "public.app-category.games";
+				INFOPLIST_KEY_NSUserTrackingUsageDescription = "This identifier will be used to deliver personalized ads to you.";
 				INFOPLIST_KEY_UIApplicationSceneManifest_Generation = YES;
 				INFOPLIST_KEY_UIApplicationSupportsIndirectInputEvents = YES;
 				INFOPLIST_KEY_UILaunchScreen_Generation = YES;
 				INFOPLIST_KEY_UISupportedInterfaceOrientations = UIInterfaceOrientationPortrait;
-				INFOPLIST_KEY_UISupportedInterfaceOrientations_iPad = "UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight UIInterfaceOrientationPortrait UIInterfaceOrientationPortraitUpsideDown";
-				IPHONEOS_DEPLOYMENT_TARGET = 16.0;
+				IPHONEOS_DEPLOYMENT_TARGET = 15.6;
 				LD_RUNPATH_SEARCH_PATHS = (
 					"$(inherited)",
 					"@executable_path/Frameworks",
 				);
-				MARKETING_VERSION = 1.4.1;
+				MARKETING_VERSION = 1.4.2;
 				PRODUCT_BUNDLE_IDENTIFIER = quy.PuzzleSliding;
 				PRODUCT_NAME = "$(TARGET_NAME)";
 				SUPPORTED_PLATFORMS = "iphoneos iphonesimulator";

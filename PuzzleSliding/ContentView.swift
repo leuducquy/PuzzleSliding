@@ -15,7 +15,8 @@ struct ContentView: View {
             (name: "6x6", locked: false),
           
         ]
-    @State private var selectedLevel: String = "" 
+    @ObservedObject var inAppPurchaseManager = InAppPurchaseManager.shared
+    @State private var selectedLevel: String = ""
         @State private var showAlert = false
    
         var body: some View {
@@ -69,8 +70,15 @@ struct ContentView: View {
                           message: Text("This level is locked. Complete previous levels to unlock."),
                           dismissButton: .default(Text("OK")))
                 }
+                .onAppear() {
+                    checkAppPurchase()
+                }
             }
         }
+    private func checkAppPurchase() {
+        inAppPurchaseManager.fetchProducts()
+        inAppPurchaseManager.adsRemoved = UserDefaults.standard.bool(forKey: Constants.AppKey.AdRemoves)
+    }
     }
 
 #Preview {
