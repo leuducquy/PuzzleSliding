@@ -173,7 +173,9 @@ struct PuzzleView: View {
                 dismissButton: .default(
                     Text("OK"),
                     action: {
-                               viewModel.showAd()
+                        if !UserDefaults.standard.bool(forKey: Constants.AppKey.AdRemoves){
+                            viewModel.showAd()
+                        }
                              })
                 
             )
