@@ -13,11 +13,10 @@ struct BannerAdView : UIViewRepresentable {
     @State private var banner: GADBannerView = GADBannerView(adSize: GADAdSizeBanner)
     
     func makeUIView(context: UIViewRepresentableContext<BannerAdView>) -> GADBannerView {
-        #if DEBUG
+//        let testAdUnitID = "ca-app-pub-3940256099942544/6300978111"
+//        banner.adUnitID = testAdUnitID
         banner.adUnitID = Constants.AppKey.Ads
-        #else
-        banner.adUnitID = Constants.AppKey.Ads
-        #endif
+      
 
         guard let rootViewController = UIApplication.shared.windows.first?.rootViewController else {
             return banner

@@ -15,12 +15,12 @@ struct ContentView: View {
             (name: "6x6", locked: false),
           
         ]
-    @ObservedObject var inAppPurchaseManager = InAppPurchaseManager.shared
+   
     @State private var selectedLevel: String = ""
         @State private var showAlert = false
    
         var body: some View {
-            NavigationView {
+            NavigationStack {
                 ZStack {
                     Image("backgound") // Replace with your background image
                         .resizable()
@@ -71,14 +71,11 @@ struct ContentView: View {
                           dismissButton: .default(Text("OK")))
                 }
                 .onAppear() {
-                    checkAppPurchase()
+
                 }
             }
         }
-    private func checkAppPurchase() {
-        inAppPurchaseManager.fetchProducts()
-        inAppPurchaseManager.adsRemoved = UserDefaults.standard.bool(forKey: Constants.AppKey.AdRemoves)
-    }
+
     }
 
 #Preview {

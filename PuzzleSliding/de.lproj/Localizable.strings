@@ -5,13 +5,14 @@
   Created by leu ducquy on 9/30/24.
   
 */
-"points" = "Your Points: ";
-"congratulations" = "Congratulations! You solved the puzzle!";
-"keepTrying" = "The puzzle is not yet solved. Keep trying!";
+"points" = "Ihre Punkte: ";
+"congratulations" = "Herzlichen Glückwunsch! Sie haben das Rätsel gelöst!";
+"keepTrying" = "Das Rätsel ist noch nicht gelöst. Versuchen Sie es weiter!";
 "shuffle" = "Shuffle";
-"checkSolution" = "Check Solution";
-"updateApp" = "Update Available";
-"newVersion" = "A newer version of the app is available on the App Store. Please update.";
-"later" = "later";
-"update" = "Update";
-"removeAds" = "Remove Ads";
+"checkSolution" = "Lösung prüfen";
+"updateApp" = "Update verfügbar";
+"newVersion" = "Eine neuere Version der App ist im App Store verfügbar. Bitte aktualisieren Sie.";
+"later" = "später";
+"update" = "Aktualisieren";
+"removeAds" = "Anzeigen entfernen";
+"restorePuchase"= "Einkäufe wiederherstellen";

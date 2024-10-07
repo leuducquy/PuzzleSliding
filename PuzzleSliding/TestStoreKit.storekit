@@ -21,11 +21,11 @@
       "localizations" : [
         {
           "description" : "Test App purchase",
-          "displayName" : "indestructible Stone",
+          "displayName" : "Remove All Ads",
           "locale" : "en_US"
         }
       ],
-      "productID" : "quy.PuzzleSliding",
+      "productID" : "quy.PuzzleSliding.InAppPuchase",
       "referenceName" : "Remove Ads.",
       "type" : "NonConsumable"
     }

@@ -10,8 +10,9 @@ import SwiftUI
 import AppTrackingTransparency
 import AdSupport
 struct Constants {
-   
 
+    static let widthScreen =  UIScreen.main.bounds.width
+    static  let heightScreen =  UIScreen.main.bounds.height
    
   static public  func requestPermission() {
         if #available(iOS 14, *) {
@@ -52,12 +53,64 @@ struct Constants {
         static let AdRemoves = "adsRemoved"
         
     }
-  
+  static  var isAdsRemoved: Bool {
+      return UserDefaults.standard.bool(forKey: AppKey.AdRemoves)
+    }
+
     static var dynamicFontSize: CGFloat {
            let screenHeight = UIScreen.main.bounds.height
            return screenHeight * 0.03 // Adjust this multiplier as needed
        }
 }
+struct TextAdsView: View {
+    var textTitle:String
+    var body: some View {
+        Text(textTitle)
+            .font(.system(size: 20))
+            .foregroundColor(.white)
+            .fontWeight(.bold)
+            .padding()
+            .background(LinearGradient(gradient: Gradient(colors: [Color.green, Color.blue]), startPoint: .leading, endPoint: .trailing))
+            .cornerRadius(10)
+    }
+    
+    
+}
+struct SpaceView: View {
+  
+    var body: some View {
+        Spacer().frame(height:20)
+    }
+    
+    
+}
+struct SpaceView40: View {
+  
+    var body: some View {
+        Spacer().frame(height:40)
+    }
+    
+    
+}
+struct NavigationBack: ViewModifier {
+    @Environment(\.dismiss)  var dissmis
+
+        func body(content: Content) -> some View {
+            content.navigationBarBackButtonHidden(true)
+                .toolbar {
+                    ToolbarItem(placement: .navigationBarLeading) {
+                        Button(action: {
+                            dissmis()
+                        }) {
+                            Image(systemName: "arrow.left.circle")
+                                .foregroundColor(.white)
+                                .font(.largeTitle)
+                        }
+                    }
+                }
+        }
+}
+
 
 extension Color {
     init(hex string: String) {

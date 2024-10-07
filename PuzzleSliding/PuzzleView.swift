@@ -9,8 +9,8 @@ import GoogleMobileAds
 struct PuzzleView: View {
    
     
-    @ObservedObject var inAppPurchaseManager = InAppPurchaseManager.shared
-  
+   
+    @State private var isNavigated = false
     private let viewModel = InterstitialViewModel()
     @StateObject private var countdownTimer = CountdownTimer()
     @State private var showGameOverAlert = false
@@ -48,151 +48,152 @@ struct PuzzleView: View {
         return sizeOftile
     }
     var body: some View {
-        VStack {
-          
-                    if !UserDefaults.standard.bool(forKey: Constants.AppKey.AdRemoves){
-                        
-                        Button(action: {
-                            if let product = inAppPurchaseManager.products.first {
-                                inAppPurchaseManager.purchase(product: product)
-                               
-                            }
-                        }) {
-                            Text("Remove Ads")
-                                .font(.system(size: Constants.dynamicFontSize)) // Set dynamic font size
-                                .padding()
-                                .background(Color.green)
-                                .foregroundColor(.white)
-                                .cornerRadius(10)
-                                
-                        }.frame(width: nil, height: 40)
-                    }
-             
-           
-
-            Text("\(NSLocalizedString("points", comment: "")) \(game.points)")
-         
-                .font(.system(size: Constants.dynamicFontSize)) // Set dynamic font size
-                .padding()
-                .foregroundColor(.white)
-              
+     
             
-            LazyVGrid(columns: Array(repeating: GridItem(.flexible(),spacing: 0), count: columns), spacing: 0) {
-                ForEach(game.tiles) { tile in
-                    TileView(tile: tile, columns: columns )
-                        .frame(width: tileSize + 1, height: tileSize + 1)
-                        .onTapGesture {
-                          
-                            if tile.value != 0 {
-                              
-                                if let index = game.tiles.firstIndex(where: { $0.id == tile.id }) {
-                                    game.moveTile(at: index)
-                                    if game.checkSolution() {
-                                        alertMessage = NSLocalizedString("congratulations", comment: "")
-                                        showAlert = true
+            VStack(spacing: 0)  {
+                SpaceView40()
+                if !Constants.isAdsRemoved{
+                    NavigationLink(destination: PurchaseView())
+                    {
+                        
+                        TextAdsView(textTitle: NSLocalizedString("removeAds", comment: ""))
+                        
+                        
+                        
+                        
+                        
+                        
+                    }.buttonStyle(.bordered)
+                      
+                       
+                        .simultaneousGesture(TapGesture().onEnded {
+                            print("NavigationLink tapped")
+                        })
+                    
+                }
+                
+                
+                
+                
+                Text("\(NSLocalizedString("points", comment: "")) \(game.points)")
+                
+                    .font(.system(size: Constants.dynamicFontSize)) // Set dynamic font size
+                    .padding(.all,0)
+                    .foregroundColor(.white)
+                    .frame(width:nil,height: 44)
+                
+                SpaceView()
+                LazyVGrid(columns: Array(repeating: GridItem(.flexible(),spacing: 0), count: columns), spacing: 0) {
+                    ForEach(game.tiles) { tile in
+                        TileView(tile: tile, columns: columns )
+                            .frame(width: tileSize + 1, height: tileSize + 1)
+                            .onTapGesture {
+                                
+                                if tile.value != 0 {
+                                    
+                                    if let index = game.tiles.firstIndex(where: { $0.id == tile.id }) {
+                                        game.moveTile(at: index)
+                                        if game.checkSolution() {
+                                            alertMessage = NSLocalizedString("congratulations", comment: "")
+                                            showAlert = true
+                                        }
                                     }
                                 }
                             }
-                        }
+                    }
                 }
-            }
-            .border(Color.brown, width: 5) // Thick border around the game board
-            .padding(0) // Remove padding inside LazyVGrid
-            Spacer().frame(height: Constants.dynamicFontSize)
-            // Shuffle Button
-            HStack
-            {
-                Button(action: {
-                 
-                    countdownTimer.pause()
-                    startNewGame()
-                }) {
-                    Text("shuffle")
-                        .font(.system(size: Constants.dynamicFontSize)) // Set dynamic font size
-                        .padding(.all, 10)
-                        .background(Constants.Colors.WoodColor)
-                        .foregroundColor(.white)
-                     
-                       
-                }
-                .buttonStyle(PlainButtonStyle())
-                .frame(width: nil, height: Constants.dynamicFontSize )
-          
-                // Check Solution Button
-                Button(action: {
-                    if game.checkSolution() {
-                        alertMessage =  NSLocalizedString("congratulations", comment: "")
+                .border(Color.brown, width: 5) // Thick border around the game board
+                .padding(0) // Remove padding inside LazyVGrid
+                SpaceView()
+                // Shuffle Button
+                HStack
+                {
+                    Button(action: {
+                        
                         countdownTimer.pause()
                         startNewGame()
-                    } else {
-                        alertMessage =  NSLocalizedString("keepTrying", comment: "")
+                    }) {
+                        Text("shuffle")
+                            .font(.system(size: Constants.dynamicFontSize)) // Set dynamic font size
+                            .padding(.all, 10)
+                            .background(Constants.Colors.WoodColor)
+                            .foregroundColor(.white)
+                        
+                        
                     }
-                    showAlert = true
-                }) {
-                    Text(NSLocalizedString("checkSolution", comment: ""))
-                        .font(.system(size: Constants.dynamicFontSize)) // Set dynamic font size
-                        .padding(.all, 10)
-                        .background(Constants.Colors.WoodColor)
-                        .foregroundColor(.white)
-                        .cornerRadius(8)
-                      
-                }
-                .buttonStyle(PlainButtonStyle())
-            }
-            if !inAppPurchaseManager.adsRemoved {
-                // Integrating the BannerAdView at the bottom
-                BannerAdView().frame(minWidth: 0, maxWidth: .infinity, minHeight: 0, maxHeight: 50)
-                    .frame(width: GADAdSizeBanner.size.width, height: GADAdSizeBanner.size.height)
-            }
-            Spacer()
-        }
-        .onAppear {
-          
-              if !countdownTimer.isComplete {
-                startNewGame()
-              }
-            }
-            .onDisappear {
-              countdownTimer.pause()
-              // [END_EXCLUDE]
-            }
-            .onChange(of: countdownTimer.isComplete) { newValue in
-              showGameOverAlert = newValue
-            }
-        .background(
-            Image("stone-texture-background") // Use your background image here
-              
-               
-        )
-       
-       
-        .alert(isPresented: $showAlert) {
-            Alert(
-                title: Text(""),
-                message: Text(alertMessage),
-                dismissButton: .default(
-                    Text("OK"),
-                    action: {
-                        if !UserDefaults.standard.bool(forKey: Constants.AppKey.AdRemoves){
-                            viewModel.showAd()
+                    .buttonStyle(PlainButtonStyle())
+                    .frame(width: nil, height: Constants.dynamicFontSize )
+                    
+                    // Check Solution Button
+                    Button(action: {
+                        if game.checkSolution() {
+                            alertMessage =  NSLocalizedString("congratulations", comment: "")
+                            countdownTimer.pause()
+                            startNewGame()
+                        } else {
+                            alertMessage =  NSLocalizedString("keepTrying", comment: "")
                         }
-                             })
-                
-            )
-        }  .navigationBarBackButtonHidden(true).toolbar {
-            ToolbarItem(placement: .topBarLeading) {
-                Button(action: {
-                    dismiss()
-                }) {
-                    Image(systemName:  "arrow.left.circle")
-                        .foregroundColor(.white)
-                        .foregroundStyle(Color.white)
+                        showAlert = true
+                    }) {
+                        Text(NSLocalizedString("checkSolution", comment: ""))
+                            .font(.system(size: Constants.dynamicFontSize)) // Set dynamic font size
+                            .padding(.all, 10)
+                            .background(Constants.Colors.WoodColor)
+                            .foregroundColor(.white)
+                            .cornerRadius(8)
+                        
+                    }
+                    .buttonStyle(PlainButtonStyle())
                 }
+                SpaceView()
+                if !Constants.isAdsRemoved{
+                    // Integrating the BannerAdView at the bottom
+                    BannerAdView().frame(minWidth: 0, maxWidth: .infinity, minHeight: 0, maxHeight: Constants.dynamicFontSize + 20)
+                        .frame(width: GADAdSizeBanner.size.width, height: GADAdSizeBanner.size.height)
+                }
+                SpaceView()
+            }.safeAreaInset(edge: .top) {
+                Color.clear.frame(height: 40) // Insert a transparent space at the top
             }
-        }.padding(.top,10)
-           
+            .safeAreaInset(edge: .bottom) {
+                Color.clear.frame(height: 20) // Insert a transparent space at the bottom
+            } .navigationViewStyle(StackNavigationViewStyle())
+                .onAppear {
+                    
+                    if !countdownTimer.isComplete {
+                        startNewGame()
+                    }
+                }
+                .onDisappear {
+                    countdownTimer.pause()
+                    // [END_EXCLUDE]
+                }
+                .onChange(of: countdownTimer.isComplete) { newValue in
+                    showGameOverAlert = newValue
+                }
+                .background(
+                    Image("stone-texture-background") // Use your background image here
+                    
+                    
+                )
+            
+            
+                .alert(isPresented: $showAlert) {
+                    Alert(
+                        title: Text(""),
+                        message: Text(alertMessage),
+                        dismissButton: .default(
+                            Text("OK"),
+                            action: {
+                                if !Constants.isAdsRemoved{
+                                    viewModel.showAd()
+                                }
+                            })
+                        
+                    )
+                } .modifier(NavigationBack())
       
-        
+
        
     }
     private func startNewGame() {
@@ -204,8 +205,9 @@ struct PuzzleView: View {
       }
     
 }
-
-
+#Preview {
+    PuzzleView(game: PuzzleGame(level: "3x3"))
+}
 
 
 
