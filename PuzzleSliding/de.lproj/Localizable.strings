@@ -1,0 +1,17 @@
+/* 
+  Localizable.strings
+  PuzzleSliding
+
+  Created by leu ducquy on 9/30/24.
+  
+*/
+"points" = "Your Points: ";
+"congratulations" = "Congratulations! You solved the puzzle!";
+"keepTrying" = "The puzzle is not yet solved. Keep trying!";
+"shuffle" = "Shuffle";
+"checkSolution" = "Check Solution";
+"updateApp" = "Update Available";
+"newVersion" = "A newer version of the app is available on the App Store. Please update.";
+"later" = "later";
+"update" = "Update";
+"removeAds" = "Remove Ads";
