@@ -13,26 +13,29 @@ struct BannerAdView : UIViewRepresentable {
     @State private var banner: GADBannerView = GADBannerView(adSize: GADAdSizeBanner)
     
     func makeUIView(context: UIViewRepresentableContext<BannerAdView>) -> GADBannerView {
-//        let testAdUnitID = "ca-app-pub-3940256099942544/6300978111"
+        let testAdUnitID = "ca-app-pub-3940256099942544/6300978111"
 //        banner.adUnitID = testAdUnitID
-        banner.adUnitID = Constants.AppKey.Ads
-      
+        banner.adUnitID = DebugModeUtil.isDebug ? testAdUnitID : Constants.AppKey.Ads
+        if let windowScene = UIApplication.shared.connectedScenes.first as? UIWindowScene,
+           let window = windowScene.windows.first {
+            banner.rootViewController = window.rootViewController
+            
+            let frame = { () -> CGRect in
+                return banner.rootViewController!.view.frame.inset(by: banner.rootViewController!.view.safeAreaInsets)
+            }()
+            let viewWidth = frame.size.width
 
-        guard let rootViewController = UIApplication.shared.windows.first?.rootViewController else {
+            banner.adSize = GADCurrentOrientationAnchoredAdaptiveBannerAdSizeWithWidth(viewWidth)
+
+            banner.load(GADRequest())
+            return banner
+        }else{
             return banner
         }
-        
-        banner.rootViewController = rootViewController
-        
-        let frame = { () -> CGRect in
-            return banner.rootViewController!.view.frame.inset(by: banner.rootViewController!.view.safeAreaInsets)
-        }()
-        let viewWidth = frame.size.width
 
-        banner.adSize = GADCurrentOrientationAnchoredAdaptiveBannerAdSizeWithWidth(viewWidth)
-
-        banner.load(GADRequest())
-        return banner
+      
+        
+       
     }
     
     func updateUIView(_ uiView: GADBannerView, context: UIViewRepresentableContext<BannerAdView>) {

@@ -109,7 +109,19 @@ class PuzzleGame: ObservableObject {
 
        func checkSolution() -> Bool {
            if isSolved() {
-               points += 1
+             
+               switch tiles.count {
+               case 9:
+                   points += 1
+               case 16:
+                   points += 2
+               case 25:
+                   points += 3
+               case 36:
+                   points += 4
+               default:
+                   points += 1
+               }
                UserDefaults.standard.set(points, forKey: pointsKey)
                return true
            }

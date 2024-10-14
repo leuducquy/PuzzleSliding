@@ -12,11 +12,16 @@ struct TileView: View {
     var body: some View {
         ZStack {
             if tile.value != 0 {
-                RoundedRectangle(cornerRadius: 10).fill(Color.clear).background(
-                    Image("itembackground").resizable()
-                        .scaledToFill()
-                      
-                )
+                RoundedRectangle(cornerRadius: 10)
+                    .fill(Color.clear)
+                    .background(
+                        Image("itembackground")
+                            .resizable()
+                            .scaledToFill()
+                           
+                    )
+                   
+                  
                     
                 Text("\(tile.value)")
                     .font(.system(size: tileFontSize(for: columns)))

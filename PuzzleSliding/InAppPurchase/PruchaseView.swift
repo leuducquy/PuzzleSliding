@@ -77,7 +77,9 @@ struct PurchaseView: View {
         .padding()
         .onAppear {
             Task {
+                isPurchasing = true
                 await purchaseManager.fetchProducts()
+                isPurchasing = false
             }
         }
         .background(
@@ -108,3 +110,7 @@ struct PurchaseError: Identifiable {
             return error.localizedDescription
         }
 }
+#Preview {
+    PurchaseView()
+}
+

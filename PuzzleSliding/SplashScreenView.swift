@@ -15,7 +15,11 @@ struct SplashScreenView: View {
     @State private var showAlert = false
    
     var body: some View {
-        VStack {
+        ZStack {
+                   // Set the background color for the entire view
+                   Constants.Colors.WoodColor
+                       .edgesIgnoringSafeArea(.all) // Extend the background color to fill the safe area
+                   
             if isActive {
                 // Navigate to the main app view after splash screen
                 ContentView().onAppear {
@@ -111,4 +115,7 @@ struct SplashScreenView: View {
              self.isActive = true
          }
      }
+}
+#Preview {
+    SplashScreenView()
 }

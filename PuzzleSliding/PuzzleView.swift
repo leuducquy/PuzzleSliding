@@ -8,8 +8,7 @@ import SwiftUI
 import GoogleMobileAds
 struct PuzzleView: View {
    
-    
-   
+  
     @State private var isNavigated = false
     private let viewModel = InterstitialViewModel()
     @StateObject private var countdownTimer = CountdownTimer()
@@ -118,7 +117,7 @@ struct PuzzleView: View {
                             .padding(.all, 10)
                             .background(Constants.Colors.WoodColor)
                             .foregroundColor(.white)
-                        
+                            .cornerRadius(8)
                         
                     }
                     .buttonStyle(PlainButtonStyle())
@@ -149,7 +148,7 @@ struct PuzzleView: View {
                 if !Constants.isAdsRemoved{
                     // Integrating the BannerAdView at the bottom
                     BannerAdView().frame(minWidth: 0, maxWidth: .infinity, minHeight: 0, maxHeight: Constants.dynamicFontSize + 20)
-                        .frame(width: GADAdSizeBanner.size.width, height: GADAdSizeBanner.size.height)
+                        .frame(width: UIScreen.main.bounds.width, height: GADAdSizeBanner.size.height)
                 }
                 SpaceView()
             }.safeAreaInset(edge: .top) {
@@ -162,11 +161,13 @@ struct PuzzleView: View {
                     
                     if !countdownTimer.isComplete {
                         startNewGame()
+                    
                     }
                 }
                 .onDisappear {
                     countdownTimer.pause()
-                    // [END_EXCLUDE]
+                  
+               
                 }
                 .onChange(of: countdownTimer.isComplete) { newValue in
                     showGameOverAlert = newValue
@@ -186,7 +187,11 @@ struct PuzzleView: View {
                             Text("OK"),
                             action: {
                                 if !Constants.isAdsRemoved{
-                                    viewModel.showAd()
+                                    if let windowScene = UIApplication.shared.connectedScenes.first as? UIWindowScene,
+                                       let window = windowScene.windows.first {
+                                        viewModel.showAd(from: window.rootViewController! )
+                                    }
+                                   
                                 }
                             })
                         
@@ -199,11 +204,14 @@ struct PuzzleView: View {
     private func startNewGame() {
         countdownTimer.start()
         game.shuffleTiles()
-        Task {
-          await viewModel.loadAd()
-        }
+       
+      
+      
+        
+      
       }
-    
+   
+
 }
 #Preview {
     PuzzleView(game: PuzzleGame(level: "3x3"))

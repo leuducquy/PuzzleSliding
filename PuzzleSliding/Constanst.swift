@@ -13,7 +13,7 @@ struct Constants {
 
     static let widthScreen =  UIScreen.main.bounds.width
     static  let heightScreen =  UIScreen.main.bounds.height
-   
+
   static public  func requestPermission() {
         if #available(iOS 14, *) {
             ATTrackingManager.requestTrackingAuthorization { status in
@@ -45,12 +45,13 @@ struct Constants {
          
         }
     struct AppKey {
-        static let Ads = "ca-app-pub-3733116056188444/4404944240"
-        static let FullScrenAds = "ca-app-pub-3733116056188444/5638436186"
+        static let Ads = "ca-app-pub-3733116056188444/6224908904"
+        static let FullScrenAds = "ca-app-pub-3733116056188444/7394520344"
         static let bundleId = "quy.PuzzleSliding"
         static let AppUrl = "https://apps.apple.com/vn/app/brain-teaser-quest/id6689494597"
         static let ProductId = "quy.PuzzleSliding.InAppPuchase"
         static let AdRemoves = "adsRemoved"
+
         
     }
   static  var isAdsRemoved: Bool {
@@ -62,6 +63,16 @@ struct Constants {
            return screenHeight * 0.03 // Adjust this multiplier as needed
        }
 }
+struct DebugModeUtil {
+    static var isDebug: Bool {
+        #if DEBUG
+        return true
+        #else
+        return false
+        #endif
+    }
+}
+
 struct TextAdsView: View {
     var textTitle:String
     var body: some View {
@@ -104,7 +115,7 @@ struct NavigationBack: ViewModifier {
                         }) {
                             Image(systemName: "arrow.left.circle")
                                 .foregroundColor(.white)
-                                .font(.largeTitle)
+                                .font(.title2)
                         }
                     }
                 }
