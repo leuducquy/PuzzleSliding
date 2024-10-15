@@ -43,6 +43,7 @@ class InterstitialViewModel: NSObject, GADFullScreenContentDelegate, ObservableO
         timer = Timer.scheduledTimer(withTimeInterval: 300.0, repeats: true) { [weak self] _ in
             if let windowScene = UIApplication.shared.connectedScenes.first as? UIWindowScene,
                let window = windowScene.windows.first {
+                print("show ads")
                 self?.showAd(from: window.rootViewController! )
             }
              

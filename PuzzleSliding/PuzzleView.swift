@@ -147,7 +147,7 @@ struct PuzzleView: View {
                 SpaceView()
                 if !Constants.isAdsRemoved{
                     // Integrating the BannerAdView at the bottom
-                    BannerAdView().frame(minWidth: 0, maxWidth: .infinity, minHeight: 0, maxHeight: Constants.dynamicFontSize + 20)
+                    BannerAdView().frame(minWidth: 0, maxWidth: UIScreen.main.bounds.width, minHeight: 0, maxHeight: Constants.dynamicFontSize + 20)
                         .frame(width: UIScreen.main.bounds.width, height: GADAdSizeBanner.size.height)
                 }
                 SpaceView()
@@ -161,11 +161,13 @@ struct PuzzleView: View {
                     
                     if !countdownTimer.isComplete {
                         startNewGame()
-                    
+                      
                     }
+                    viewModel.startAdTimer()
                 }
                 .onDisappear {
                     countdownTimer.pause()
+                    viewModel.stopAdTimer()
                   
                
                 }
@@ -184,16 +186,7 @@ struct PuzzleView: View {
                         title: Text(""),
                         message: Text(alertMessage),
                         dismissButton: .default(
-                            Text("OK"),
-                            action: {
-                                if !Constants.isAdsRemoved{
-                                    if let windowScene = UIApplication.shared.connectedScenes.first as? UIWindowScene,
-                                       let window = windowScene.windows.first {
-                                        viewModel.showAd(from: window.rootViewController! )
-                                    }
-                                   
-                                }
-                            })
+                            Text("OK"))
                         
                     )
                 } .modifier(NavigationBack())
@@ -204,7 +197,7 @@ struct PuzzleView: View {
     private func startNewGame() {
         countdownTimer.start()
         game.shuffleTiles()
-       
+      
       
       
         
