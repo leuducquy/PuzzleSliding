@@ -11,7 +11,7 @@ struct PuzzleView: View {
   
     @State private var isNavigated = false
     private let viewModel = InterstitialViewModel()
-    @StateObject private var countdownTimer = CountdownTimer()
+    @StateObject private var countdownTimer = CountdownTimer(300)
     @State private var showGameOverAlert = false
     @ObservedObject var game: PuzzleGame  // No default initialization here
     @State private var showAlert = false
@@ -80,7 +80,12 @@ struct PuzzleView: View {
                     .padding(.all,0)
                     .foregroundColor(.white)
                     .frame(width:nil,height: 44)
+              Text("0\(countdownTimer.timeLeft / 60) : \(countdownTimer.timeLeft % 60)")
                 
+                    .font(.system(size: Constants.dynamicFontSize)) // Set dynamic font size
+                    .padding(.all,10)
+                    .foregroundColor(.white)
+                    .frame(width:nil,height: 20)
                 SpaceView()
                 LazyVGrid(columns: Array(repeating: GridItem(.flexible(),spacing: 0), count: columns), spacing: 0) {
                     ForEach(game.tiles) { tile in
