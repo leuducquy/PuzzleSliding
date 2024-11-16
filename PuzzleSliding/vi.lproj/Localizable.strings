@@ -5,15 +5,14 @@
   Created by leu ducquy on 9/30/24.
   
 */
-"points" = "Điểm của bạn: ";
-"congratulations" = "Chúc mừng! Bạn đã giải được câu đố!";
-"keepTrying" = "Câu đố vẫn chưa được giải. Hãy tiếp tục cố gắng!";
-"shuffle" = "Tạo lại";
-"checkSolution" = "Kiểm tra kết quả";
-"updateApp" = "Có phiên bản mới";
-"newVersion" = "Phiên bản mới hơn của ứng dụng có sẵn trên App Store. Vui lòng cập nhật.";
-"later" ="Để sau";
-"update" = "Cặp nhật";
-"removeAds" = "Gỡ bỏ quảng cáo";
-"restorePuchase"= "Khôi phục mua hàng";
-
+"points" = "Your Points: ";
+"congratulations" = "Congratulations! You solved the puzzle!";
+"keepTrying" = "The puzzle is not yet solved. Keep trying!";
+"shuffle" = "Shuffle";
+"checkSolution" = "Check Solution";
+"updateApp" = "Update Available";
+"newVersion" = "A newer version of the app is available on the App Store. Please update.";
+"later" = "later";
+"update" = "Update";
+"removeAds" = "Remove Ads";
+"restorePuchase"= "Restore Purchases";
