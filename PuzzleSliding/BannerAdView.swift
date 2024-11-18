@@ -16,6 +16,8 @@ struct BannerAdView : UIViewRepresentable {
         let testAdUnitID = "ca-app-pub-3940256099942544/6300978111"
 //        banner.adUnitID = testAdUnitID
         banner.adUnitID = DebugModeUtil.isDebug ? testAdUnitID : Constants.AppKey.Ads
+      
+
         if let windowScene = UIApplication.shared.connectedScenes.first as? UIWindowScene,
            let window = windowScene.windows.first {
             banner.rootViewController = window.rootViewController
@@ -28,6 +30,7 @@ struct BannerAdView : UIViewRepresentable {
             banner.adSize = GADCurrentOrientationAnchoredAdaptiveBannerAdSizeWithWidth(viewWidth)
 
             banner.load(GADRequest())
+            print("Banner frame: \(banner.frame)")
             return banner
         }else{
             return banner

@@ -45,8 +45,8 @@ struct Constants {
          
         }
     struct AppKey {
-        static let Ads = "ca-app-pub-3733116056188444/6224908904"
-        static let FullScrenAds = "ca-app-pub-3733116056188444/7394520344"
+        static let Ads = "ca-app-pub-3733116056188444/9616766105"
+        static let FullScrenAds = "ca-app-pub-3733116056188444/9498130420"
         static let bundleId = "quy.PuzzleSliding"
         static let AppUrl = "https://apps.apple.com/vn/app/brain-teaser-quest/id6689494597"
         static let ProductId = "quy.PuzzleSliding.InAppPuchase"

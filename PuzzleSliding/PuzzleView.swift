@@ -178,6 +178,9 @@ struct PuzzleView: View {
                 }
                 .onChange(of: countdownTimer.isComplete) { newValue in
                     showGameOverAlert = newValue
+                    alertMessage =  NSLocalizedString("keepTrying", comment: "")
+                    showAlert = true
+                    
                 }
                 .background(
                     Image("stone-texture-background") // Use your background image here
