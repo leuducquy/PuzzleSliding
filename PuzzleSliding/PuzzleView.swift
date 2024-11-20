@@ -16,6 +16,7 @@ struct PuzzleView: View {
     @ObservedObject var game: PuzzleGame  // No default initialization here
     @State private var showAlert = false
     @State private var alertMessage = ""
+    @State private var showGuide = false
     @Environment(\.dismiss) var dismiss
    var  level: String = ""
     
@@ -35,13 +36,13 @@ struct PuzzleView: View {
         case "8x8":
             return 8
         default:
-            return 4 // Default to 4x4
+            return 4
         }
     }
-    // Dynamically calculate tile size
+   
     var tileSize: CGFloat {
         let screenWidth = UIScreen.main.bounds.width
-      // Adjust spacing between tiles if needed
+     
         let sizeOftile = (screenWidth - CGFloat(columns ) ) / CGFloat(columns)
        
         return sizeOftile
@@ -73,16 +74,17 @@ struct PuzzleView: View {
                 
                 
                 
-                
+               
+
                 Text("\(NSLocalizedString("points", comment: "")) \(game.points)")
                 
-                    .font(.system(size: Constants.dynamicFontSize)) // Set dynamic font size
+                    .font(.system(size: Constants.dynamicFontSize))
                     .padding(.all,0)
                     .foregroundColor(.white)
                     .frame(width:nil,height: 44)
               Text("\(countdownTimer.timeLeft / 60 > 0 ? "0" : "")\(countdownTimer.timeLeft / 60) : \(countdownTimer.timeLeft % 60)")
                 
-                    .font(.system(size: Constants.dynamicFontSize)) // Set dynamic font size
+                    .font(.system(size: Constants.dynamicFontSize))
                     .padding(.all,10)
                     .foregroundColor(.white)
                     .frame(width:nil,height: 20)
@@ -96,7 +98,9 @@ struct PuzzleView: View {
                                 if tile.value != 0 {
                                     
                                     if let index = game.tiles.firstIndex(where: { $0.id == tile.id }) {
-                                        game.moveTile(at: index)
+                                        withAnimation(.spring(response: 0.3, dampingFraction: 0.3, blendDuration: 0.5)) {
+                                                                  game.moveTile(at: index)
+                                                              }
                                         if game.checkSolution() {
                                             alertMessage = NSLocalizedString("congratulations", comment: "")
                                             showAlert = true
@@ -106,10 +110,52 @@ struct PuzzleView: View {
                             }
                     }
                 }
-                .border(Color.brown, width: 5) // Thick border around the game board
-                .padding(0) // Remove padding inside LazyVGrid
+                .border(Color.brown, width: 8)
+               
+                .background(Constants.Colors.WoodColor)
+                .padding(0)
+                .overlay(
+                    showGuide ? Color.black.opacity(0.5).edgesIgnoringSafeArea(.all) : nil
+                )
+                .overlay(
+                    showGuide ? VStack {
+                        Text(NSLocalizedString("guideTitle", comment: ""))
+                            .font(.title)
+                            .padding()
+                        
+                        ScrollView {
+                               Text(NSLocalizedString("guide", comment: ""))
+                                   .multilineTextAlignment(.leading)
+                                   .padding()
+                           }
+                        Button(action: {
+                            showGuide = false
+                        }) {
+                            Text(NSLocalizedString("gotIt", comment: ""))
+                                .font(.system(size: 14))
+                                .foregroundColor(.white)
+                                .fontWeight(.bold)
+                                .padding()
+                                .background(
+                                    LinearGradient(
+                                        gradient: Gradient(colors: [Color.green, Color.blue]),
+                                        startPoint: .leading,
+                                        endPoint: .trailing
+                                    )
+                                )
+                                .cornerRadius(10)
+                        }
+                      
+                        
+                    }
+                    .padding()
+                    .background(Color.white)
+                    .cornerRadius(15)
+                    .shadow(radius: 10)
+                    : nil
+                )
                 SpaceView()
-                // Shuffle Button
+              
                 HStack
                 {
                     Button(action: {
@@ -118,7 +164,7 @@ struct PuzzleView: View {
                         startNewGame()
                     }) {
                         Text("shuffle")
-                            .font(.system(size: Constants.dynamicFontSize)) // Set dynamic font size
+                            .font(.system(size: Constants.dynamicFontSize))
                             .padding(.all, 10)
                             .background(Constants.Colors.WoodColor)
                             .foregroundColor(.white)
@@ -128,7 +174,7 @@ struct PuzzleView: View {
                     .buttonStyle(PlainButtonStyle())
                     .frame(width: nil, height: Constants.dynamicFontSize )
                     
-                    // Check Solution Button
+                  
                     Button(action: {
                         if game.checkSolution() {
                             alertMessage =  NSLocalizedString("congratulations", comment: "")
@@ -140,7 +186,7 @@ struct PuzzleView: View {
                         showAlert = true
                     }) {
                         Text(NSLocalizedString("checkSolution", comment: ""))
-                            .font(.system(size: Constants.dynamicFontSize)) // Set dynamic font size
+                            .font(.system(size: Constants.dynamicFontSize))
                             .padding(.all, 10)
                             .background(Constants.Colors.WoodColor)
                             .foregroundColor(.white)
@@ -157,10 +203,10 @@ struct PuzzleView: View {
                 }
                 SpaceView()
             }.safeAreaInset(edge: .top) {
-                Color.clear.frame(height: 40) // Insert a transparent space at the top
+                Color.clear.frame(height: 40)
             }
             .safeAreaInset(edge: .bottom) {
-                Color.clear.frame(height: 20) // Insert a transparent space at the bottom
+                Color.clear.frame(height: 20)
             } .navigationViewStyle(StackNavigationViewStyle())
                 .onAppear {
                     
@@ -183,7 +229,7 @@ struct PuzzleView: View {
                     
                 }
                 .background(
-                    Image("stone-texture-background") // Use your background image here
+                    Image("stone-texture-background")
                     
                     
                 )
@@ -197,7 +243,19 @@ struct PuzzleView: View {
                             Text("OK"))
                         
                     )
+                    
                 } .modifier(NavigationBack())
+            .toolbar {
+                ToolbarItem(placement: .navigationBarTrailing) {
+                    Button(action: {
+                        showGuide = true
+                    }) {
+                        Image(systemName: "questionmark.circle")
+                                        .font(.title2)
+                                        .foregroundColor(.white)
+                    }
+                }
+            }
       
 
        
