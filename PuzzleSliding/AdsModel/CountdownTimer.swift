@@ -56,13 +56,14 @@ class CountdownTimer: ObservableObject {
   }
 
   func start() {
-    timeLeft = countdownTime
-    resumeTimer()
+      self.countdownTime = max(300, 1)
+      self.timeLeft = max(300, 1)
     countdownState = .active
+      self.resumeTimer()
   }
 
   func pause() {
-    guard countdownState == .active else { return }
+  
 
     timerSubscriptions.removeAll()
     countdownState = .paused
@@ -71,12 +72,14 @@ class CountdownTimer: ObservableObject {
   private func decrementTimeLeft() {
     timeLeft -= 1
     if timeLeft <= 0 {
-      timerSubscriptions.removeAll()
-      countdownState = .ended
+        self.stopTimer()
     }
   }
-
-  private func resumeTimer() {
+     func stopTimer () {
+        timerSubscriptions.removeAll()
+         countdownState = .notStarted
+    }
+   func resumeTimer() {
     Timer.publish(every: 1.0, on: .main, in: .common)
       .autoconnect()
       .sink { _ in

@@ -28,9 +28,14 @@ class InterstitialViewModel: NSObject, GADFullScreenContentDelegate, ObservableO
             }
         }
   
-    func showAd(from rootViewController: UIViewController) {
+    func showAd() {
         if let interstitial = interstitialAd {
-            interstitial.present(fromRootViewController: rootViewController)
+            if let windowScene = UIApplication.shared.connectedScenes.first as? UIWindowScene,
+               let window = windowScene.windows.first {
+                print("show ads")
+                interstitial.present(fromRootViewController:  window.rootViewController! )
+            }
+           
             // After showing the ad, load a new one
             loadAd()
         } else {
@@ -41,11 +46,7 @@ class InterstitialViewModel: NSObject, GADFullScreenContentDelegate, ObservableO
   // [END show_ad]
     func startAdTimer() {
         timer = Timer.scheduledTimer(withTimeInterval: 300.0, repeats: true) { [weak self] _ in
-            if let windowScene = UIApplication.shared.connectedScenes.first as? UIWindowScene,
-               let window = windowScene.windows.first {
-                print("show ads")
-                self?.showAd(from: window.rootViewController! )
-            }
+            self?.showAd()
              
                
             }

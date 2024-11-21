@@ -19,3 +19,4 @@
 "guide"="• Tap on a tile next to the empty space to move it.\n• Arrange the tiles in ascending order to solve the puzzle.\n• Use the Shuffle button to reset and start a new game.\n• Press 'Check Solution' to see if you've won.";
 "guideTitle"="Game Guide";
 "gotIt"="Got it!";
+"newGame"="Start";

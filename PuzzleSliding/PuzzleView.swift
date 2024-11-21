@@ -51,26 +51,8 @@ struct PuzzleView: View {
      
             
             VStack(spacing: 0)  {
-                SpaceView40()
-                if !Constants.isAdsRemoved{
-                    NavigationLink(destination: PurchaseView())
-                    {
-                        
-                        TextAdsView(textTitle: NSLocalizedString("removeAds", comment: ""))
-                        
-                        
-                        
-                        
-                        
-                        
-                    }.buttonStyle(.bordered)
-                      
-                       
-                        .simultaneousGesture(TapGesture().onEnded {
-                            print("NavigationLink tapped")
-                        })
-                    
-                }
+               
+                BannerViewAds()
                 
                 
                 
@@ -82,7 +64,7 @@ struct PuzzleView: View {
                     .padding(.all,0)
                     .foregroundColor(.white)
                     .frame(width:nil,height: 44)
-              Text("\(countdownTimer.timeLeft / 60 > 0 ? "0" : "")\(countdownTimer.timeLeft / 60) : \(countdownTimer.timeLeft % 60)")
+              Text("\(countdownTimer.timeLeft / 60 > 0 ? "0" : "")\(countdownTimer.timeLeft / 60) : \(countdownTimer.timeLeft % 60 > 9 ? "" : "0")\(countdownTimer.timeLeft % 60 ) ")
                 
                     .font(.system(size: Constants.dynamicFontSize))
                     .padding(.all,10)
@@ -109,7 +91,7 @@ struct PuzzleView: View {
                                 }
                             }
                     }
-                }
+                }.clipped()
                 .border(Color.brown, width: 8)
                
                 .background(Constants.Colors.WoodColor)
@@ -155,52 +137,18 @@ struct PuzzleView: View {
                     : nil
                 )
                 SpaceView()
-              
-                HStack
-                {
-                    Button(action: {
-                        
-                        countdownTimer.pause()
-                        startNewGame()
-                    }) {
-                        Text("shuffle")
-                            .font(.system(size: Constants.dynamicFontSize))
-                            .padding(.all, 10)
-                            .background(Constants.Colors.WoodColor)
-                            .foregroundColor(.white)
-                            .cornerRadius(8)
-                        
+                Group {
+                    if countdownTimer.isComplete {
+                        StartNewGameButton()
+                    } else {
+                        GroupBottomButton()
                     }
-                    .buttonStyle(PlainButtonStyle())
-                    .frame(width: nil, height: Constants.dynamicFontSize )
-                    
-                  
-                    Button(action: {
-                        if game.checkSolution() {
-                            alertMessage =  NSLocalizedString("congratulations", comment: "")
-                            countdownTimer.pause()
-                            startNewGame()
-                        } else {
-                            alertMessage =  NSLocalizedString("keepTrying", comment: "")
-                        }
-                        showAlert = true
-                    }) {
-                        Text(NSLocalizedString("checkSolution", comment: ""))
-                            .font(.system(size: Constants.dynamicFontSize))
-                            .padding(.all, 10)
-                            .background(Constants.Colors.WoodColor)
-                            .foregroundColor(.white)
-                            .cornerRadius(8)
-                        
-                    }
-                    .buttonStyle(PlainButtonStyle())
                 }
+             
                 SpaceView()
-                if !Constants.isAdsRemoved{
-                    // Integrating the BannerAdView at the bottom
-                    BannerAdView().frame(minWidth: 0, maxWidth: UIScreen.main.bounds.width, minHeight: 0, maxHeight: Constants.dynamicFontSize + 20)
-                        .frame(width: UIScreen.main.bounds.width, height: GADAdSizeBanner.size.height)
-                }
+                
+                ButtonAdsRemove()
+              
                 SpaceView()
             }.safeAreaInset(edge: .top) {
                 Color.clear.frame(height: 40)
@@ -210,23 +158,26 @@ struct PuzzleView: View {
             } .navigationViewStyle(StackNavigationViewStyle())
                 .onAppear {
                     
-                    if !countdownTimer.isComplete {
-                        startNewGame()
+                    if !countdownTimer.isComplete{
+                        countdownTimer.resumeTimer()
                       
                     }
-                    viewModel.startAdTimer()
+               
                 }
                 .onDisappear {
                     countdownTimer.pause()
-                    viewModel.stopAdTimer()
+                 
                   
                
                 }
                 .onChange(of: countdownTimer.isComplete) { newValue in
                     showGameOverAlert = newValue
-                    alertMessage =  NSLocalizedString("keepTrying", comment: "")
-                    showAlert = true
-                    
+                    if(newValue){
+                        alertMessage =  NSLocalizedString("keepTrying", comment: "")
+                        showAlert = true
+                    }
+                 
+                   
                 }
                 .background(
                     Image("stone-texture-background")
@@ -240,7 +191,12 @@ struct PuzzleView: View {
                         title: Text(""),
                         message: Text(alertMessage),
                         dismissButton: .default(
-                            Text("OK"))
+                            Text("OK"),action: {
+                                if(showGameOverAlert){
+                                    
+                                    viewModel.showAd()
+                                }
+                            })
                         
                     )
                     
@@ -259,6 +215,97 @@ struct PuzzleView: View {
       
 
        
+    }
+    private func ButtonAdsRemove() -> some View {
+        if !Constants.isAdsRemoved{
+            return  AnyView (NavigationLink(destination: PurchaseView())
+            {
+                
+                TextAdsView(textTitle: NSLocalizedString("removeAds", comment: ""))
+               
+            }.buttonStyle(.bordered)
+              
+               
+                .simultaneousGesture(TapGesture().onEnded {
+                    print("NavigationLink tapped")
+                }))
+            
+        }else{
+            return AnyView(EmptyView())
+        }
+    }
+    private func BannerViewAds() -> some View {
+        if !Constants.isAdsRemoved{
+            // Integrating the BannerAdView at the bottom
+           return AnyView(BannerAdView().frame(minWidth: 0, maxWidth: GADAdSizeBanner.size.width, minHeight: 0, maxHeight: 50)
+                .frame(width: GADAdSizeBanner.size.width, height: GADAdSizeBanner.size.height))
+        }else{
+            return AnyView(EmptyView().frame(width: 0, height: 0))
+    }
+        
+    }
+    private func StartNewGameButton() ->some View {
+        return AnyView(
+            Button(action: {
+                
+                countdownTimer.stopTimer()
+                startNewGame()
+            }) {
+                Text(NSLocalizedString("newGame", comment: ""))
+                    .font(.system(size: Constants.dynamicFontSize))
+                    .padding(.all, 10)
+                    .background(Constants.Colors.WoodColor)
+                    .foregroundColor(.white)
+                    .cornerRadius(8)
+                
+            }
+            .buttonStyle(PlainButtonStyle())
+            .frame(width: nil, height: Constants.dynamicFontSize )
+            )
+       
+    }
+        
+    private func GroupBottomButton() ->some View {
+        return AnyView(
+            HStack
+                          {
+                              Button(action: {
+                                  
+                                  countdownTimer.pause()
+                                  startNewGame()
+                              }) {
+                                  Text(NSLocalizedString("shuffle", comment: ""))
+                                      .font(.system(size: Constants.dynamicFontSize))
+                                      .padding(.all, 10)
+                                      .background(Constants.Colors.WoodColor)
+                                      .foregroundColor(.white)
+                                      .cornerRadius(8)
+                                  
+                              }
+                              .buttonStyle(PlainButtonStyle())
+                              .frame(width: nil, height: Constants.dynamicFontSize )
+                              
+                            
+                              Button(action: {
+                                  if game.checkSolution() {
+                                      alertMessage =  NSLocalizedString("congratulations", comment: "")
+                                      countdownTimer.pause()
+                                      startNewGame()
+                                  } else {
+                                      alertMessage =  NSLocalizedString("keepTrying", comment: "")
+                                  }
+                                  showAlert = true
+                              }) {
+                                  Text(NSLocalizedString("checkSolution", comment: ""))
+                                      .font(.system(size: Constants.dynamicFontSize))
+                                      .padding(.all, 10)
+                                      .background(Constants.Colors.WoodColor)
+                                      .foregroundColor(.white)
+                                      .cornerRadius(8)
+                                  
+                              }
+                              .buttonStyle(PlainButtonStyle())
+                          })
     }
     private func startNewGame() {
         countdownTimer.start()
