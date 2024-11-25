@@ -32,6 +32,7 @@ struct TileView: View {
         }.padding(0)
        
     }
+   
     private func tileFontSize(for columns: Int) -> CGFloat {
            switch columns {
            case 3:

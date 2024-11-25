@@ -10,6 +10,7 @@ import SwiftUI
 struct Tile: Identifiable {
     let id: Int
     var value: Int
+    var isMoving: Bool = false
 }
 
 class PuzzleGame: ObservableObject {
@@ -96,10 +97,18 @@ class PuzzleGame: ObservableObject {
        func moveTile(at index: Int) {
            let distance = abs(emptyTileIndex - index)
            let columns = Int(sqrt(Double(tiles.count)))
-           
-           if distance == 1 || distance == columns {  // Move only if adjacent
-               self.tiles.swapAt(emptyTileIndex, index)
-               emptyTileIndex = index
+           let movingTileID = tiles[index].id
+              if let movingTileIndex = tiles.firstIndex(where: { $0.id == movingTileID }) {
+                  tiles[movingTileIndex].isMoving = true
+              }
+           withAnimation(.spring(response: 0.7, dampingFraction: 0.5, blendDuration: 0.5)) {
+               if distance == 1 || distance == columns {  // Move only if adjacent
+                   self.tiles.swapAt(self.emptyTileIndex, index)
+                   self.emptyTileIndex = index
+               }
+               if let movingTileIndex = self.tiles.firstIndex(where: { $0.id == movingTileID }) {
+                          self.tiles[movingTileIndex].isMoving = false
+                      }
            }
        }
 

@@ -66,16 +66,26 @@ struct PuzzleView: View {
     private func GridView() -> some View {
         return AnyView( LazyVGrid(columns: Array(repeating: GridItem(.flexible(),spacing: 0), count: columns), spacing: 0) {
             ForEach(game.tiles) { tile in
-                TileView(tile: tile, columns: columns )
-                    .frame(width: tileSize + 1, height: tileSize + 1)
+                ZStack {
+                           GeometryReader { geometry in
+                               TileView(tile: tile, columns: columns)
+                                   .frame(width: tileSize + 1, height: tileSize + 1)
+                                   .background(
+                                       tile.isMoving
+                                           ? FireEffect(tileSize: tileSize, tilePosition: CGPoint(x: geometry.frame(in: .local).midX, y: geometry.frame(in: .local).midY))
+                                           : nil
+                                   )
+                           }
+                           .frame(width: tileSize, height: tileSize)
+                       }
                     .onTapGesture {
                         
                         if tile.value != 0 {
                             
                             if let index = game.tiles.firstIndex(where: { $0.id == tile.id }) {
-                                withAnimation(.spring(response: 0.3, dampingFraction: 0.3, blendDuration: 0.5)) {
+                              
                                                           game.moveTile(at: index)
-                                                      }
+                                                 
                                 if game.checkSolution() {
                                     alertMessage = NSLocalizedString("congratulations", comment: "")
                                     showAlert = true

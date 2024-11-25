@@ -10,6 +10,7 @@
 		259ABE032AEBC0017791660A /* Pods_PuzzleSliding.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = B4519D218B0986776F5F2423 /* Pods_PuzzleSliding.framework */; };
 		2ABE46A6DD5291221EED9197 /* Pods_PuzzleSlidingTests.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 7E9913694BDC14C48C295CCF /* Pods_PuzzleSlidingTests.framework */; };
 		6EC37916EB0E6AB21F5FF4C4 /* Pods_PuzzleSliding_PuzzleSlidingUITests.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 1EB8CB7EA2E6071EC652739D /* Pods_PuzzleSliding_PuzzleSlidingUITests.framework */; };
+		A30CB6162CF436220036E04A /* FireEffectView.swift in Sources */ = {isa = PBXBuildFile; fileRef = A30CB6152CF435EE0036E04A /* FireEffectView.swift */; };
 		A313C1CC2CA65DF400D7F3DD /* InterstitialViewModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = A313C1CB2CA65DEF00D7F3DD /* InterstitialViewModel.swift */; };
 		A313C1CF2CA6603000D7F3DD /* CountdownTimer.swift in Sources */ = {isa = PBXBuildFile; fileRef = A313C1CE2CA6602200D7F3DD /* CountdownTimer.swift */; };
 		A313C1D22CA6901900D7F3DD /* UpdateChecker.swift in Sources */ = {isa = PBXBuildFile; fileRef = A313C1D12CA6900A00D7F3DD /* UpdateChecker.swift */; };
@@ -59,6 +60,7 @@
 		41441ED08706CEB45C792399 /* Pods-PuzzleSliding-PuzzleSlidingUITests.release.xcconfig */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xcconfig; name = "Pods-PuzzleSliding-PuzzleSlidingUITests.release.xcconfig"; path = "Target Support Files/Pods-PuzzleSliding-PuzzleSlidingUITests/Pods-PuzzleSliding-PuzzleSlidingUITests.release.xcconfig"; sourceTree = "<group>"; };
 		456B5687FBF238F2083D5BBB /* Pods-PuzzleSliding.debug.xcconfig */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xcconfig; name = "Pods-PuzzleSliding.debug.xcconfig"; path = "Target Support Files/Pods-PuzzleSliding/Pods-PuzzleSliding.debug.xcconfig"; sourceTree = "<group>"; };
 		7E9913694BDC14C48C295CCF /* Pods_PuzzleSlidingTests.framework */ = {isa = PBXFileReference; explicitFileType = wrapper.framework; includeInIndex = 0; path = Pods_PuzzleSlidingTests.framework; sourceTree = BUILT_PRODUCTS_DIR; };
+		A30CB6152CF435EE0036E04A /* FireEffectView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = FireEffectView.swift; sourceTree = "<group>"; };
 		A313C1CB2CA65DEF00D7F3DD /* InterstitialViewModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = InterstitialViewModel.swift; sourceTree = "<group>"; };
 		A313C1CE2CA6602200D7F3DD /* CountdownTimer.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CountdownTimer.swift; sourceTree = "<group>"; };
 		A313C1D12CA6900A00D7F3DD /* UpdateChecker.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = UpdateChecker.swift; sourceTree = "<group>"; };
@@ -203,6 +205,7 @@
 				A36CD2D42CA511740092C0C9 /* Info.plist */,
 				A313C1E92CAFE41A00D7F3DD /* SplashScreenView.swift */,
 				A36CD2D22CA510BE0092C0C9 /* BannerAdView.swift */,
+				A30CB6152CF435EE0036E04A /* FireEffectView.swift */,
 				A3DB3FB42C97D7A50069D1F1 /* PuzzleSlidingApp.swift */,
 				A3DB3FB62C97D7A50069D1F1 /* ContentView.swift */,
 				A3DB3FB82C97D7A70069D1F1 /* Assets.xcassets */,
@@ -501,6 +504,7 @@
 				A3DB3FDF2C97D7C70069D1F1 /* GameModel.swift in Sources */,
 				A3DB3FE32C97D8B20069D1F1 /* TitleView.swift in Sources */,
 				A313C1CF2CA6603000D7F3DD /* CountdownTimer.swift in Sources */,
+				A30CB6162CF436220036E04A /* FireEffectView.swift in Sources */,
 				A313C1CC2CA65DF400D7F3DD /* InterstitialViewModel.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
@@ -699,7 +703,7 @@
 					"$(inherited)",
 					"@executable_path/Frameworks",
 				);
-				MARKETING_VERSION = 1.5.5;
+				MARKETING_VERSION = 1.5.6;
 				PRODUCT_BUNDLE_IDENTIFIER = quy.PuzzleSliding;
 				PRODUCT_NAME = "$(TARGET_NAME)";
 				SUPPORTED_PLATFORMS = "iphoneos iphonesimulator";
@@ -740,7 +744,7 @@
 					"$(inherited)",
 					"@executable_path/Frameworks",
 				);
-				MARKETING_VERSION = 1.5.5;
+				MARKETING_VERSION = 1.5.6;
 				PRODUCT_BUNDLE_IDENTIFIER = quy.PuzzleSliding;
 				PRODUCT_NAME = "$(TARGET_NAME)";
 				SUPPORTED_PLATFORMS = "iphoneos iphonesimulator";
