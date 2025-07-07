@@ -22,6 +22,9 @@
 		A313C1E72CAE5A3200D7F3DD /* StoreKit.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = A313C1E62CAE5A3200D7F3DD /* StoreKit.framework */; };
 		A313C1EA2CAFE41C00D7F3DD /* SplashScreenView.swift in Sources */ = {isa = PBXBuildFile; fileRef = A313C1E92CAFE41A00D7F3DD /* SplashScreenView.swift */; };
 		A36CD2D32CA510C20092C0C9 /* BannerAdView.swift in Sources */ = {isa = PBXBuildFile; fileRef = A36CD2D22CA510BE0092C0C9 /* BannerAdView.swift */; };
+		A3D1127E2E16876E00CE0C4D /* SoundManager.swift in Sources */ = {isa = PBXBuildFile; fileRef = A3D1127D2E16876800CE0C4D /* SoundManager.swift */; };
+		A3D112812E1687C800CE0C4D /* tick_tok.mp3 in Resources */ = {isa = PBXBuildFile; fileRef = A3D112802E1687C800CE0C4D /* tick_tok.mp3 */; };
+		A3D112832E168AE800CE0C4D /* win_sound.mp3 in Resources */ = {isa = PBXBuildFile; fileRef = A3D112822E168AE800CE0C4D /* win_sound.mp3 */; };
 		A3DB3FB52C97D7A50069D1F1 /* PuzzleSlidingApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = A3DB3FB42C97D7A50069D1F1 /* PuzzleSlidingApp.swift */; };
 		A3DB3FB72C97D7A50069D1F1 /* ContentView.swift in Sources */ = {isa = PBXBuildFile; fileRef = A3DB3FB62C97D7A50069D1F1 /* ContentView.swift */; };
 		A3DB3FB92C97D7A70069D1F1 /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = A3DB3FB82C97D7A70069D1F1 /* Assets.xcassets */; };
@@ -74,6 +77,9 @@
 		A36CD2D22CA510BE0092C0C9 /* BannerAdView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = BannerAdView.swift; sourceTree = "<group>"; };
 		A36CD2D42CA511740092C0C9 /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist; path = Info.plist; sourceTree = "<group>"; };
 		A3C07A8C2CE7197E0011E76A /* vi */ = {isa = PBXFileReference; lastKnownFileType = text.plist.strings; name = vi; path = vi.lproj/Localizable.strings; sourceTree = "<group>"; };
+		A3D1127D2E16876800CE0C4D /* SoundManager.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SoundManager.swift; sourceTree = "<group>"; };
+		A3D112802E1687C800CE0C4D /* tick_tok.mp3 */ = {isa = PBXFileReference; lastKnownFileType = audio.mp3; path = tick_tok.mp3; sourceTree = "<group>"; };
+		A3D112822E168AE800CE0C4D /* win_sound.mp3 */ = {isa = PBXFileReference; lastKnownFileType = audio.mp3; path = win_sound.mp3; sourceTree = "<group>"; };
 		A3DB3FB12C97D7A50069D1F1 /* PuzzleSliding.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = PuzzleSliding.app; sourceTree = BUILT_PRODUCTS_DIR; };
 		A3DB3FB42C97D7A50069D1F1 /* PuzzleSlidingApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PuzzleSlidingApp.swift; sourceTree = "<group>"; };
 		A3DB3FB62C97D7A50069D1F1 /* ContentView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ContentView.swift; sourceTree = "<group>"; };
@@ -174,6 +180,16 @@
 			path = InAppPurchase;
 			sourceTree = "<group>";
 		};
+		A3D1127F2E16878E00CE0C4D /* Audio */ = {
+			isa = PBXGroup;
+			children = (
+				A3D1127D2E16876800CE0C4D /* SoundManager.swift */,
+				A3D112822E168AE800CE0C4D /* win_sound.mp3 */,
+				A3D112802E1687C800CE0C4D /* tick_tok.mp3 */,
+			);
+			path = Audio;
+			sourceTree = "<group>";
+		};
 		A3DB3FA82C97D7A50069D1F1 = {
 			isa = PBXGroup;
 			children = (
@@ -199,6 +215,7 @@
 		A3DB3FB32C97D7A50069D1F1 /* PuzzleSliding */ = {
 			isa = PBXGroup;
 			children = (
+				A3D1127F2E16878E00CE0C4D /* Audio */,
 				A313C1DA2CABBEAF00D7F3DD /* InAppPurchase */,
 				A313C1D02CA6900100D7F3DD /* UpdateApp */,
 				A313C1CD2CA65E0C00D7F3DD /* AdsModel */,
@@ -363,6 +380,8 @@
 				A3DB3FE72C97E5F60069D1F1 /* Launch Screen.storyboard in Resources */,
 				A313C1D52CAA5DF100D7F3DD /* Localizable.strings in Resources */,
 				A3DB3FBC2C97D7A70069D1F1 /* Preview Assets.xcassets in Resources */,
+				A3D112812E1687C800CE0C4D /* tick_tok.mp3 in Resources */,
+				A3D112832E168AE800CE0C4D /* win_sound.mp3 in Resources */,
 				A3DB3FB92C97D7A70069D1F1 /* Assets.xcassets in Resources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
@@ -491,6 +510,7 @@
 			isa = PBXSourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
+				A3D1127E2E16876E00CE0C4D /* SoundManager.swift in Sources */,
 				A313C1DC2CABBEBC00D7F3DD /* InAppPurchaseManager.swift in Sources */,
 				A313C1D22CA6901900D7F3DD /* UpdateChecker.swift in Sources */,
 				A313C1E52CAE445100D7F3DD /* PurchaseManager.swift in Sources */,
@@ -690,7 +710,7 @@
 				ENABLE_USER_SCRIPT_SANDBOXING = NO;
 				GENERATE_INFOPLIST_FILE = YES;
 				INFOPLIST_FILE = PuzzleSliding/Info.plist;
-				INFOPLIST_KEY_CFBundleDisplayName = "Brain Teaser Quest";
+				INFOPLIST_KEY_CFBundleDisplayName = "Tappy Slide";
 				INFOPLIST_KEY_LSApplicationCategoryType = "public.app-category.games";
 				INFOPLIST_KEY_NSUserTrackingUsageDescription = "We use your data to provide personalized ads and improve user experience.";
 				INFOPLIST_KEY_UIApplicationSceneManifest_Generation = YES;
@@ -703,7 +723,7 @@
 					"$(inherited)",
 					"@executable_path/Frameworks",
 				);
-				MARKETING_VERSION = 1.5.6;
+				MARKETING_VERSION = 1.5.8;
 				PRODUCT_BUNDLE_IDENTIFIER = quy.PuzzleSliding;
 				PRODUCT_NAME = "$(TARGET_NAME)";
 				SUPPORTED_PLATFORMS = "iphoneos iphonesimulator";
@@ -731,7 +751,7 @@
 				ENABLE_USER_SCRIPT_SANDBOXING = NO;
 				GENERATE_INFOPLIST_FILE = YES;
 				INFOPLIST_FILE = PuzzleSliding/Info.plist;
-				INFOPLIST_KEY_CFBundleDisplayName = "Brain Teaser Quest";
+				INFOPLIST_KEY_CFBundleDisplayName = "Tappy Slide";
 				INFOPLIST_KEY_LSApplicationCategoryType = "public.app-category.games";
 				INFOPLIST_KEY_NSUserTrackingUsageDescription = "We use your data to provide personalized ads and improve user experience.";
 				INFOPLIST_KEY_UIApplicationSceneManifest_Generation = YES;
@@ -744,7 +764,7 @@
 					"$(inherited)",
 					"@executable_path/Frameworks",
 				);
-				MARKETING_VERSION = 1.5.6;
+				MARKETING_VERSION = 1.5.8;
 				PRODUCT_BUNDLE_IDENTIFIER = quy.PuzzleSliding;
 				PRODUCT_NAME = "$(TARGET_NAME)";
 				SUPPORTED_PLATFORMS = "iphoneos iphonesimulator";

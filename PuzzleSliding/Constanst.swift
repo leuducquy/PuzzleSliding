@@ -45,6 +45,7 @@ struct Constants {
          
         }
     struct AppKey {
+       
         static let Ads = "ca-app-pub-3733116056188444/9616766105"
         static let FullScrenAds = "ca-app-pub-3733116056188444/9498130420"
         static let bundleId = "quy.PuzzleSliding"

@@ -85,6 +85,7 @@ struct PuzzleView: View {
                             if let index = game.tiles.firstIndex(where: { $0.id == tile.id }) {
                               
                                                           game.moveTile(at: index)
+                                SoundManager.shared.playSound(named: "tick_tok")
                                                  
                                 if game.checkSolution() {
                                     alertMessage = NSLocalizedString("congratulations", comment: "")
@@ -311,7 +312,7 @@ struct PuzzleView: View {
                         dismissButton: .default(
                             Text("OK"),action: {
                                 if(showGameOverAlert){
-                                    
+                                    SoundManager.shared.playSound(named: "win_sound")
                                     viewModel.showAd()
                                 }
                             })
