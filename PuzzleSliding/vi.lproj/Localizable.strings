@@ -16,7 +16,22 @@
 "update" = "Cặp nhật";
 "removeAds" = "Gỡ bỏ quảng cáo";
 "restorePuchase"= "Khôi phục mua hàng";
-"guide"="• Chạm vào ô bên cạnh ô trống để di chuyển ô đó.\n• Sắp xếp các ô theo thứ tự tăng dần để giải câu đố.\n• Sử dụng nút Trộn để thiết lập lại và bắt đầu trò chơi mới.\n• Nhấn 'Kiểm tra giải pháp' để xem bạn có thắng không.";
+"guide" = "Chạm vào ô cạnh ô trống để trượt. Xếp các số tăng dần từ trái sang phải, từ trên xuống dưới và để ô trống ở góc dưới bên phải.";
 "guideTitle"="Hướng dẫn trò chơi";
 "gotIt"="Đã hiểu !";
 "newGame"="Bắt đầu";
+
+"Sliding Puzzle" = "Xếp số";
+"Game mode" = "Chế độ chơi";
+"Relaxed" = "Thư giãn";
+"Timed" = "Tính giờ";
+"Play 3 × 3" = "Chơi 3 × 3";
+"Choose a larger board" = "Chọn bàn lớn hơn";
+"Puzzle solved!" = "Đã giải xong!";
+"Time’s up" = "Hết giờ";
+"Tap a tile next to the empty space." = "Chạm vào ô số cạnh ô trống để trượt.";
+"New game" = "Ván mới";
+"Moves" = "Số nước";
+"Best" = "Kỷ lục";
+"Time left" = "Còn lại";
+"Slide tiles next to the empty space. Arrange the numbers in order from left to right, top to bottom, with the empty space at the bottom right." = "Chạm vào ô cạnh ô trống để trượt. Xếp các số tăng dần từ trái sang phải, từ trên xuống dưới và để ô trống ở góc dưới bên phải.";

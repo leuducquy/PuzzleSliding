@@ -1,141 +1,80 @@
-//
-//  GameModel.swift
-//  PuzzleSliding
-//
-//  Created by leu ducquy on 9/16/24.
-//
-
 import SwiftUI
 
 struct Tile: Identifiable {
-    let id: Int
-    var value: Int
-    var isMoving: Bool = false
+    let value: Int
+    var id: Int { value }
 }
 
-class PuzzleGame: ObservableObject {
-    @Published var tiles: [Tile] = []
-    private var emptyTileIndex: Int = 0
-    @Published var points: Int = 0
-    
-    private let pointsKey = "points"
-   
-    
-    init(level: String) {
-    
-        self.tiles = self.generateTiles(for: level)
-      
-        emptyTileIndex = self.tiles.firstIndex(where: { $0.value == 0 }) ?? self.tiles.count - 1
-               points = UserDefaults.standard.integer(forKey: pointsKey)
-        self.shuffleTiles()
+final class PuzzleGame: ObservableObject {
+    @Published private(set) var tiles: [Tile] = []
+    @Published private(set) var moves = 0
+    @Published private(set) var points: Int
+    @Published private(set) var bestMoves: Int?
+    @Published private(set) var hasWon = false
 
+    let columns: Int
+    private let defaults: UserDefaults
+    private let recordsKey: String
+
+    init(columns: Int, timed: Bool, defaults: UserDefaults = .standard) {
+        self.columns = columns
+        self.defaults = defaults
+        recordsKey = "bestMoves.\(columns).\(timed ? "timed" : "relaxed")"
+        points = defaults.integer(forKey: "points")
+        bestMoves = defaults.object(forKey: recordsKey) as? Int
+        shuffleTiles()
     }
-    // test corect
-    private func setupTiles(level: String) {
-           var tileCount: Int = 0
-           
-           switch level {
-           case "3x3":
-               tileCount = 9
-               // Initialize tiles in correct order
-               tiles = (1..<tileCount).map { Tile(id: $0, value: $0) }
-           case "4x4":
-               tileCount = 16
-               tiles = (0..<tileCount).map { Tile(id: $0, value: $0) }
-           case "5x5":
-               tileCount = 25
-               tiles = (0..<tileCount).map { Tile(id: $0, value: $0) }
-           case "6x6":
-               tileCount = 36
-               tiles = (0..<tileCount).map { Tile(id: $0, value: $0) }
-           case "7x7":
-               tileCount = 49
-               tiles = (0..<tileCount).map { Tile(id: $0, value: $0) }
-           case "8x8":
-               tileCount = 64
-               tiles = (0..<tileCount).map { Tile(id: $0, value: $0) }
-           default:
-               tileCount = 9 // Default to 3x3
-               tiles = (0..<tileCount).map { Tile(id: $0, value: $0) }
-               tiles[8].value = 0 // Set the last tile as the empty one
-           }
 
-      
-          
-       }
-    // Function to generate the tiles based on the grid size
-    func generateTiles(for level: String) -> [Tile] {
-       
-            let tileCount: Int
-            switch level {
-            case "3x3":
-                tileCount = 9
-            case "4x4":
-                tileCount = 16
-            case "5x5":
-                tileCount = 25
-            case "6x6":
-                tileCount = 36
-            default:
-                tileCount = 16 // Default to 4x4
-            }
-            
-            var tiles = [Tile]()
-            for i in 0..<tileCount - 1 {
-                tiles.append(Tile(id: i, value: i + 1)) // Adjust tile values as needed
-            }
-            tiles.append(Tile(id: tileCount - 1, value: 0)) // Add the empty tile at the end
-
-            return tiles
-        }
-    
     func shuffleTiles() {
-           tiles.shuffle()
-           emptyTileIndex = tiles.firstIndex(where: { $0.value == 0 }) ?? tiles.count - 1
-       }
+        let count = columns * columns
+        let solved = (1..<count).map { Tile(value: $0) } + [Tile(value: 0)]
+        var board = solved
+        var empty = count - 1
+        var previous: Int?
 
-       func moveTile(at index: Int) {
-           let distance = abs(emptyTileIndex - index)
-           let columns = Int(sqrt(Double(tiles.count)))
-           let movingTileID = tiles[index].id
-              if let movingTileIndex = tiles.firstIndex(where: { $0.id == movingTileID }) {
-                  tiles[movingTileIndex].isMoving = true
-              }
-           withAnimation(.spring(response: 0.7, dampingFraction: 0.5, blendDuration: 0.5)) {
-               if distance == 1 || distance == columns {  // Move only if adjacent
-                   self.tiles.swapAt(self.emptyTileIndex, index)
-                   self.emptyTileIndex = index
-               }
-               if let movingTileIndex = self.tiles.firstIndex(where: { $0.id == movingTileID }) {
-                          self.tiles[movingTileIndex].isMoving = false
-                      }
-           }
-       }
+        for _ in 0..<(count * (columns == 3 ? 2 : 5)) {
+            let candidates = neighbors(of: empty).filter { $0 != previous }
+            guard let next = candidates.randomElement() else { break }
+            board.swapAt(empty, next)
+            previous = empty
+            empty = next
+        }
+        if board.last?.value == 0 && board.dropLast().enumerated().allSatisfy({ $0.element.value == $0.offset + 1 }),
+           let next = neighbors(of: empty).first {
+            board.swapAt(empty, next)
+        }
 
-       func isSolved() -> Bool {
-           return tiles.dropLast().enumerated().allSatisfy { $0.element.value == $0.offset + 1 }
-       }
+        tiles = board
+        moves = 0
+        hasWon = false
+    }
 
-       func checkSolution() -> Bool {
-           if isSolved() {
-             
-               switch tiles.count {
-               case 9:
-                   points += 1
-               case 16:
-                   points += 2
-               case 25:
-                   points += 3
-               case 36:
-                   points += 4
-               default:
-                   points += 1
-               }
-               UserDefaults.standard.set(points, forKey: pointsKey)
-               return true
-           }
-           return false
-       }
+    @discardableResult
+    func moveTile(_ tile: Tile) -> Bool {
+        guard !hasWon,
+              let index = tiles.firstIndex(where: { $0.id == tile.id }),
+              let empty = tiles.firstIndex(where: { $0.value == 0 }),
+              neighbors(of: empty).contains(index) else { return false }
+
+        tiles.swapAt(empty, index)
+        moves += 1
+        if tiles.last?.value == 0 && tiles.dropLast().enumerated().allSatisfy({ $0.element.value == $0.offset + 1 }) {
+            hasWon = true
+            points += columns - 2
+            defaults.set(points, forKey: "points")
+            if moves < (bestMoves ?? .max) {
+                bestMoves = moves
+                defaults.set(moves, forKey: recordsKey)
+            }
+        }
+        return true
+    }
+
+    func neighbors(of index: Int) -> [Int] {
+        let row = index / columns
+        let column = index % columns
+        return [(row - 1, column), (row + 1, column), (row, column - 1), (row, column + 1)]
+            .filter { (0..<columns).contains($0.0) && (0..<columns).contains($0.1) }
+            .map { $0.0 * columns + $0.1 }
+    }
 }
-
-

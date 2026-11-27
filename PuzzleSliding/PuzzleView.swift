@@ -1,350 +1,190 @@
-//
-//  PuzzleView.swift
-//  PuzzleSliding
-//
-//  Created by leu ducquy on 9/16/24.
-//
 import SwiftUI
-import GoogleMobileAds
+import UIKit
+
 struct PuzzleView: View {
-   
-  
-    @State private var isNavigated = false
-    private let viewModel = InterstitialViewModel()
+    @StateObject private var game: PuzzleGame
     @StateObject private var countdownTimer = CountdownTimer(300)
-    @State private var showGameOverAlert = false
-    @ObservedObject var game: PuzzleGame  // No default initialization here
-    @State private var showAlert = false
-    @State private var alertMessage = ""
     @State private var showGuide = false
-    @Environment(\.dismiss) var dismiss
-   var  level: String = ""
-    
-    var columns: Int {
-     
-        switch level {
-        case "3x3":
-            return 3
-        case "4x4":
-            return 4
-        case "5x5":
-            return 5
-        case "6x6":
-            return 6
-        case "7x7":
-            return 7
-        case "8x8":
-            return 8
-        default:
-            return 4
+    @State private var isVisible = false
+    @Environment(\.scenePhase) private var scenePhase
+    @Environment(\.accessibilityReduceMotion) private var reduceMotion
+
+    let columns: Int
+    let timed: Bool
+
+    init(columns: Int, timed: Bool) {
+        self.columns = columns
+        self.timed = timed
+        _game = StateObject(wrappedValue: PuzzleGame(columns: columns, timed: timed))
+    }
+
+    private var expired: Bool { timed && countdownTimer.isComplete }
+
+    var body: some View {
+        ScrollView {
+            VStack(spacing: 18) {
+                stats
+                board
+                    .aspectRatio(1, contentMode: .fit)
+                if game.hasWon {
+                    Label("Puzzle solved!", systemImage: "checkmark.seal.fill")
+                        .font(.title2.bold())
+                        .foregroundStyle(PuzzlePalette.accent)
+                        .accessibilityAddTraits(.isHeader)
+                } else if expired {
+                    Label("Time’s up", systemImage: "timer")
+                        .font(.headline)
+                } else if game.moves == 0 {
+                    Text("Tap a tile next to the empty space.")
+                        .font(.subheadline)
+                        .multilineTextAlignment(.center)
+                }
+
+                Button {
+                    game.shuffleTiles()
+                    countdownTimer.reset()
+                    updateClock()
+                } label: {
+                    Label("New game", systemImage: "shuffle")
+                        .frame(maxWidth: .infinity, minHeight: 44)
+                }
+                .buttonStyle(.borderedProminent)
+
+                if !Constants.isAdsRemoved {
+                    NavigationLink(destination: PurchaseView()) {
+                        Text("removeAds")
+                            .font(.footnote)
+                    }
+                    if game.moves > 0 || expired {
+                        BannerAdView()
+                            .frame(height: 60)
+                    }
+                }
+            }
+            .frame(maxWidth: 460)
+            .padding(20)
+            .frame(maxWidth: .infinity)
+        }
+        .background(PuzzlePalette.background.ignoresSafeArea())
+        .foregroundStyle(PuzzlePalette.ink)
+        .navigationTitle(Text("\(columns) × \(columns)"))
+        .navigationBarTitleDisplayMode(.inline)
+        .toolbar {
+            ToolbarItem(placement: .navigationBarTrailing) {
+                Button {
+                    showGuide = true
+                } label: {
+                    Label("guideTitle", systemImage: "questionmark.circle")
+                }
+            }
+        }
+        .alert("guideTitle", isPresented: $showGuide) {
+            Button("gotIt", role: .cancel) {}
+        } message: {
+            Text("Slide tiles next to the empty space. Arrange the numbers in order from left to right, top to bottom, with the empty space at the bottom right.")
+        }
+        .onAppear {
+            isVisible = true
+            updateClock()
+        }
+        .onDisappear {
+            isVisible = false
+            countdownTimer.pause()
+        }
+        .onChange(of: scenePhase) { _ in updateClock() }
+        .onChange(of: showGuide) { _ in updateClock() }
+    }
+
+    private var stats: some View {
+        HStack(alignment: .top, spacing: 8) {
+            stat("Moves", value: String(game.moves))
+            stat("Best", value: game.bestMoves.map { String($0) } ?? "–")
+            if timed {
+                let seconds = Int(ceil(countdownTimer.timeLeft))
+                stat("Time left", value: String(format: "%d:%02d", seconds / 60, seconds % 60))
+            } else {
+                stat("points", value: String(game.points))
+            }
         }
     }
-   
-    var tileSize: CGFloat {
-        let screenWidth = UIScreen.main.bounds.width
-     
-        let sizeOftile = (screenWidth - CGFloat(columns ) ) / CGFloat(columns)
-       
-        return sizeOftile
+
+    private func stat(_ title: LocalizedStringKey, value: String) -> some View {
+        VStack(spacing: 4) {
+            Text(title)
+                .font(.caption.weight(.semibold))
+                .multilineTextAlignment(.center)
+            Text(value)
+                .font(.title3.bold().monospacedDigit())
+        }
+        .frame(maxWidth: .infinity)
+        .padding(.vertical, 9)
+        .background(.white.opacity(0.55), in: RoundedRectangle(cornerRadius: 12))
+        .accessibilityElement(children: .combine)
     }
-    private func TopView() -> some View {
-        return AnyView(VStack{
-            Text("\(NSLocalizedString("points", comment: "")) \(game.points)")
-            
-                .font(.system(size: Constants.dynamicFontSize))
-                .padding(.all,0)
-                .foregroundColor(.white)
-                .frame(width:nil,height: 44)
-          Text("\(countdownTimer.timeLeft / 60 > 0 ? "0" : "")\(countdownTimer.timeLeft / 60) : \(countdownTimer.timeLeft % 60 > 9 ? "" : "0")\(countdownTimer.timeLeft % 60 ) ")
-            
-                .font(.system(size: Constants.dynamicFontSize))
-                .padding(.all,10)
-                .foregroundColor(.white)
-                .frame(width:nil,height: 20)
-        })
-    }
-    private func GridView() -> some View {
-        return AnyView( LazyVGrid(columns: Array(repeating: GridItem(.flexible(),spacing: 0), count: columns), spacing: 0) {
-            ForEach(game.tiles) { tile in
-                ZStack {
-                           GeometryReader { geometry in
-                               TileView(tile: tile, columns: columns)
-                                   .frame(width: tileSize + 1, height: tileSize + 1)
-                                   .background(
-                                       tile.isMoving
-                                           ? FireEffect(tileSize: tileSize, tilePosition: CGPoint(x: geometry.frame(in: .local).midX, y: geometry.frame(in: .local).midY))
-                                           : nil
-                                   )
-                           }
-                           .frame(width: tileSize, height: tileSize)
-                       }
-                    .onTapGesture {
-                        
-                        if tile.value != 0 {
-                            
-                            if let index = game.tiles.firstIndex(where: { $0.id == tile.id }) {
-                              
-                                                          game.moveTile(at: index)
-                                SoundManager.shared.playSound(named: "tick_tok")
-                                                 
-                                if game.checkSolution() {
-                                    alertMessage = NSLocalizedString("congratulations", comment: "")
-                                    showAlert = true
+
+    private var board: some View {
+        GeometryReader { geometry in
+            let spacing: CGFloat = 5
+            let inset: CGFloat = 9
+            let size = max(0, (geometry.size.width - inset * 2 - spacing * CGFloat(columns - 1)) / CGFloat(columns))
+            ZStack(alignment: .topLeading) {
+                RoundedRectangle(cornerRadius: 18)
+                    .fill(PuzzlePalette.ink)
+                    .shadow(color: PuzzlePalette.ink.opacity(0.2), radius: 8, y: 5)
+
+                ForEach(game.tiles) { tile in
+                    if let index = game.tiles.firstIndex(where: { $0.id == tile.id }) {
+                        Group {
+                            if tile.value == 0 {
+                                PuzzleTileFace(value: 0)
+                                    .accessibilityHidden(true)
+                            } else {
+                                Button {
+                                    move(tile)
+                                } label: {
+                                    PuzzleTileFace(value: tile.value)
                                 }
+                                .buttonStyle(.plain)
+                                .accessibilityLabel(Text("\(tile.value)"))
                             }
                         }
+                        .frame(width: size, height: size)
+                        .offset(x: inset + CGFloat(index % columns) * (size + spacing),
+                                y: inset + CGFloat(index / columns) * (size + spacing))
+                        .zIndex(tile.value == 0 ? 0 : 1)
+                        .accessibilitySortPriority(Double(game.tiles.count - index))
                     }
-            }
-        }.clipped()
-        .border(Color.brown, width: 8)
-       
-        .background(Constants.Colors.WoodColor)
-        .padding(0)
-        .overlay(
-            showGuide ? Color.black.opacity(0.5).edgesIgnoringSafeArea(.all) : nil
-        )
-        .overlay(
-            showGuide ? VStack {
-                Text(NSLocalizedString("guideTitle", comment: ""))
-                    .font(.title)
-                    .padding()
-                
-                ScrollView {
-                       Text(NSLocalizedString("guide", comment: ""))
-                           .multilineTextAlignment(.leading)
-                           .padding()
-                   }
-                Button(action: {
-                    showGuide = false
-                }) {
-                    Text(NSLocalizedString("gotIt", comment: ""))
-                        .font(.system(size: 14))
-                        .foregroundColor(.white)
-                        .fontWeight(.bold)
-                        .padding()
-                        .background(
-                            LinearGradient(
-                                gradient: Gradient(colors: [Color.green, Color.blue]),
-                                startPoint: .leading,
-                                endPoint: .trailing
-                            )
-                        )
-                        .cornerRadius(10)
                 }
-              
-                
             }
-            .padding()
-            .background(Color.white)
-            .cornerRadius(15)
-            .shadow(radius: 10)
-            : nil
-        ))
+        }
+        .disabled(game.hasWon || expired)
     }
-    private func ButtonAdsRemove() -> some View {
-        if !Constants.isAdsRemoved{
-            return  AnyView (NavigationLink(destination: PurchaseView())
-            {
-                
-                TextAdsView(textTitle: NSLocalizedString("removeAds", comment: ""))
-               
-            }.buttonStyle(.bordered)
-              
-               
-                .simultaneousGesture(TapGesture().onEnded {
-                    print("NavigationLink tapped")
-                }))
-            
-        }else{
-            return AnyView(EmptyView())
+
+    private func move(_ tile: Tile) {
+        guard !expired else { return }
+        let moved = withAnimation(reduceMotion ? nil : .easeOut(duration: 0.18)) {
+            game.moveTile(tile)
+        }
+        guard moved else { return }
+        if game.hasWon {
+            countdownTimer.pause()
+            SoundManager.shared.playSound(named: "win_sound")
+            UINotificationFeedbackGenerator().notificationOccurred(.success)
+        } else {
+            SoundManager.shared.playSound(named: "tick_tok")
+            UISelectionFeedbackGenerator().selectionChanged()
         }
     }
-    private func BannerViewAds() -> some View {
-        if !Constants.isAdsRemoved{
-            // Integrating the BannerAdView at the bottom
-           return AnyView(BannerAdView().frame(minWidth: 0, maxWidth: GADAdSizeBanner.size.width, minHeight: 0, maxHeight: 50)
-                .frame(width: GADAdSizeBanner.size.width, height: GADAdSizeBanner.size.height))
-        }else{
-            return AnyView(EmptyView().frame(width: 0, height: 0))
-    }
-        
-    }
-    private func StartNewGameButton() ->some View {
-        return AnyView(
-            Button(action: {
-                
-                countdownTimer.stopTimer()
-                startNewGame()
-            }) {
-                Text(NSLocalizedString("newGame", comment: ""))
-                    .font(.system(size: Constants.dynamicFontSize))
-                    .padding(.all, 10)
-                    .background(Constants.Colors.WoodColor)
-                    .foregroundColor(.white)
-                    .cornerRadius(8)
-                
-            }
-            .buttonStyle(PlainButtonStyle())
-            .frame(width: nil, height: Constants.dynamicFontSize )
-            )
-       
-    }
-        
-    private func GroupBottomButton() ->some View {
-        return AnyView(
-            HStack
-                          {
-                              Button(action: {
-                                  
-                                  countdownTimer.pause()
-                                  startNewGame()
-                              }) {
-                                  Text(NSLocalizedString("shuffle", comment: ""))
-                                      .font(.system(size: Constants.dynamicFontSize))
-                                      .padding(.all, 10)
-                                      .background(Constants.Colors.WoodColor)
-                                      .foregroundColor(.white)
-                                      .cornerRadius(8)
-                                  
-                              }
-                              .buttonStyle(PlainButtonStyle())
-                              .frame(width: nil, height: Constants.dynamicFontSize )
-                              
-                            
-                              Button(action: {
-                                  if game.checkSolution() {
-                                      alertMessage =  NSLocalizedString("congratulations", comment: "")
-                                      countdownTimer.pause()
-                                      startNewGame()
-                                  } else {
-                                      alertMessage =  NSLocalizedString("keepTrying", comment: "")
-                                  }
-                                  showAlert = true
-                              }) {
-                                  Text(NSLocalizedString("checkSolution", comment: ""))
-                                      .font(.system(size: Constants.dynamicFontSize))
-                                      .padding(.all, 10)
-                                      .background(Constants.Colors.WoodColor)
-                                      .foregroundColor(.white)
-                                      .cornerRadius(8)
-                                  
-                              }
-                              .buttonStyle(PlainButtonStyle())
-                          })
-    }
-    private func startNewGame() {
-        countdownTimer.start()
-        game.shuffleTiles()
-      
-      
-      
-        
-      
-      }
-    var body: some View {
-     
-            
-            VStack(spacing: 0)  {
-               
-                BannerViewAds()
-                
-                
-                
-               
-                TopView()
-              
-                SpaceView()
-                GridView()
-                SpaceView()
-                Group {
-                    if countdownTimer.isComplete {
-                        StartNewGameButton()
-                    } else {
-                        GroupBottomButton()
-                    }
-                }
-             
-                SpaceView()
-                
-                ButtonAdsRemove()
-              
-                SpaceView()
-            }.safeAreaInset(edge: .top) {
-                Color.clear.frame(height: 40)
-            }
-            .safeAreaInset(edge: .bottom) {
-                Color.clear.frame(height: 20)
-            } .navigationViewStyle(StackNavigationViewStyle())
-                .onAppear {
-                    
-                    if !countdownTimer.isComplete{
-                        countdownTimer.resumeTimer()
-                      
-                    }
-               
-                }
-                .onDisappear {
-                    countdownTimer.pause()
-                 
-                  
-               
-                }
-                .onChange(of: countdownTimer.isComplete) { newValue in
-                    showGameOverAlert = newValue
-                    if(newValue){
-                        alertMessage =  NSLocalizedString("keepTrying", comment: "")
-                        showAlert = true
-                    }
-                 
-                   
-                }
-                .background(
-                    Image("stone-texture-background")
-                    
-                    
-                )
-            
-            
-                .alert(isPresented: $showAlert) {
-                    Alert(
-                        title: Text(""),
-                        message: Text(alertMessage),
-                        dismissButton: .default(
-                            Text("OK"),action: {
-                                if(showGameOverAlert){
-                                    SoundManager.shared.playSound(named: "win_sound")
-                                    viewModel.showAd()
-                                }
-                            })
-                        
-                    )
-                    
-                } .modifier(NavigationBack())
-            .toolbar {
-                ToolbarItem(placement: .navigationBarTrailing) {
-                    Button(action: {
-                        showGuide = true
-                    }) {
-                        Image(systemName: "questionmark.circle")
-                                        .font(.title2)
-                                        .foregroundColor(.white)
-                    }
-                }
-            }
-      
 
-       
+    private func updateClock() {
+        if timed && isVisible && scenePhase == .active && !showGuide && !game.hasWon {
+            countdownTimer.resumeTimer()
+        } else {
+            countdownTimer.pause()
+        }
     }
-   
-   
-
 }
+
 #Preview {
-    PuzzleView(game: PuzzleGame(level: "3x3"))
+    PuzzleView(columns: 3, timed: false)
 }
-
-
-
-
-
-
