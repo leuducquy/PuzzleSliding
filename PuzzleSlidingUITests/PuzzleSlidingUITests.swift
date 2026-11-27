@@ -30,6 +30,42 @@ final class PuzzleSlidingUITests: XCTestCase {
         // Use XCTAssert and related functions to verify your tests produce the correct results.
     }
 
+    func testIPadPuzzleSurvivesRotation() throws {
+        guard UIDevice.current.userInterfaceIdiom == .pad else {
+            throw XCTSkip("This test requires an iPad.")
+        }
+
+        let device = XCUIDevice.shared
+        device.orientation = .portrait
+        defer { device.orientation = .portrait }
+
+        let app = XCUIApplication()
+        app.launchArguments += ["-AppleLanguages", "(en)"]
+        app.launch()
+
+        let play = app.buttons.matching(NSPredicate(format: "label BEGINSWITH %@", "Play 3")).firstMatch
+        let trackingAlert = XCUIApplication(bundleIdentifier: "com.apple.springboard").alerts
+            .containing(.button, identifier: "Ask App Not to Track").firstMatch
+        if trackingAlert.waitForExistence(timeout: 5) {
+            trackingAlert.buttons["Ask App Not to Track"].firstMatch.tap()
+        }
+        XCTAssertTrue(play.waitForExistence(timeout: 10))
+        play.tap()
+
+        let puzzle = app.navigationBars["3 × 3"]
+        XCTAssertTrue(puzzle.waitForExistence(timeout: 5))
+        XCTAssertLessThan(app.frame.width, app.frame.height)
+
+        device.orientation = .landscapeLeft
+        let landscape = XCTNSPredicateExpectation(
+            predicate: NSPredicate { _, _ in app.frame.width > app.frame.height },
+            object: app
+        )
+        wait(for: [landscape], timeout: 5)
+        XCTAssertTrue(puzzle.exists)
+        XCTAssertTrue(app.buttons["8"].isHittable)
+    }
+
     func testLaunchPerformance() throws {
         if #available(macOS 10.15, iOS 13.0, tvOS 13.0, watchOS 7.0, *) {
             // This measures how long it takes to launch your application.

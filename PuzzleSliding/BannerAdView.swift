@@ -1,46 +1,27 @@
-//
-//  BannerAdView.swift
-//  PuzzleSliding
-//
-//  Created by leu ducquy on 9/26/24.
-//
-
 import SwiftUI
 import GoogleMobileAds
 import UIKit
 
-struct BannerAdView : UIViewRepresentable {
-    @State private var banner: GADBannerView = GADBannerView(adSize: GADAdSizeBanner)
-    
-    func makeUIView(context: UIViewRepresentableContext<BannerAdView>) -> GADBannerView {
-        let testAdUnitID = "ca-app-pub-3940256099942544/6300978111"
-//        banner.adUnitID = testAdUnitID
-        banner.adUnitID = DebugModeUtil.isDebug ? testAdUnitID : Constants.AppKey.Ads
-      
+struct BannerAdView: View {
+    var body: some View {
+        ViewThatFits(in: .horizontal) {
+            Banner()
+                .frame(width: GADAdSizeBanner.size.width, height: GADAdSizeBanner.size.height)
+            Color.clear.frame(height: 0)
+        }
+        .frame(maxWidth: .infinity)
+    }
 
-        if let windowScene = UIApplication.shared.connectedScenes.first as? UIWindowScene,
-           let window = windowScene.windows.first {
-            banner.rootViewController = window.rootViewController
-            
-            let frame = { () -> CGRect in
-                return banner.rootViewController!.view.frame.inset(by: banner.rootViewController!.view.safeAreaInsets)
-            }()
-            let viewWidth = frame.size.width
-
-            banner.adSize = GADCurrentOrientationAnchoredAdaptiveBannerAdSizeWithWidth(viewWidth)
-
+    private struct Banner: UIViewRepresentable {
+        func makeUIView(context: Context) -> GADBannerView {
+            let banner = GADBannerView(adSize: GADAdSizeBanner)
+            let testAdUnitID = "ca-app-pub-3940256099942544/6300978111"
+            banner.adUnitID = DebugModeUtil.isDebug ? testAdUnitID : Constants.AppKey.Ads
+            // The SDK uses the banner's containing view controller when none is assigned.
             banner.load(GADRequest())
-            print("Banner frame: \(banner.frame)")
-            return banner
-        }else{
             return banner
         }
 
-      
-        
-       
-    }
-    
-    func updateUIView(_ uiView: GADBannerView, context: UIViewRepresentableContext<BannerAdView>) {
+        func updateUIView(_ banner: GADBannerView, context: Context) {}
     }
 }

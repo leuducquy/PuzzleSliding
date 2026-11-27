@@ -57,7 +57,6 @@ struct PuzzleView: View {
                     }
                     if game.moves > 0 || expired {
                         BannerAdView()
-                            .frame(height: 60)
                     }
                 }
             }
