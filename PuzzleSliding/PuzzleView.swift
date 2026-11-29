@@ -6,6 +6,7 @@ struct PuzzleView: View {
     @StateObject private var countdownTimer = CountdownTimer(300)
     @State private var showGuide = false
     @State private var isVisible = false
+    @State private var shuffleCount = 0
     @Environment(\.scenePhase) private var scenePhase
     @Environment(\.accessibilityReduceMotion) private var reduceMotion
 
@@ -19,6 +20,9 @@ struct PuzzleView: View {
     }
 
     private var expired: Bool { timed && countdownTimer.isComplete }
+    private var revealTransition: AnyTransition {
+        reduceMotion ? .identity : .scale(scale: 0.94).combined(with: .opacity)
+    }
 
     var body: some View {
         ScrollView {
@@ -31,6 +35,7 @@ struct PuzzleView: View {
                         .font(.title2.bold())
                         .foregroundStyle(PuzzlePalette.accent)
                         .accessibilityAddTraits(.isHeader)
+                        .transition(revealTransition)
                 } else if expired {
                     Label("Time’s up", systemImage: "timer")
                         .font(.headline)
@@ -41,12 +46,22 @@ struct PuzzleView: View {
                 }
 
                 Button {
-                    game.shuffleTiles()
+                    withAnimation(reduceMotion ? nil : .easeInOut(duration: 0.24)) {
+                        game.shuffleTiles()
+                        shuffleCount += 1
+                    }
                     countdownTimer.reset()
                     updateClock()
                 } label: {
-                    Label("New game", systemImage: "shuffle")
-                        .frame(maxWidth: .infinity, minHeight: 44)
+                    Label {
+                        Text("New game")
+                            .foregroundStyle(.white)
+                            .fontWeight(.bold)
+                    } icon: {
+                        Image(systemName: "shuffle")
+                            .foregroundStyle(.yellow)
+                    }
+                    .frame(maxWidth: .infinity, minHeight: 44)
                 }
                 .buttonStyle(.borderedProminent)
 
@@ -60,7 +75,7 @@ struct PuzzleView: View {
                     }
                 }
             }
-            .frame(maxWidth: 460)
+            .frame(maxWidth: columns >= 7 ? 620 : 460)
             .padding(20)
             .frame(maxWidth: .infinity)
         }
@@ -131,8 +146,8 @@ struct PuzzleView: View {
                     .fill(PuzzlePalette.ink)
                     .shadow(color: PuzzlePalette.ink.opacity(0.2), radius: 8, y: 5)
 
-                ForEach(game.tiles) { tile in
-                    if let index = game.tiles.firstIndex(where: { $0.id == tile.id }) {
+                ZStack(alignment: .topLeading) {
+                    ForEach(Array(game.tiles.enumerated()), id: \.element.id) { index, tile in
                         Group {
                             if tile.value == 0 {
                                 PuzzleTileFace(value: 0)
@@ -143,7 +158,7 @@ struct PuzzleView: View {
                                 } label: {
                                     PuzzleTileFace(value: tile.value)
                                 }
-                                .buttonStyle(.plain)
+                                .buttonStyle(TilePressStyle(reduceMotion: reduceMotion))
                                 .accessibilityLabel(Text("\(tile.value)"))
                             }
                         }
@@ -154,6 +169,15 @@ struct PuzzleView: View {
                         .accessibilitySortPriority(Double(game.tiles.count - index))
                     }
                 }
+                .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .topLeading)
+                .id(shuffleCount)
+                .transition(revealTransition)
+
+                RoundedRectangle(cornerRadius: 18)
+                    .strokeBorder(PuzzlePalette.accent, lineWidth: 4)
+                    .opacity(game.hasWon ? 1 : 0)
+                    .allowsHitTesting(false)
+                    .accessibilityHidden(true)
             }
         }
         .disabled(game.hasWon || expired)
@@ -161,7 +185,7 @@ struct PuzzleView: View {
 
     private func move(_ tile: Tile) {
         guard !expired else { return }
-        let moved = withAnimation(reduceMotion ? nil : .easeOut(duration: 0.18)) {
+        let moved = withAnimation(reduceMotion ? nil : .spring(response: 0.26, dampingFraction: 0.82)) {
             game.moveTile(tile)
         }
         guard moved else { return }
@@ -181,6 +205,16 @@ struct PuzzleView: View {
         } else {
             countdownTimer.pause()
         }
+    }
+}
+
+private struct TilePressStyle: ButtonStyle {
+    let reduceMotion: Bool
+
+    func makeBody(configuration: Configuration) -> some View {
+        configuration.label
+            .scaleEffect(configuration.isPressed && !reduceMotion ? 0.94 : 1)
+            .animation(reduceMotion ? nil : .easeOut(duration: 0.12), value: configuration.isPressed)
     }
 }
 

@@ -30,6 +30,33 @@ final class PuzzleSlidingUITests: XCTestCase {
         // Use XCTAssert and related functions to verify your tests produce the correct results.
     }
 
+    func testLargerBoardsAreAvailableOnlyOnIPad() {
+        let app = XCUIApplication()
+        app.launchArguments += ["-AppleLanguages", "(en)"]
+        app.launch()
+
+        let trackingAlert = XCUIApplication(bundleIdentifier: "com.apple.springboard").alerts
+            .containing(.button, identifier: "Ask App Not to Track").firstMatch
+        if trackingAlert.waitForExistence(timeout: 3) {
+            trackingAlert.buttons["Ask App Not to Track"].firstMatch.tap()
+        }
+
+        XCTAssertTrue(app.buttons["6 × 6"].waitForExistence(timeout: 5))
+        let isIPad = UIDevice.current.userInterfaceIdiom == .pad
+        for size in 7...9 {
+            let title = "\(size) × \(size)"
+            let option = app.buttons[title]
+            XCTAssertEqual(option.exists, isIPad, title)
+            if isIPad {
+                option.tap()
+                let navigationBar = app.navigationBars[title]
+                XCTAssertTrue(navigationBar.waitForExistence(timeout: 5))
+                XCTAssertTrue(app.buttons["\(size * size - 1)"].exists)
+                navigationBar.buttons.firstMatch.tap()
+            }
+        }
+    }
+
     func testIPadPuzzleSurvivesRotation() throws {
         guard UIDevice.current.userInterfaceIdiom == .pad else {
             throw XCTSkip("This test requires an iPad.")

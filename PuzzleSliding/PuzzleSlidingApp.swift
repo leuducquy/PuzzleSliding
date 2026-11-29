@@ -12,30 +12,25 @@ import SwiftUI
 @main
 struct PuzzleSlidingApp: App {
     @Environment(\.scenePhase) private var scenePhase
-    @State private var didCheckForUpdate = false
-    @State private var didRequestTracking = false
+    @State private var didStartServices = false
     @State private var showUpdateAlert = false
 
     var body: some Scene {
         WindowGroup {
             ContentView()
-                .task {
-                    guard !didCheckForUpdate else { return }
-                    didCheckForUpdate = true
-                    UpdateChecker.checkForUpdate { isUpdateAvailable in
-                        DispatchQueue.main.async {
-                            showUpdateAlert = isUpdateAvailable
-                        }
-                    }
-                }
                 .task(id: scenePhase) {
-                    guard scenePhase == .active, !didRequestTracking else { return }
-                    didRequestTracking = true
+                    guard scenePhase == .active, !didStartServices else { return }
+                    didStartServices = true
 
                     if ATTrackingManager.trackingAuthorizationStatus == .notDetermined {
                         _ = await ATTrackingManager.requestTrackingAuthorization()
                     }
                     GADMobileAds.sharedInstance().start(completionHandler: nil)
+                    UpdateChecker.checkForUpdate { isUpdateAvailable in
+                        DispatchQueue.main.async {
+                            showUpdateAlert = isUpdateAvailable
+                        }
+                    }
                 }
                 .alert("updateApp", isPresented: $showUpdateAlert) {
                     Button("update") {

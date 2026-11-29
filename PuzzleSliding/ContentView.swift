@@ -1,4 +1,5 @@
 import SwiftUI
+import UIKit
 
 enum PuzzlePalette {
     static let background = Color(red: 0.98, green: 0.94, blue: 0.87)
@@ -9,6 +10,7 @@ enum PuzzlePalette {
 
 struct ContentView: View {
     @State private var timed = false
+    private var supportsExtraLargeBoards: Bool { UIDevice.current.userInterfaceIdiom == .pad }
 
     var body: some View {
         NavigationStack {
@@ -39,8 +41,15 @@ struct ContentView: View {
                     NavigationLink {
                         PuzzleView(columns: 3, timed: timed)
                     } label: {
-                        Label("Play 3 × 3", systemImage: "play.fill")
-                            .font(.headline)
+                      
+                        Label {
+                            Text("Play 3 × 3")
+                                .foregroundStyle(.white)
+                        } icon: {
+                            Image(systemName: "shuffle")
+                                .foregroundStyle(.yellow)
+                        }
+                            
                             .frame(maxWidth: .infinity, minHeight: 44)
                     }
                     .buttonStyle(.borderedProminent)
@@ -48,16 +57,9 @@ struct ContentView: View {
                     VStack(spacing: 12) {
                         Text("Choose a larger board")
                             .font(.subheadline.weight(.semibold))
-                        HStack {
-                            ForEach(4...6, id: \.self) { size in
-                                NavigationLink {
-                                    PuzzleView(columns: size, timed: timed)
-                                } label: {
-                                    Text("\(size) × \(size)")
-                                        .frame(maxWidth: .infinity, minHeight: 34)
-                                }
-                                .buttonStyle(.bordered)
-                            }
+                        boardSizeRow(4...6)
+                        if supportsExtraLargeBoards {
+                            boardSizeRow(7...9)
                         }
                     }
                 }
@@ -69,6 +71,20 @@ struct ContentView: View {
             .foregroundStyle(PuzzlePalette.ink)
             .tint(PuzzlePalette.accent)
             .environment(\.colorScheme, .light)
+        }
+    }
+
+    private func boardSizeRow(_ sizes: ClosedRange<Int>) -> some View {
+        HStack {
+            ForEach(sizes, id: \.self) { size in
+                NavigationLink {
+                    PuzzleView(columns: size, timed: timed)
+                } label: {
+                    Text("\(size) × \(size)")
+                        .frame(maxWidth: .infinity, minHeight: 34)
+                }
+                .buttonStyle(.bordered)
+            }
         }
     }
 }
