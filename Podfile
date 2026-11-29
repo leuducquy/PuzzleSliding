@@ -1,5 +1,5 @@
-# Uncomment the next line to define a global platform for your project
-# platform :ios, '11.0'
+minimum_ios_version = '16.0'
+platform :ios, minimum_ios_version
 
 target 'PuzzleSliding' do
   # Comment the next line if you don't want to use dynamic frameworks
@@ -16,4 +16,15 @@ target 'PuzzleSliding' do
     # Pods for testing
   end
 
+end
+
+post_install do |installer|
+  installer.pods_project.targets.each do |target|
+    target.build_configurations.each do |config|
+      deployment_target = config.build_settings['IPHONEOS_DEPLOYMENT_TARGET']
+      if deployment_target && Gem::Version.new(deployment_target) < Gem::Version.new(minimum_ios_version)
+        config.build_settings['IPHONEOS_DEPLOYMENT_TARGET'] = minimum_ios_version
+      end
+    end
+  end
 end

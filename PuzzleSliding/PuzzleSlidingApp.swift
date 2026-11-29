@@ -5,24 +5,48 @@
 //  Created by leu ducquy on 9/16/24.
 //
 
-import SwiftUI
+import AppTrackingTransparency
 import GoogleMobileAds
-
+import SwiftUI
 
 @main
 struct PuzzleSlidingApp: App {
-  
+    @Environment(\.scenePhase) private var scenePhase
+    @State private var didCheckForUpdate = false
+    @State private var didRequestTracking = false
+    @State private var showUpdateAlert = false
 
-init() {
-   
-//    GADMobileAds.sharedInstance().requestConfiguration.testDeviceIdentifiers = ["2CF3D517-5E70-4882-9394-47567E638F67"];
-    }
     var body: some Scene {
         WindowGroup {
-            SplashScreenView()
-            
-  }
-        }
-    
+            ContentView()
+                .task {
+                    guard !didCheckForUpdate else { return }
+                    didCheckForUpdate = true
+                    UpdateChecker.checkForUpdate { isUpdateAvailable in
+                        DispatchQueue.main.async {
+                            showUpdateAlert = isUpdateAvailable
+                        }
+                    }
+                }
+                .task(id: scenePhase) {
+                    guard scenePhase == .active, !didRequestTracking else { return }
+                    didRequestTracking = true
 
+                    if ATTrackingManager.trackingAuthorizationStatus == .notDetermined {
+                        _ = await ATTrackingManager.requestTrackingAuthorization()
+                    }
+                    GADMobileAds.sharedInstance().start(completionHandler: nil)
+                }
+                .alert("updateApp", isPresented: $showUpdateAlert) {
+                    Button("update") {
+                        if let url = URL(string: Constants.AppKey.AppUrl) {
+                            UIApplication.shared.open(url)
+                        }
+                    }
+                    Button("later", role: .cancel) {}
+                } message: {
+                    Text("newVersion")
+                }
+        }
+    }
 }
