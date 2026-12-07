@@ -1,0 +1,26 @@
+moduledependenciestarget: \
+  /Applications/Xcode.app/Contents/Developer/Platforms/iPhoneOS.platform/Developer/SDKs/iPhoneOS27.2.sdk/SDKSettings.json \
+  /Users/quy/Desktop/Game/PuzzleSliding/build/1.5.11/Build/Intermediates.noindex/ExplicitPrecompiledModules/Foundation-9GWWEBJ05H0QW0410LMA3MCNA.pcm \
+  /Applications/Xcode.app/Contents/Developer/Platforms/iPhoneOS.platform/Developer/SDKs/iPhoneOS27.2.sdk/usr/include/DarwinFoundation1.modulemap \
+  /Applications/Xcode.app/Contents/Developer/Platforms/iPhoneOS.platform/Developer/SDKs/iPhoneOS27.2.sdk/System/Library/Frameworks/CoreFoundation.framework/Modules/module.modulemap \
+  /Applications/Xcode.app/Contents/Developer/Platforms/iPhoneOS.platform/Developer/SDKs/iPhoneOS27.2.sdk/System/Library/Frameworks/Foundation.framework/Modules/module.modulemap \
+  /Users/quy/Desktop/Game/PuzzleSliding/build/1.5.11/Build/Intermediates.noindex/ExplicitPrecompiledModules/UIUtilities-68VNJZDANG5L5RH8LS5O1JJEQ.pcm \
+  /Applications/Xcode.app/Contents/Developer/Platforms/iPhoneOS.platform/Developer/SDKs/iPhoneOS27.2.sdk/System/Library/SubFrameworks/UIUtilities.framework/Modules/module.modulemap \
+  /Users/quy/Desktop/Game/PuzzleSliding/build/1.5.11/Build/Intermediates.noindex/ExplicitPrecompiledModules/CoreGraphics-9JB5KMB7QALY8PFZ90VK7B4MY.pcm \
+  /Applications/Xcode.app/Contents/Developer/Platforms/iPhoneOS.platform/Developer/SDKs/iPhoneOS27.2.sdk/System/Library/Frameworks/CoreGraphics.framework/Modules/module.modulemap \
+  /Users/quy/Desktop/Game/PuzzleSliding/build/1.5.11/Build/Intermediates.noindex/ExplicitPrecompiledModules/CoreText-7SUOQBMZQ3U0IEP3NJIQB0GWS.pcm \
+  /Applications/Xcode.app/Contents/Developer/Platforms/iPhoneOS.platform/Developer/SDKs/iPhoneOS27.2.sdk/System/Library/Frameworks/CoreText.framework/Modules/module.modulemap \
+  /Users/quy/Desktop/Game/PuzzleSliding/build/1.5.11/Build/Intermediates.noindex/ExplicitPrecompiledModules/CoreImage-EGGAPNONR7R9TCP5NFW5JDFN2.pcm \
+  /Applications/Xcode.app/Contents/Developer/Platforms/iPhoneOS.platform/Developer/SDKs/iPhoneOS27.2.sdk/System/Library/Frameworks/CoreImage.framework/Modules/module.modulemap \
+  /Users/quy/Desktop/Game/PuzzleSliding/build/1.5.11/Build/Intermediates.noindex/ExplicitPrecompiledModules/QuartzCore-H3NL5U9CQ62RBDLHZ1CBIQI1.pcm \
+  /Applications/Xcode.app/Contents/Developer/Platforms/iPhoneOS.platform/Developer/SDKs/iPhoneOS27.2.sdk/System/Library/Frameworks/QuartzCore.framework/Modules/module.modulemap \
+  /Users/quy/Desktop/Game/PuzzleSliding/build/1.5.11/Build/Intermediates.noindex/ExplicitPrecompiledModules/CoreLocation-4OULU1FGIN1QB3RATBMUP7NYM.pcm \
+  /Applications/Xcode.app/Contents/Developer/Platforms/iPhoneOS.platform/Developer/SDKs/iPhoneOS27.2.sdk/System/Library/Frameworks/CoreLocation.framework/Modules/module.modulemap \
+  /Users/quy/Desktop/Game/PuzzleSliding/build/1.5.11/Build/Intermediates.noindex/ExplicitPrecompiledModules/CoreMotion-1BJFGDDYSBL55UWZTRH4YZ13S.pcm \
+  /Applications/Xcode.app/Contents/Developer/Platforms/iPhoneOS.platform/Developer/SDKs/iPhoneOS27.2.sdk/System/Library/Frameworks/CoreMotion.framework/Modules/module.modulemap \
+  /Users/quy/Desktop/Game/PuzzleSliding/build/1.5.11/Build/Intermediates.noindex/ExplicitPrecompiledModules/Symbols-EOGTDIY3GF6BFP1RUPKZCAJ04.pcm \
+  /Applications/Xcode.app/Contents/Developer/Platforms/iPhoneOS.platform/Developer/SDKs/iPhoneOS27.2.sdk/System/Library/Frameworks/Symbols.framework/Modules/module.modulemap \
+  /Users/quy/Desktop/Game/PuzzleSliding/build/1.5.11/Build/Intermediates.noindex/ExplicitPrecompiledModules/FileProvider-8KXO94GVRZ7T7OLUHY9LVBYFL.pcm \
+  /Applications/Xcode.app/Contents/Developer/Platforms/iPhoneOS.platform/Developer/SDKs/iPhoneOS27.2.sdk/System/Library/Frameworks/FileProvider.framework/Modules/module.modulemap \
+  /Users/quy/Desktop/Game/PuzzleSliding/build/1.5.11/Build/Intermediates.noindex/ExplicitPrecompiledModules/UserNotifications-AUJCMDWSC2JU2S7CL3JBFMMSH.pcm \
+  /Applications/Xcode.app/Contents/Developer/Platforms/iPhoneOS.platform/Developer/SDKs/iPhoneOS27.2.sdk/System/Library/Frameworks/UserNotifications.framework/Modules/module.modulemap

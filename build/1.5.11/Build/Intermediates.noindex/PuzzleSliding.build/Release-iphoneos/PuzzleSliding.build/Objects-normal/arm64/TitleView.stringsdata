@@ -1,0 +1,16 @@
+{
+  "source": "/Users/quy/Desktop/Game/PuzzleSliding/PuzzleSliding/TitleView.swift",
+  "tables": {
+    "Localizable": [
+      {
+        "comment": "",
+        "key": "%lld",
+        "location": {
+          "startingColumn": 22,
+          "startingLine": 26
+        }
+      }
+    ]
+  },
+  "version": 1
+}

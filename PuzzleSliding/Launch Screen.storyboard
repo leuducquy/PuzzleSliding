@@ -21,7 +21,7 @@
                             </imageView>
                         </subviews>
                         <viewLayoutGuide key="safeArea" id="Bcu-3y-fUS"/>
-                        <color key="backgroundColor" red="0.517647" green="0.141176" blue="0.047059" alpha="1" colorSpace="custom" customColorSpace="sRGB"/>
+                        <color key="backgroundColor" red="0.988235" green="0.945098" blue="0.866667" alpha="1" colorSpace="custom" customColorSpace="sRGB"/>
                         <constraints>
                             <constraint firstItem="qRk-LR-MCE" firstAttribute="top" secondItem="Ze5-6b-2t3" secondAttribute="top" id="aXX-Tp-KkQ"/>
                             <constraint firstItem="qRk-LR-MCE" firstAttribute="bottom" secondItem="Ze5-6b-2t3" secondAttribute="bottom" id="NYa-eS-7ZC"/>
@@ -36,6 +36,6 @@
         </scene>
     </scenes>
     <resources>
-        <image name="splashImage" width="1024" height="1024"/>
+        <image name="splashImage" width="580" height="1024"/>
     </resources>
 </document>

@@ -1,0 +1,95 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+	<key>logFormatVersion</key>
+	<integer>13</integer>
+	<key>logs</key>
+	<dict>
+		<key>2C32B6A6-5705-4C62-90DE-2AD7573C0959</key>
+		<dict>
+			<key>className</key>
+			<string>IDECommandLineBuildLog</string>
+			<key>documentTypeString</key>
+			<string>&lt;nil&gt;</string>
+			<key>domainType</key>
+			<string>Xcode.IDEActivityLogDomainType.BuildLog</string>
+			<key>fileName</key>
+			<string>2C32B6A6-5705-4C62-90DE-2AD7573C0959.xcactivitylog</string>
+			<key>hasPrimaryLog</key>
+			<true/>
+			<key>primaryObservable</key>
+			<dict>
+				<key>highLevelStatus</key>
+				<string>W</string>
+				<key>totalNumberOfAnalyzerIssues</key>
+				<integer>0</integer>
+				<key>totalNumberOfErrors</key>
+				<integer>0</integer>
+				<key>totalNumberOfTestFailures</key>
+				<integer>0</integer>
+				<key>totalNumberOfWarnings</key>
+				<integer>8</integer>
+			</dict>
+			<key>schemeIdentifier-containerName</key>
+			<string>PuzzleSliding project</string>
+			<key>schemeIdentifier-schemeName</key>
+			<string>PuzzleSliding</string>
+			<key>schemeIdentifier-sharedScheme</key>
+			<integer>1</integer>
+			<key>signature</key>
+			<string>Archiving workspace PuzzleSliding with scheme PuzzleSliding</string>
+			<key>timeStartedRecording</key>
+			<real>818305869.38347197</real>
+			<key>timeStoppedRecording</key>
+			<real>818305879.11446095</real>
+			<key>title</key>
+			<string>Archiving workspace PuzzleSliding with scheme PuzzleSliding</string>
+			<key>uniqueIdentifier</key>
+			<string>2C32B6A6-5705-4C62-90DE-2AD7573C0959</string>
+		</dict>
+		<key>47EC5676-849B-4AF0-81EA-D3DE1BF5D7C6</key>
+		<dict>
+			<key>className</key>
+			<string>IDECommandLineBuildLog</string>
+			<key>documentTypeString</key>
+			<string>&lt;nil&gt;</string>
+			<key>domainType</key>
+			<string>Xcode.IDEActivityLogDomainType.BuildLog</string>
+			<key>fileName</key>
+			<string>47EC5676-849B-4AF0-81EA-D3DE1BF5D7C6.xcactivitylog</string>
+			<key>hasPrimaryLog</key>
+			<true/>
+			<key>primaryObservable</key>
+			<dict>
+				<key>highLevelStatus</key>
+				<string>W</string>
+				<key>totalNumberOfAnalyzerIssues</key>
+				<integer>0</integer>
+				<key>totalNumberOfErrors</key>
+				<integer>0</integer>
+				<key>totalNumberOfTestFailures</key>
+				<integer>0</integer>
+				<key>totalNumberOfWarnings</key>
+				<integer>8</integer>
+			</dict>
+			<key>schemeIdentifier-containerName</key>
+			<string>PuzzleSliding project</string>
+			<key>schemeIdentifier-schemeName</key>
+			<string>PuzzleSliding</string>
+			<key>schemeIdentifier-sharedScheme</key>
+			<integer>1</integer>
+			<key>signature</key>
+			<string>Building workspace PuzzleSliding with scheme PuzzleSliding and configuration Release</string>
+			<key>timeStartedRecording</key>
+			<real>818305734.88108099</real>
+			<key>timeStoppedRecording</key>
+			<real>818305772.04899299</real>
+			<key>title</key>
+			<string>Building workspace PuzzleSliding with scheme PuzzleSliding and configuration Release</string>
+			<key>uniqueIdentifier</key>
+			<string>47EC5676-849B-4AF0-81EA-D3DE1BF5D7C6</string>
+		</dict>
+	</dict>
+</dict>
+</plist>

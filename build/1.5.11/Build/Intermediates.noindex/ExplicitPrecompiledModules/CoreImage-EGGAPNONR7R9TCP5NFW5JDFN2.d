@@ -1,0 +1,19 @@
+moduledependenciestarget: \
+  /Applications/Xcode.app/Contents/Developer/Platforms/iPhoneOS.platform/Developer/SDKs/iPhoneOS27.2.sdk/SDKSettings.json \
+  /Users/quy/Desktop/Game/PuzzleSliding/build/1.5.11/Build/Intermediates.noindex/ExplicitPrecompiledModules/_DarwinFoundation1-4IO1QLB52I8CA122PWGFHZ4GH.pcm \
+  /Applications/Xcode.app/Contents/Developer/Platforms/iPhoneOS.platform/Developer/SDKs/iPhoneOS27.2.sdk/usr/include/DarwinFoundation1.modulemap \
+  /Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/lib/clang/21/include/module.modulemap \
+  /Users/quy/Desktop/Game/PuzzleSliding/build/1.5.11/Build/Intermediates.noindex/ExplicitPrecompiledModules/_Builtin_stdbool-2PCS4U3CQB2IT23RR9WPNCUA2.pcm \
+  /Users/quy/Desktop/Game/PuzzleSliding/build/1.5.11/Build/Intermediates.noindex/ExplicitPrecompiledModules/_Builtin_stdint-9GZDH1G4NJTBE53S4TAWZHOAD.pcm \
+  /Users/quy/Desktop/Game/PuzzleSliding/build/1.5.11/Build/Intermediates.noindex/ExplicitPrecompiledModules/CoreGraphics-9JB5KMB7QALY8PFZ90VK7B4MY.pcm \
+  /Applications/Xcode.app/Contents/Developer/Platforms/iPhoneOS.platform/Developer/SDKs/iPhoneOS27.2.sdk/usr/include/ObjectiveC.modulemap \
+  /Applications/Xcode.app/Contents/Developer/Platforms/iPhoneOS.platform/Developer/SDKs/iPhoneOS27.2.sdk/System/Library/Frameworks/CoreGraphics.framework/Modules/module.modulemap \
+  /Users/quy/Desktop/Game/PuzzleSliding/build/1.5.11/Build/Intermediates.noindex/ExplicitPrecompiledModules/Foundation-9GWWEBJ05H0QW0410LMA3MCNA.pcm \
+  /Applications/Xcode.app/Contents/Developer/Platforms/iPhoneOS.platform/Developer/SDKs/iPhoneOS27.2.sdk/System/Library/Frameworks/Foundation.framework/Modules/module.modulemap \
+  /Users/quy/Desktop/Game/PuzzleSliding/build/1.5.11/Build/Intermediates.noindex/ExplicitPrecompiledModules/CoreVideo-C86JD7R2SE6Q7WUFSDHAA48KR.pcm \
+  /Applications/Xcode.app/Contents/Developer/Platforms/iPhoneOS.platform/Developer/SDKs/iPhoneOS27.2.sdk/System/Library/Frameworks/IOSurface.framework/Modules/module.modulemap \
+  /Applications/Xcode.app/Contents/Developer/Platforms/iPhoneOS.platform/Developer/SDKs/iPhoneOS27.2.sdk/System/Library/Frameworks/OpenGLES.framework/Modules/module.modulemap \
+  /Applications/Xcode.app/Contents/Developer/Platforms/iPhoneOS.platform/Developer/SDKs/iPhoneOS27.2.sdk/System/Library/Frameworks/Metal.framework/Modules/module.modulemap \
+  /Applications/Xcode.app/Contents/Developer/Platforms/iPhoneOS.platform/Developer/SDKs/iPhoneOS27.2.sdk/System/Library/Frameworks/CoreVideo.framework/Modules/module.modulemap \
+  /Users/quy/Desktop/Game/PuzzleSliding/build/1.5.11/Build/Intermediates.noindex/ExplicitPrecompiledModules/ImageIO-AJBD5J8TDHLWU7WP4VW7RGXS4.pcm \
+  /Applications/Xcode.app/Contents/Developer/Platforms/iPhoneOS.platform/Developer/SDKs/iPhoneOS27.2.sdk/System/Library/Frameworks/ImageIO.framework/Modules/module.modulemap

@@ -1,0 +1,23 @@
+{
+  "version": 0,
+  "use-external-names": false,
+  "case-sensitive": false,
+  "roots": [{
+    "type": "directory",
+    "name": "/Users/quy/Desktop/Game/PuzzleSliding/build/1.5.11/Build/Intermediates.noindex/ArchiveIntermediates/PuzzleSliding/BuildProductsPath/Release-iphoneos/Google-Mobile-Ads-SDK/Google_Mobile_Ads_SDK.framework/Modules",
+    "contents": [{
+      "type": "file",
+      "name": "module.modulemap",
+      "external-contents": "/Users/quy/Desktop/Game/PuzzleSliding/build/1.5.11/Build/Intermediates.noindex/ArchiveIntermediates/PuzzleSliding/IntermediateBuildFilesPath/Pods.build/Release-iphoneos/Google-Mobile-Ads-SDK.build/unextended-module.modulemap",
+    }]
+    },
+    {
+    "type": "directory",
+    "name": "/Users/quy/Desktop/Game/PuzzleSliding/build/1.5.11/Build/Intermediates.noindex/ArchiveIntermediates/PuzzleSliding/BuildProductsPath/Release-iphoneos/Google-Mobile-Ads-SDK/Google_Mobile_Ads_SDK.framework/Headers",
+    "contents": [{
+      "type": "file",
+      "name": "Google_Mobile_Ads_SDK-Swift.h",
+      "external-contents": "/Users/quy/Desktop/Game/PuzzleSliding/build/1.5.11/Build/Intermediates.noindex/ArchiveIntermediates/PuzzleSliding/IntermediateBuildFilesPath/Pods.build/Release-iphoneos/Google-Mobile-Ads-SDK.build/unextended-interface-header.h",
+    }]
+  }]
+}

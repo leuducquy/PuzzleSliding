@@ -1,0 +1,91 @@
+{
+  "" : {
+    "const-values" : "/Users/quy/Desktop/Game/PuzzleSliding/build/1.5.11/Build/Intermediates.noindex/ArchiveIntermediates/PuzzleSliding/IntermediateBuildFilesPath/PuzzleSliding.build/Release-iphoneos/PuzzleSliding.build/Objects-normal/arm64/PuzzleSliding-primary.swiftconstvalues",
+    "dependencies" : "/Users/quy/Desktop/Game/PuzzleSliding/build/1.5.11/Build/Intermediates.noindex/ArchiveIntermediates/PuzzleSliding/IntermediateBuildFilesPath/PuzzleSliding.build/Release-iphoneos/PuzzleSliding.build/Objects-normal/arm64/PuzzleSliding-primary.d",
+    "diagnostics" : "/Users/quy/Desktop/Game/PuzzleSliding/build/1.5.11/Build/Intermediates.noindex/ArchiveIntermediates/PuzzleSliding/IntermediateBuildFilesPath/PuzzleSliding.build/Release-iphoneos/PuzzleSliding.build/Objects-normal/arm64/PuzzleSliding-primary.dia",
+    "emit-module-dependencies" : "/Users/quy/Desktop/Game/PuzzleSliding/build/1.5.11/Build/Intermediates.noindex/ArchiveIntermediates/PuzzleSliding/IntermediateBuildFilesPath/PuzzleSliding.build/Release-iphoneos/PuzzleSliding.build/Objects-normal/arm64/PuzzleSliding-primary-emit-module.d",
+    "emit-module-diagnostics" : "/Users/quy/Desktop/Game/PuzzleSliding/build/1.5.11/Build/Intermediates.noindex/ArchiveIntermediates/PuzzleSliding/IntermediateBuildFilesPath/PuzzleSliding.build/Release-iphoneos/PuzzleSliding.build/Objects-normal/arm64/PuzzleSliding-primary-emit-module.dia",
+    "pch" : "/Users/quy/Desktop/Game/PuzzleSliding/build/1.5.11/Build/Intermediates.noindex/ArchiveIntermediates/PuzzleSliding/IntermediateBuildFilesPath/PuzzleSliding.build/Release-iphoneos/PuzzleSliding.build/Objects-normal/arm64/PuzzleSliding-primary-Bridging-header.pch",
+    "swift-dependencies" : "/Users/quy/Desktop/Game/PuzzleSliding/build/1.5.11/Build/Intermediates.noindex/ArchiveIntermediates/PuzzleSliding/IntermediateBuildFilesPath/PuzzleSliding.build/Release-iphoneos/PuzzleSliding.build/Objects-normal/arm64/PuzzleSliding-primary.swiftdeps"
+  },
+  "/Users/quy/Desktop/Game/PuzzleSliding/PuzzleSliding/AdsModel/CountdownTimer.swift" : {
+    "index-unit-output-path" : "/PuzzleSliding.build/Release-iphoneos/PuzzleSliding.build/Objects-normal/arm64/CountdownTimer.o",
+    "llvm-bc" : "/Users/quy/Desktop/Game/PuzzleSliding/build/1.5.11/Build/Intermediates.noindex/ArchiveIntermediates/PuzzleSliding/IntermediateBuildFilesPath/PuzzleSliding.build/Release-iphoneos/PuzzleSliding.build/Objects-normal/arm64/CountdownTimer.bc",
+    "object" : "/Users/quy/Desktop/Game/PuzzleSliding/build/1.5.11/Build/Intermediates.noindex/ArchiveIntermediates/PuzzleSliding/IntermediateBuildFilesPath/PuzzleSliding.build/Release-iphoneos/PuzzleSliding.build/Objects-normal/arm64/CountdownTimer.o"
+  },
+  "/Users/quy/Desktop/Game/PuzzleSliding/PuzzleSliding/AdsModel/InterstitialViewModel.swift" : {
+    "index-unit-output-path" : "/PuzzleSliding.build/Release-iphoneos/PuzzleSliding.build/Objects-normal/arm64/InterstitialViewModel.o",
+    "llvm-bc" : "/Users/quy/Desktop/Game/PuzzleSliding/build/1.5.11/Build/Intermediates.noindex/ArchiveIntermediates/PuzzleSliding/IntermediateBuildFilesPath/PuzzleSliding.build/Release-iphoneos/PuzzleSliding.build/Objects-normal/arm64/InterstitialViewModel.bc",
+    "object" : "/Users/quy/Desktop/Game/PuzzleSliding/build/1.5.11/Build/Intermediates.noindex/ArchiveIntermediates/PuzzleSliding/IntermediateBuildFilesPath/PuzzleSliding.build/Release-iphoneos/PuzzleSliding.build/Objects-normal/arm64/InterstitialViewModel.o"
+  },
+  "/Users/quy/Desktop/Game/PuzzleSliding/PuzzleSliding/Audio/SoundManager.swift" : {
+    "index-unit-output-path" : "/PuzzleSliding.build/Release-iphoneos/PuzzleSliding.build/Objects-normal/arm64/SoundManager.o",
+    "llvm-bc" : "/Users/quy/Desktop/Game/PuzzleSliding/build/1.5.11/Build/Intermediates.noindex/ArchiveIntermediates/PuzzleSliding/IntermediateBuildFilesPath/PuzzleSliding.build/Release-iphoneos/PuzzleSliding.build/Objects-normal/arm64/SoundManager.bc",
+    "object" : "/Users/quy/Desktop/Game/PuzzleSliding/build/1.5.11/Build/Intermediates.noindex/ArchiveIntermediates/PuzzleSliding/IntermediateBuildFilesPath/PuzzleSliding.build/Release-iphoneos/PuzzleSliding.build/Objects-normal/arm64/SoundManager.o"
+  },
+  "/Users/quy/Desktop/Game/PuzzleSliding/PuzzleSliding/BannerAdView.swift" : {
+    "index-unit-output-path" : "/PuzzleSliding.build/Release-iphoneos/PuzzleSliding.build/Objects-normal/arm64/BannerAdView.o",
+    "llvm-bc" : "/Users/quy/Desktop/Game/PuzzleSliding/build/1.5.11/Build/Intermediates.noindex/ArchiveIntermediates/PuzzleSliding/IntermediateBuildFilesPath/PuzzleSliding.build/Release-iphoneos/PuzzleSliding.build/Objects-normal/arm64/BannerAdView.bc",
+    "object" : "/Users/quy/Desktop/Game/PuzzleSliding/build/1.5.11/Build/Intermediates.noindex/ArchiveIntermediates/PuzzleSliding/IntermediateBuildFilesPath/PuzzleSliding.build/Release-iphoneos/PuzzleSliding.build/Objects-normal/arm64/BannerAdView.o"
+  },
+  "/Users/quy/Desktop/Game/PuzzleSliding/PuzzleSliding/Constanst.swift" : {
+    "index-unit-output-path" : "/PuzzleSliding.build/Release-iphoneos/PuzzleSliding.build/Objects-normal/arm64/Constanst.o",
+    "llvm-bc" : "/Users/quy/Desktop/Game/PuzzleSliding/build/1.5.11/Build/Intermediates.noindex/ArchiveIntermediates/PuzzleSliding/IntermediateBuildFilesPath/PuzzleSliding.build/Release-iphoneos/PuzzleSliding.build/Objects-normal/arm64/Constanst.bc",
+    "object" : "/Users/quy/Desktop/Game/PuzzleSliding/build/1.5.11/Build/Intermediates.noindex/ArchiveIntermediates/PuzzleSliding/IntermediateBuildFilesPath/PuzzleSliding.build/Release-iphoneos/PuzzleSliding.build/Objects-normal/arm64/Constanst.o"
+  },
+  "/Users/quy/Desktop/Game/PuzzleSliding/PuzzleSliding/ContentView.swift" : {
+    "index-unit-output-path" : "/PuzzleSliding.build/Release-iphoneos/PuzzleSliding.build/Objects-normal/arm64/ContentView.o",
+    "llvm-bc" : "/Users/quy/Desktop/Game/PuzzleSliding/build/1.5.11/Build/Intermediates.noindex/ArchiveIntermediates/PuzzleSliding/IntermediateBuildFilesPath/PuzzleSliding.build/Release-iphoneos/PuzzleSliding.build/Objects-normal/arm64/ContentView.bc",
+    "object" : "/Users/quy/Desktop/Game/PuzzleSliding/build/1.5.11/Build/Intermediates.noindex/ArchiveIntermediates/PuzzleSliding/IntermediateBuildFilesPath/PuzzleSliding.build/Release-iphoneos/PuzzleSliding.build/Objects-normal/arm64/ContentView.o"
+  },
+  "/Users/quy/Desktop/Game/PuzzleSliding/PuzzleSliding/FireEffectView.swift" : {
+    "index-unit-output-path" : "/PuzzleSliding.build/Release-iphoneos/PuzzleSliding.build/Objects-normal/arm64/FireEffectView.o",
+    "llvm-bc" : "/Users/quy/Desktop/Game/PuzzleSliding/build/1.5.11/Build/Intermediates.noindex/ArchiveIntermediates/PuzzleSliding/IntermediateBuildFilesPath/PuzzleSliding.build/Release-iphoneos/PuzzleSliding.build/Objects-normal/arm64/FireEffectView.bc",
+    "object" : "/Users/quy/Desktop/Game/PuzzleSliding/build/1.5.11/Build/Intermediates.noindex/ArchiveIntermediates/PuzzleSliding/IntermediateBuildFilesPath/PuzzleSliding.build/Release-iphoneos/PuzzleSliding.build/Objects-normal/arm64/FireEffectView.o"
+  },
+  "/Users/quy/Desktop/Game/PuzzleSliding/PuzzleSliding/GameModel.swift" : {
+    "index-unit-output-path" : "/PuzzleSliding.build/Release-iphoneos/PuzzleSliding.build/Objects-normal/arm64/GameModel.o",
+    "llvm-bc" : "/Users/quy/Desktop/Game/PuzzleSliding/build/1.5.11/Build/Intermediates.noindex/ArchiveIntermediates/PuzzleSliding/IntermediateBuildFilesPath/PuzzleSliding.build/Release-iphoneos/PuzzleSliding.build/Objects-normal/arm64/GameModel.bc",
+    "object" : "/Users/quy/Desktop/Game/PuzzleSliding/build/1.5.11/Build/Intermediates.noindex/ArchiveIntermediates/PuzzleSliding/IntermediateBuildFilesPath/PuzzleSliding.build/Release-iphoneos/PuzzleSliding.build/Objects-normal/arm64/GameModel.o"
+  },
+  "/Users/quy/Desktop/Game/PuzzleSliding/PuzzleSliding/InAppPurchase/InAppPurchaseManager.swift" : {
+    "index-unit-output-path" : "/PuzzleSliding.build/Release-iphoneos/PuzzleSliding.build/Objects-normal/arm64/InAppPurchaseManager.o",
+    "llvm-bc" : "/Users/quy/Desktop/Game/PuzzleSliding/build/1.5.11/Build/Intermediates.noindex/ArchiveIntermediates/PuzzleSliding/IntermediateBuildFilesPath/PuzzleSliding.build/Release-iphoneos/PuzzleSliding.build/Objects-normal/arm64/InAppPurchaseManager.bc",
+    "object" : "/Users/quy/Desktop/Game/PuzzleSliding/build/1.5.11/Build/Intermediates.noindex/ArchiveIntermediates/PuzzleSliding/IntermediateBuildFilesPath/PuzzleSliding.build/Release-iphoneos/PuzzleSliding.build/Objects-normal/arm64/InAppPurchaseManager.o"
+  },
+  "/Users/quy/Desktop/Game/PuzzleSliding/PuzzleSliding/InAppPurchase/PruchaseView.swift" : {
+    "index-unit-output-path" : "/PuzzleSliding.build/Release-iphoneos/PuzzleSliding.build/Objects-normal/arm64/PruchaseView.o",
+    "llvm-bc" : "/Users/quy/Desktop/Game/PuzzleSliding/build/1.5.11/Build/Intermediates.noindex/ArchiveIntermediates/PuzzleSliding/IntermediateBuildFilesPath/PuzzleSliding.build/Release-iphoneos/PuzzleSliding.build/Objects-normal/arm64/PruchaseView.bc",
+    "object" : "/Users/quy/Desktop/Game/PuzzleSliding/build/1.5.11/Build/Intermediates.noindex/ArchiveIntermediates/PuzzleSliding/IntermediateBuildFilesPath/PuzzleSliding.build/Release-iphoneos/PuzzleSliding.build/Objects-normal/arm64/PruchaseView.o"
+  },
+  "/Users/quy/Desktop/Game/PuzzleSliding/PuzzleSliding/InAppPurchase/PurchaseManager.swift" : {
+    "index-unit-output-path" : "/PuzzleSliding.build/Release-iphoneos/PuzzleSliding.build/Objects-normal/arm64/PurchaseManager.o",
+    "llvm-bc" : "/Users/quy/Desktop/Game/PuzzleSliding/build/1.5.11/Build/Intermediates.noindex/ArchiveIntermediates/PuzzleSliding/IntermediateBuildFilesPath/PuzzleSliding.build/Release-iphoneos/PuzzleSliding.build/Objects-normal/arm64/PurchaseManager.bc",
+    "object" : "/Users/quy/Desktop/Game/PuzzleSliding/build/1.5.11/Build/Intermediates.noindex/ArchiveIntermediates/PuzzleSliding/IntermediateBuildFilesPath/PuzzleSliding.build/Release-iphoneos/PuzzleSliding.build/Objects-normal/arm64/PurchaseManager.o"
+  },
+  "/Users/quy/Desktop/Game/PuzzleSliding/PuzzleSliding/PuzzleSlidingApp.swift" : {
+    "index-unit-output-path" : "/PuzzleSliding.build/Release-iphoneos/PuzzleSliding.build/Objects-normal/arm64/PuzzleSlidingApp.o",
+    "llvm-bc" : "/Users/quy/Desktop/Game/PuzzleSliding/build/1.5.11/Build/Intermediates.noindex/ArchiveIntermediates/PuzzleSliding/IntermediateBuildFilesPath/PuzzleSliding.build/Release-iphoneos/PuzzleSliding.build/Objects-normal/arm64/PuzzleSlidingApp.bc",
+    "object" : "/Users/quy/Desktop/Game/PuzzleSliding/build/1.5.11/Build/Intermediates.noindex/ArchiveIntermediates/PuzzleSliding/IntermediateBuildFilesPath/PuzzleSliding.build/Release-iphoneos/PuzzleSliding.build/Objects-normal/arm64/PuzzleSlidingApp.o"
+  },
+  "/Users/quy/Desktop/Game/PuzzleSliding/PuzzleSliding/PuzzleView.swift" : {
+    "index-unit-output-path" : "/PuzzleSliding.build/Release-iphoneos/PuzzleSliding.build/Objects-normal/arm64/PuzzleView.o",
+    "llvm-bc" : "/Users/quy/Desktop/Game/PuzzleSliding/build/1.5.11/Build/Intermediates.noindex/ArchiveIntermediates/PuzzleSliding/IntermediateBuildFilesPath/PuzzleSliding.build/Release-iphoneos/PuzzleSliding.build/Objects-normal/arm64/PuzzleView.bc",
+    "object" : "/Users/quy/Desktop/Game/PuzzleSliding/build/1.5.11/Build/Intermediates.noindex/ArchiveIntermediates/PuzzleSliding/IntermediateBuildFilesPath/PuzzleSliding.build/Release-iphoneos/PuzzleSliding.build/Objects-normal/arm64/PuzzleView.o"
+  },
+  "/Users/quy/Desktop/Game/PuzzleSliding/PuzzleSliding/TitleView.swift" : {
+    "index-unit-output-path" : "/PuzzleSliding.build/Release-iphoneos/PuzzleSliding.build/Objects-normal/arm64/TitleView.o",
+    "llvm-bc" : "/Users/quy/Desktop/Game/PuzzleSliding/build/1.5.11/Build/Intermediates.noindex/ArchiveIntermediates/PuzzleSliding/IntermediateBuildFilesPath/PuzzleSliding.build/Release-iphoneos/PuzzleSliding.build/Objects-normal/arm64/TitleView.bc",
+    "object" : "/Users/quy/Desktop/Game/PuzzleSliding/build/1.5.11/Build/Intermediates.noindex/ArchiveIntermediates/PuzzleSliding/IntermediateBuildFilesPath/PuzzleSliding.build/Release-iphoneos/PuzzleSliding.build/Objects-normal/arm64/TitleView.o"
+  },
+  "/Users/quy/Desktop/Game/PuzzleSliding/PuzzleSliding/UpdateApp/UpdateChecker.swift" : {
+    "index-unit-output-path" : "/PuzzleSliding.build/Release-iphoneos/PuzzleSliding.build/Objects-normal/arm64/UpdateChecker.o",
+    "llvm-bc" : "/Users/quy/Desktop/Game/PuzzleSliding/build/1.5.11/Build/Intermediates.noindex/ArchiveIntermediates/PuzzleSliding/IntermediateBuildFilesPath/PuzzleSliding.build/Release-iphoneos/PuzzleSliding.build/Objects-normal/arm64/UpdateChecker.bc",
+    "object" : "/Users/quy/Desktop/Game/PuzzleSliding/build/1.5.11/Build/Intermediates.noindex/ArchiveIntermediates/PuzzleSliding/IntermediateBuildFilesPath/PuzzleSliding.build/Release-iphoneos/PuzzleSliding.build/Objects-normal/arm64/UpdateChecker.o"
+  },
+  "/Users/quy/Desktop/Game/PuzzleSliding/build/1.5.11/Build/Intermediates.noindex/ArchiveIntermediates/PuzzleSliding/IntermediateBuildFilesPath/PuzzleSliding.build/Release-iphoneos/PuzzleSliding.build/DerivedSources/GeneratedAssetSymbols.swift" : {
+    "index-unit-output-path" : "/PuzzleSliding.build/Release-iphoneos/PuzzleSliding.build/Objects-normal/arm64/GeneratedAssetSymbols.o",
+    "llvm-bc" : "/Users/quy/Desktop/Game/PuzzleSliding/build/1.5.11/Build/Intermediates.noindex/ArchiveIntermediates/PuzzleSliding/IntermediateBuildFilesPath/PuzzleSliding.build/Release-iphoneos/PuzzleSliding.build/Objects-normal/arm64/GeneratedAssetSymbols.bc",
+    "object" : "/Users/quy/Desktop/Game/PuzzleSliding/build/1.5.11/Build/Intermediates.noindex/ArchiveIntermediates/PuzzleSliding/IntermediateBuildFilesPath/PuzzleSliding.build/Release-iphoneos/PuzzleSliding.build/Objects-normal/arm64/GeneratedAssetSymbols.o"
+  }
+}

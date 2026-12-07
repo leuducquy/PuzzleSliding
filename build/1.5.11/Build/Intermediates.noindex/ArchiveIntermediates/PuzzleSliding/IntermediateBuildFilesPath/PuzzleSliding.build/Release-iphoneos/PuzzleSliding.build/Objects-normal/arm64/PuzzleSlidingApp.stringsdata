@@ -1,0 +1,40 @@
+{
+  "source": "/Users/quy/Desktop/Game/PuzzleSliding/PuzzleSliding/PuzzleSlidingApp.swift",
+  "tables": {
+    "Localizable": [
+      {
+        "comment": "",
+        "key": "updateApp",
+        "location": {
+          "startingColumn": 24,
+          "startingLine": 35
+        }
+      },
+      {
+        "comment": "",
+        "key": "update",
+        "location": {
+          "startingColumn": 28,
+          "startingLine": 36
+        }
+      },
+      {
+        "comment": "",
+        "key": "later",
+        "location": {
+          "startingColumn": 28,
+          "startingLine": 41
+        }
+      },
+      {
+        "comment": "",
+        "key": "newVersion",
+        "location": {
+          "startingColumn": 26,
+          "startingLine": 43
+        }
+      }
+    ]
+  },
+  "version": 1
+}
