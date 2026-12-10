@@ -1,93 +1,73 @@
-//
-//   GADMobileAds.sharedInstance.swift
-//  PuzzleSliding
-//
-//  Created by leu ducquy on 9/27/24.
-//
-
 import GoogleMobileAds
+import UIKit
 
-class InterstitialViewModel: NSObject, GADFullScreenContentDelegate, ObservableObject {
-  private var interstitialAd: GADInterstitialAd?
-    private var timer: Timer?
-    override  init()  {
-            super.init()
-            loadAd()
-        }
+final class InterstitialViewModel: NSObject, GADFullScreenContentDelegate, ObservableObject {
+    private static let minimumInterval: TimeInterval = 120
+    private static var lastPresentation: TimeInterval?
+
+    private var interstitialAd: GADInterstitialAd?
+    private var isLoading = false
+    private var isPresenting = false
 
     func loadAd() {
-        let testFullScreenAds = "ca-app-pub-3940256099942544/4411468910"
-            let adUnitID = DebugModeUtil.isDebug ? testFullScreenAds: Constants.AppKey.FullScrenAds
-            GADInterstitialAd.load(withAdUnitID: adUnitID, request: GADRequest()) { [weak self] ad, error in
-                if let error = error {
-                    print("Failed to load interstitial ad: \(error.localizedDescription)")
-                    return
-                }
-                self?.interstitialAd = ad
-                self?.interstitialAd?.fullScreenContentDelegate = self
+        guard !Constants.isAdsRemoved, interstitialAd == nil, !isLoading, !isPresenting else { return }
+
+        let testAdUnitID = "ca-app-pub-3940256099942544/4411468910"
+        let adUnitID = DebugModeUtil.isDebug ? testAdUnitID : Constants.AppKey.FullScrenAds
+        isLoading = true
+        GADInterstitialAd.load(withAdUnitID: adUnitID, request: GADRequest()) { [weak self] ad, error in
+            guard let self else { return }
+            self.isLoading = false
+            if let error {
+                print("Failed to load interstitial ad: \(error.localizedDescription)")
+                return
             }
-        }
-  
-    func showAd() {
-        if let interstitial = interstitialAd {
-            if let windowScene = UIApplication.shared.connectedScenes.first as? UIWindowScene,
-               let window = windowScene.windows.first {
-                print("show ads")
-                interstitial.present(fromRootViewController:  window.rootViewController! )
-            }
-           
-            // After showing the ad, load a new one
-            loadAd()
-        } else {
-            print("Ad wasn't ready")
-            loadAd()  // Try to load it again if it wasn't ready
+            ad?.fullScreenContentDelegate = self
+            self.interstitialAd = ad
         }
     }
-  // [END show_ad]
-    func startAdTimer() {
-        timer = Timer.scheduledTimer(withTimeInterval: 300.0, repeats: true) { [weak self] _ in
-            self?.showAd()
-             
-               
-            }
+
+    func showAd() {
+        guard !Constants.isAdsRemoved, !isPresenting else { return }
+        if let lastPresentation = Self.lastPresentation,
+           ProcessInfo.processInfo.systemUptime - lastPresentation < Self.minimumInterval {
+            return
+        }
+        guard let ad = interstitialAd else {
+            loadAd()
+            return
         }
 
-        // Stop the timer if needed
-        func stopAdTimer() {
-            timer?.invalidate()
-            timer = nil
-        }
-  // MARK: - GADFullScreenContentDelegate methods
+        let presenter = UIApplication.shared.connectedScenes
+            .compactMap { $0 as? UIWindowScene }
+            .filter { $0.activationState == .foregroundActive }
+            .compactMap { $0.keyWindow?.rootViewController }
+            .first
+        guard let presenter, presenter.presentedViewController == nil else { return }
 
-  // [START ad_events]
-  func adDidRecordImpression(_ ad: GADFullScreenPresentingAd) {
-    print("\(#function) called")
-  }
+        isPresenting = true
+        ad.present(fromRootViewController: presenter)
+    }
 
-  func adDidRecordClick(_ ad: GADFullScreenPresentingAd) {
-    print("\(#function) called")
-  }
+    func adWillPresentFullScreenContent(_ ad: GADFullScreenPresentingAd) {
+        Self.lastPresentation = ProcessInfo.processInfo.systemUptime
+    }
 
-  func ad(
-    _ ad: GADFullScreenPresentingAd,
-    didFailToPresentFullScreenContentWithError error: Error
-  ) {
-    print("\(#function) called")
-      loadAd()
-  }
+    func adDidDismissFullScreenContent(_ ad: GADFullScreenPresentingAd) {
+        finishPresentation()
+    }
 
-  func adWillPresentFullScreenContent(_ ad: GADFullScreenPresentingAd) {
-    print("\(#function) called")
-  }
+    func ad(
+        _ ad: GADFullScreenPresentingAd,
+        didFailToPresentFullScreenContentWithError error: Error
+    ) {
+        print("Failed to present interstitial ad: \(error.localizedDescription)")
+        finishPresentation()
+    }
 
-  func adWillDismissFullScreenContent(_ ad: GADFullScreenPresentingAd) {
-    print("\(#function) called")
-  }
-
-  func adDidDismissFullScreenContent(_ ad: GADFullScreenPresentingAd) {
-    print("\(#function) called")
-    // Clear the interstitial ad.
-    interstitialAd = nil
-  }
-  // [END ad_events]
+    private func finishPresentation() {
+        interstitialAd = nil
+        isPresenting = false
+        loadAd()
+    }
 }

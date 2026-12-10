@@ -3,6 +3,7 @@ import UIKit
 
 struct PuzzleView: View {
     @StateObject private var game: PuzzleGame
+    @StateObject private var interstitial = InterstitialViewModel()
     @StateObject private var countdownTimer = CountdownTimer(300)
     @State private var showGuide = false
     @State private var isVisible = false
@@ -50,6 +51,7 @@ struct PuzzleView: View {
                         game.shuffleTiles()
                         shuffleCount += 1
                     }
+                    interstitial.loadAd()
                     countdownTimer.reset()
                     updateClock()
                 } label: {
@@ -99,6 +101,7 @@ struct PuzzleView: View {
         }
         .onAppear {
             isVisible = true
+            interstitial.loadAd()
             updateClock()
         }
         .onDisappear {
@@ -193,6 +196,7 @@ struct PuzzleView: View {
             countdownTimer.pause()
             SoundManager.shared.playSound(named: "win_sound")
             UINotificationFeedbackGenerator().notificationOccurred(.success)
+            interstitial.showAd()
         } else {
             SoundManager.shared.playSound(named: "tick_tok")
             UISelectionFeedbackGenerator().selectionChanged()
