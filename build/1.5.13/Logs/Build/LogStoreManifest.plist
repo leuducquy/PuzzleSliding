@@ -1,0 +1,53 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+	<key>logFormatVersion</key>
+	<integer>13</integer>
+	<key>logs</key>
+	<dict>
+		<key>F7101519-2DF4-4712-B948-F4FD46C4654C</key>
+		<dict>
+			<key>className</key>
+			<string>IDECommandLineBuildLog</string>
+			<key>documentTypeString</key>
+			<string>&lt;nil&gt;</string>
+			<key>domainType</key>
+			<string>Xcode.IDEActivityLogDomainType.BuildLog</string>
+			<key>fileName</key>
+			<string>F7101519-2DF4-4712-B948-F4FD46C4654C.xcactivitylog</string>
+			<key>hasPrimaryLog</key>
+			<true/>
+			<key>primaryObservable</key>
+			<dict>
+				<key>highLevelStatus</key>
+				<string>W</string>
+				<key>totalNumberOfAnalyzerIssues</key>
+				<integer>0</integer>
+				<key>totalNumberOfErrors</key>
+				<integer>0</integer>
+				<key>totalNumberOfTestFailures</key>
+				<integer>0</integer>
+				<key>totalNumberOfWarnings</key>
+				<integer>8</integer>
+			</dict>
+			<key>schemeIdentifier-containerName</key>
+			<string>PuzzleSliding project</string>
+			<key>schemeIdentifier-schemeName</key>
+			<string>PuzzleSliding</string>
+			<key>schemeIdentifier-sharedScheme</key>
+			<integer>1</integer>
+			<key>signature</key>
+			<string>Archiving workspace PuzzleSliding with scheme PuzzleSliding</string>
+			<key>timeStartedRecording</key>
+			<real>818772027.77174103</real>
+			<key>timeStoppedRecording</key>
+			<real>818772042.12007403</real>
+			<key>title</key>
+			<string>Archiving workspace PuzzleSliding with scheme PuzzleSliding</string>
+			<key>uniqueIdentifier</key>
+			<string>F7101519-2DF4-4712-B948-F4FD46C4654C</string>
+		</dict>
+	</dict>
+</dict>
+</plist>
