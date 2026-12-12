@@ -47,13 +47,16 @@ struct PuzzleView: View {
                 }
 
                 Button {
-                    withAnimation(reduceMotion ? nil : .easeInOut(duration: 0.24)) {
-                        game.shuffleTiles()
-                        shuffleCount += 1
+                    countdownTimer.pause()
+                    interstitial.beforeNewGame(moves: game.moves, finished: game.hasWon || expired) {
+                        withAnimation(reduceMotion ? nil : .easeInOut(duration: 0.24)) {
+                            game.shuffleTiles()
+                            shuffleCount += 1
+                        }
+                        interstitial.loadAd()
+                        countdownTimer.reset()
+                        updateClock()
                     }
-                    interstitial.loadAd()
-                    countdownTimer.reset()
-                    updateClock()
                 } label: {
                     Label {
                         Text("New game")
@@ -196,7 +199,6 @@ struct PuzzleView: View {
             countdownTimer.pause()
             SoundManager.shared.playSound(named: "win_sound")
             UINotificationFeedbackGenerator().notificationOccurred(.success)
-            interstitial.showAd()
         } else {
             SoundManager.shared.playSound(named: "tick_tok")
             UISelectionFeedbackGenerator().selectionChanged()

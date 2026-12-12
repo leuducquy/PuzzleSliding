@@ -3,11 +3,18 @@ import UIKit
 
 final class InterstitialViewModel: NSObject, GADFullScreenContentDelegate, ObservableObject {
     private static let minimumInterval: TimeInterval = 120
-    private static var lastPresentation: TimeInterval?
+    private static var lastDismissal: TimeInterval?
+
+    static func canShowBeforeNewGame(moves: Int, finished: Bool, now: TimeInterval, lastDismissal: TimeInterval?) -> Bool {
+        guard moves >= (finished ? 2 : 10) else { return false }
+        guard let lastDismissal else { return true }
+        return now - lastDismissal >= minimumInterval
+    }
 
     private var interstitialAd: GADInterstitialAd?
     private var isLoading = false
     private var isPresenting = false
+    private var onFinish: (() -> Void)?
 
     func loadAd() {
         guard !Constants.isAdsRemoved, interstitialAd == nil, !isLoading, !isPresenting else { return }
@@ -27,14 +34,15 @@ final class InterstitialViewModel: NSObject, GADFullScreenContentDelegate, Obser
         }
     }
 
-    func showAd() {
-        guard !Constants.isAdsRemoved, !isPresenting else { return }
-        if let lastPresentation = Self.lastPresentation,
-           ProcessInfo.processInfo.systemUptime - lastPresentation < Self.minimumInterval {
-            return
-        }
-        guard let ad = interstitialAd else {
-            loadAd()
+    func beforeNewGame(moves: Int, finished: Bool, start: @escaping () -> Void) {
+        guard !isPresenting else { return }
+        // Never present a late load over an active board.
+        guard !Constants.isAdsRemoved,
+              Self.canShowBeforeNewGame(moves: moves, finished: finished,
+                                        now: ProcessInfo.processInfo.systemUptime,
+                                        lastDismissal: Self.lastDismissal),
+              let ad = interstitialAd else {
+            start()
             return
         }
 
@@ -43,17 +51,19 @@ final class InterstitialViewModel: NSObject, GADFullScreenContentDelegate, Obser
             .filter { $0.activationState == .foregroundActive }
             .compactMap { $0.keyWindow?.rootViewController }
             .first
-        guard let presenter, presenter.presentedViewController == nil else { return }
+        guard let presenter, presenter.presentedViewController == nil else {
+            start()
+            return
+        }
+
+        onFinish = start
 
         isPresenting = true
         ad.present(fromRootViewController: presenter)
     }
 
-    func adWillPresentFullScreenContent(_ ad: GADFullScreenPresentingAd) {
-        Self.lastPresentation = ProcessInfo.processInfo.systemUptime
-    }
-
     func adDidDismissFullScreenContent(_ ad: GADFullScreenPresentingAd) {
+        Self.lastDismissal = ProcessInfo.processInfo.systemUptime
         finishPresentation()
     }
 
@@ -68,6 +78,8 @@ final class InterstitialViewModel: NSObject, GADFullScreenContentDelegate, Obser
     private func finishPresentation() {
         interstitialAd = nil
         isPresenting = false
-        loadAd()
+        let start = onFinish
+        onFinish = nil
+        start?()
     }
 }
