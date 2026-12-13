@@ -41,30 +41,73 @@ extension PuzzleSlidingTests {
         let defaults = UserDefaults(suiteName: suite)!
         defer { defaults.removePersistentDomain(forName: suite) }
 
-        for turn in 0..<14 {
+        for turn in 0..<7 {
             let size = 3 + turn % 7
             let game = PuzzleGame(columns: size, timed: turn.isMultiple(of: 2), defaults: defaults)
             let values = game.tiles.map(\.value)
             let row = values.prefix(size).contains(0) ? size : 0
             let first = values[row]
-            let last = values[row + size - 1]
-            XCTAssertFalse(game.swapNumbers(first, 0))
+            let destination = row + size + 2
+            let last = values[destination]
+            XCTAssertFalse(game.swapNumbers(0, first))
             XCTAssertFalse(game.swapNumbers(first, first))
-            XCTAssertFalse(game.swapNumbers(first, values[row + size + 2]))
-            XCTAssertTrue(game.canSwap(first, last))
-            for index in values.indices where values[index] != 0 && index != row {
-                let dy = abs(index / size - row / size)
-                let dx = index % size
-                XCTAssertEqual(game.canSwap(first, values[index]), dx == 0 || dy == 0 || dx == dy)
+            let grid = SwapGrid(columns: size, size: 40, spacing: 5, inset: 9)
+            for index in values.indices {
+                let point = CGPoint(x: 29 + 45 * (index % size), y: 29 + 45 * (index / size))
+                XCTAssertEqual(grid.index(at: point), index)
             }
-            if turn == 4 { defaults.set(true, forKey: Constants.AppKey.AdRemoves) }
-            XCTAssertEqual(game.swapNumbers(first, last), turn != 3)
-            XCTAssertEqual(game.moves, turn == 3 ? 0 : 1)
-            XCTAssertEqual(defaults.integer(forKey: PuzzleGame.tipsKey), min(turn + 1, 3))
-            if !game.hasWon && turn != 3 {
+            XCTAssertNil(grid.index(at: .zero))
+            XCTAssertNil(grid.index(at: CGPoint(x: 29, y: 9 + size * 45)))
+            XCTAssertTrue(game.swapNumbers(first, last))
+            if !game.hasWon {
                 XCTAssertEqual(game.tiles[row].value, last)
-                XCTAssertEqual(game.tiles[row + size - 1].value, first)
+                XCTAssertEqual(game.tiles[destination].value, first)
             }
         }
+    }
+
+    func testUnlimitedSwapsWithExhaustedLegacyCounters() {
+        let suite = UUID().uuidString
+        let defaults = UserDefaults(suiteName: suite)!
+        defer { defaults.removePersistentDomain(forName: suite) }
+        defaults.set(3, forKey: "tipsUsed") // Legacy per-move counter must not block play.
+
+        for size in 3...9 {
+            defaults.set(3, forKey: "swapWins.\(size)")
+            for win in 0..<8 {
+                let game = PuzzleGame(columns: size, timed: win.isMultiple(of: 2), defaults: defaults)
+                // Keep the blank at the top left to prevent an accidental win.
+                if game.tiles[0].value != 0 {
+                    XCTAssertTrue(game.swapNumbers(game.tiles[0].value, 0))
+                }
+                for _ in 0..<8 { XCTAssertTrue(game.swapNumbers(2, 3)) }
+                game.shuffleTiles()
+                for index in game.tiles.indices.dropLast() where !game.hasWon {
+                    if game.tiles[index].value != index + 1 {
+                        XCTAssertTrue(game.swapNumbers(index + 1, game.tiles[index].value))
+                    }
+                }
+                XCTAssertTrue(game.hasWon)
+                XCTAssertFalse(game.swapNumbers(1, 2))
+            }
+        }
+    }
+
+    func testRegularWinAfterRestart() {
+        let suite = UUID().uuidString
+        let defaults = UserDefaults(suiteName: suite)!
+        defer { defaults.removePersistentDomain(forName: suite) }
+        // A 2x2 puzzle can be solved by cycling the blank around the four corners.
+        let game = PuzzleGame(columns: 2, timed: false, defaults: defaults)
+        if game.tiles[0].value != 0 {
+            XCTAssertTrue(game.swapNumbers(game.tiles[0].value, 0))
+        }
+        XCTAssertTrue(game.swapNumbers(1, 2))
+        game.shuffleTiles()
+        for _ in 0..<12 where !game.hasWon {
+            let empty = game.tiles.firstIndex { $0.value == 0 }!
+            XCTAssertTrue(game.moveTile(game.tiles[[1, 3, 0, 2][empty]]))
+        }
+        XCTAssertTrue(game.hasWon)
     }
 }

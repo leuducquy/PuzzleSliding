@@ -6,11 +6,9 @@ struct PuzzleView: View {
     @StateObject private var interstitial = InterstitialViewModel()
     @StateObject private var countdownTimer = CountdownTimer(300)
     @AppStorage(Constants.AppKey.AdRemoves) private var premium = false
-    @AppStorage(PuzzleGame.tipsKey) private var used = 0
     @State private var tipping = false
+    @GestureState private var drag: DragGesture.Value?
     @State private var selected: Int?
-    @State private var offer = false
-    @State private var checkout = false
     @State private var showGuide = false
     @State private var isVisible = false
     @State private var shuffleCount = 0
@@ -60,20 +58,13 @@ struct PuzzleView: View {
                     Button {
                         if tipping {
                             cancelTip()
-                        } else if premium || used < PuzzleGame.freeTips {
-                            tipping = true
                         } else {
-                            offer = true
+                            tipping = true
                         }
                     } label: {
-                        HStack {
-                            Label(LocalizedStringKey(tipping ? "tipCancel" : "tip"), systemImage: tipping ? "xmark.circle" : "lightbulb.fill")
-                            if !tipping {
-                                Text(verbatim: premium ? "∞" : "\(max(0, PuzzleGame.freeTips - used))/\(PuzzleGame.freeTips)")
-                                    .monospacedDigit()
-                            }
-                        }
-                        .frame(maxWidth: .infinity, minHeight: 36)
+                        Label(LocalizedStringKey(tipping ? "tipCancel" : "tip"),
+                              systemImage: tipping ? "xmark.circle" : "lightbulb.fill")
+                            .frame(maxWidth: .infinity, minHeight: 36)
                     }
                     .buttonStyle(.bordered)
                     .tint(PuzzlePalette.accent)
@@ -131,15 +122,6 @@ struct PuzzleView: View {
                 }
             }
         }
-        .navigationDestination(isPresented: $checkout) { PurchaseView() }
-        .alert("tipEmpty", isPresented: $offer) {
-            Button("tipBuy") { checkout = true }
-            Button("later", role: .cancel) {}
-        } message: {
-            Text("tipBenefits")
-        }
-        .onChange(of: offer) { _ in updateClock() }
-        .onChange(of: checkout) { _ in updateClock() }
         .alert("guideTitle", isPresented: $showGuide) {
             Button("gotIt", role: .cancel) {}
         } message: {
@@ -154,6 +136,7 @@ struct PuzzleView: View {
             isVisible = false
             countdownTimer.pause()
         }
+        .onChange(of: expired) { if $0 { cancelTip() } }
         .onChange(of: scenePhase) { _ in updateClock() }
         .onChange(of: showGuide) { _ in updateClock() }
     }
@@ -190,6 +173,10 @@ struct PuzzleView: View {
             let spacing: CGFloat = 5
             let inset: CGFloat = 9
             let size = max(0, (geometry.size.width - inset * 2 - spacing * CGFloat(columns - 1)) / CGFloat(columns))
+            let grid = SwapGrid(columns: columns, size: size, spacing: spacing, inset: inset)
+            let origin = drag.flatMap { grid.index(at: $0.startLocation) }
+            let source = tipping && !expired ? origin.flatMap { game.tiles[$0].value == 0 ? nil : $0 } : nil
+            let target = source == nil ? nil : drag.flatMap { grid.index(at: $0.location) }
             ZStack(alignment: .topLeading) {
                 RoundedRectangle(cornerRadius: 18)
                     .fill(PuzzlePalette.ink)
@@ -197,8 +184,10 @@ struct PuzzleView: View {
 
                 ZStack(alignment: .topLeading) {
                     ForEach(Array(game.tiles.enumerated()), id: \.element.id) { index, tile in
+                        let lifted = source == index
+                        let highlighted = target == index && !lifted
                         Group {
-                            if tile.value == 0 {
+                            if tile.value == 0 && !tipping {
                                 PuzzleTileFace(value: 0)
                                     .accessibilityHidden(true)
                             } else {
@@ -207,27 +196,37 @@ struct PuzzleView: View {
                                 } label: {
                                     PuzzleTileFace(value: tile.value)
                                 }
-                                .overlay {
-                                    if selected == tile.value {
-                                        RoundedRectangle(cornerRadius: 8).strokeBorder(.yellow, lineWidth: 4)
-                                    }
-                                }
-                                .opacity(isTarget(tile) ? 1 : 0.4)
-                                .disabled(!isTarget(tile))
                                 .buttonStyle(TilePressStyle(reduceMotion: reduceMotion))
                                 .accessibilityLabel(Text("\(tile.value)"))
                             }
                         }
                         .frame(width: size, height: size)
+                        .overlay {
+                            if highlighted || (source == nil && selected == tile.value) {
+                                RoundedRectangle(cornerRadius: 8).strokeBorder(.yellow, lineWidth: 4)
+                            }
+                        }
+                        .scaleEffect(reduceMotion ? 1 : lifted ? 1.12 : highlighted ? 0.91 : 1)
+                        .shadow(color: .black.opacity(lifted ? 0.35 : 0), radius: 7, y: 5)
+                        .animation(reduceMotion ? nil : .easeOut(duration: 0.13), value: highlighted)
+                        .offset(lifted ? drag?.translation ?? .zero : .zero)
+                        .animation(reduceMotion ? nil : .spring(response: 0.29, dampingFraction: 0.76), value: lifted)
                         .offset(x: inset + CGFloat(index % columns) * (size + spacing),
                                 y: inset + CGFloat(index / columns) * (size + spacing))
-                        .zIndex(tile.value == 0 ? 0 : 1)
+                        .zIndex(lifted ? 3 : tile.value == 0 ? 0 : 1)
                         .accessibilitySortPriority(Double(game.tiles.count - index))
                     }
                 }
                 .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .topLeading)
                 .id(shuffleCount)
                 .transition(revealTransition)
+
+                if tipping && !expired {
+                    Color.clear
+                        .contentShape(Rectangle())
+                        .gesture(swapDrag(grid))
+                        .accessibilityHidden(true)
+                }
 
                 RoundedRectangle(cornerRadius: 18)
                     .strokeBorder(PuzzlePalette.accent, lineWidth: 4)
@@ -239,9 +238,16 @@ struct PuzzleView: View {
         .disabled(game.hasWon || expired)
     }
 
-    private func isTarget(_ tile: Tile) -> Bool {
-        guard let selected else { return true }
-        return selected == tile.value || game.canSwap(selected, tile.value)
+    private func swapDrag(_ grid: SwapGrid) -> some Gesture {
+        DragGesture(minimumDistance: 0)
+            .updating($drag) { value, state, _ in state = value }
+            .onEnded { value in
+                guard tipping, !expired, !game.hasWon,
+                      let start = grid.index(at: value.startLocation),
+                      let end = grid.index(at: value.location),
+                      start != end, game.tiles[start].value != 0 else { return }
+                move(game.tiles[end], from: game.tiles[start].value)
+            }
     }
 
     private func cancelTip() {
@@ -249,17 +255,17 @@ struct PuzzleView: View {
         selected = nil
     }
 
-    private func move(_ tile: Tile) {
+    private func move(_ tile: Tile, from source: Int? = nil) {
         guard !expired else { return }
-        if tipping && (selected == nil || selected == tile.value) {
-            selected = selected == nil ? tile.value : nil
+        if tipping && source == nil && (selected == nil || selected == tile.value) {
+            selected = selected == nil && tile.value != 0 ? tile.value : nil
             return
         }
         let moved = withAnimation(reduceMotion ? nil : .spring(response: 0.26, dampingFraction: 0.82)) {
-            if let selected {
+            if let selected = source ?? selected {
                 let swapped = game.swapNumbers(selected, tile.value)
-                cancelTip()
-                if !swapped && !premium && used >= PuzzleGame.freeTips { offer = true }
+                self.selected = nil
+                if game.hasWon { cancelTip() }
                 return swapped
             }
             return game.moveTile(tile)
@@ -276,7 +282,7 @@ struct PuzzleView: View {
     }
 
     private func updateClock() {
-        if timed && isVisible && scenePhase == .active && !showGuide && !offer && !checkout && !game.hasWon {
+        if timed && isVisible && scenePhase == .active && !showGuide && !game.hasWon {
             countdownTimer.resumeTimer()
         } else {
             countdownTimer.pause()
@@ -296,4 +302,20 @@ private struct TilePressStyle: ButtonStyle {
 
 #Preview {
     PuzzleView(columns: 3, timed: false)
+}
+
+struct SwapGrid {
+    let columns: Int
+    let size: CGFloat
+    let spacing: CGFloat
+    let inset: CGFloat
+
+    func index(at point: CGPoint) -> Int? {
+        let pitch = size + spacing
+        let width = pitch * CGFloat(columns) - spacing
+        let x = point.x - inset
+        let y = point.y - inset
+        guard size > 0, x >= 0, y >= 0, x < width, y < width else { return nil }
+        return Int((y + spacing / 2) / pitch) * columns + Int((x + spacing / 2) / pitch)
+    }
 }

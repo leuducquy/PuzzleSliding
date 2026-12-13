@@ -102,3 +102,48 @@ final class PuzzleSlidingUITests: XCTestCase {
         }
     }
 }
+
+extension PuzzleSlidingUITests {
+    func testDragSwap() {
+        let app = XCUIApplication()
+        app.launchArguments += ["-AppleLanguages", "(en)"]
+        app.launch()
+        let prompt = XCUIApplication(bundleIdentifier: "com.apple.springboard").buttons["Ask App Not to Track"]
+        if prompt.waitForExistence(timeout: 3) { prompt.tap() }
+        if app.navigationBars["3 × 3"].exists {
+            app.navigationBars.buttons.firstMatch.tap()
+        }
+        XCTAssertTrue(app.buttons["4 × 4"].waitForExistence(timeout: 5))
+        app.buttons["4 × 4"].tap()
+        let tip = app.buttons.matching(NSPredicate(format: "label CONTAINS %@", "Swap tip")).firstMatch
+        XCTAssertTrue(tip.waitForExistence(timeout: 5))
+        let tiles = (1...15).map { app.buttons[String($0)] }
+        let source = tiles[0]
+        let start = source.frame
+        let target = tiles.dropFirst().first { tile in
+            let dx = abs(tile.frame.midX - start.midX)
+            let dy = abs(tile.frame.midY - start.midY)
+            return min(dx, dy) > 5 && abs(dx - dy) > 5
+        }!
+        let destination = target.frame
+        tip.tap()
+        let turnOff = app.buttons["Turn off Swap Tip"]
+        XCTAssertTrue(turnOff.waitForExistence(timeout: 3))
+        let center = CGVector(dx: 0.5, dy: 0.5)
+        for (expectedSource, expectedTarget) in [(destination, start), (start, destination)] {
+            source.coordinate(withNormalizedOffset: center).press(forDuration: 0.2,
+                thenDragTo: target.coordinate(withNormalizedOffset: center))
+            let settled = NSPredicate { _, _ in
+                let a = source.frame
+                let b = target.frame
+                return abs(a.midX - expectedSource.midX) < 2 && abs(a.midY - expectedSource.midY) < 2
+                    && abs(b.midX - expectedTarget.midX) < 2 && abs(b.midY - expectedTarget.midY) < 2
+            }
+            let swapped = XCTNSPredicateExpectation(predicate: settled, object: app)
+            wait(for: [swapped], timeout: 5)
+            XCTAssertTrue(turnOff.exists)
+        }
+        turnOff.tap()
+        XCTAssertTrue(tip.waitForExistence(timeout: 4))
+    }
+}

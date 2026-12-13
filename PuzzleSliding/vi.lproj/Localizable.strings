@@ -36,10 +36,8 @@
 "Time left" = "Còn lại";
 "Slide tiles next to the empty space. Arrange the numbers in order from left to right, top to bottom, with the empty space at the bottom right." = "Chạm vào ô cạnh ô trống để trượt. Xếp các số tăng dần từ trái sang phải, từ trên xuống dưới và để ô trống ở góc dưới bên phải.";
 "tip" = "Mẹo đổi chỗ";
-"tipCancel" = "Hủy đổi chỗ";
-"tipStart" = "Chọn một số để đổi chỗ.";
-"tipTarget" = "Chọn số sáng cùng hàng, cột hoặc đường chéo. Chạm lại số đã chọn để bỏ chọn.";
-"tipEmpty" = "Đã hết lượt đổi chỗ miễn phí";
-"tipBuy" = "Xem gói nâng cấp";
-"tipBenefits" = "Gỡ quảng cáo và đổi chỗ không giới hạn ở mọi cấp độ, cả khi tính giờ và thư giãn.";
-"tipGuide" = "Bạn có 3 lượt đổi chỗ miễn phí dùng chung cho mọi bàn. Chọn hai số cùng hàng, cột hoặc đường chéo. Sau số lượt đổi lẻ, nếu ô trống đúng vị trí và chỉ còn hai số sai, game sẽ tự đổi chúng để hoàn thành bàn.";
+"tipCancel" = "Tắt Mẹo đổi chỗ";
+"tipStart" = "Kéo một ô số và thả vào ô bất kỳ để đổi chỗ.";
+"tipTarget" = "Chọn ô đích để đổi chỗ.";
+"removeAdsBenefits" = "Mua một lần để gỡ quảng cáo vĩnh viễn trên mọi bàn chơi.";
+"tipGuide" = "Mẹo đổi chỗ miễn phí và không giới hạn trên mọi bàn ở cả hai chế độ. Bật một lần để kéo thả liên tục. Kéo một ô số đến ô bất kỳ, kể cả ô trống. Nếu việc đổi chỗ khiến bàn không thể giải bằng cách trượt, game sẽ tự sửa hai số cuối khi ô trống ở đúng vị trí.";

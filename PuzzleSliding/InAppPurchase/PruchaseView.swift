@@ -21,7 +21,7 @@ struct PurchaseView: View {
                 .foregroundColor(Color.white)
                 .shadow(radius: 10)
 
-            Text("tipBenefits")
+            Text("removeAdsBenefits")
                 .foregroundColor(.white)
                 .multilineTextAlignment(.center)
 

@@ -21,10 +21,8 @@
 "gotIt"="Got it!";
 "newGame"="Start";
 "tip" = "Swap tip";
-"tipCancel" = "Cancel swap";
-"tipStart" = "Choose a number to swap.";
-"tipTarget" = "Choose a bright number in the same row, column or diagonal. Tap the first number again to deselect it.";
-"tipEmpty" = "No free swaps left";
-"tipBuy" = "View upgrade";
-"tipBenefits" = "Remove ads and unlock unlimited swaps on every board in timed and relaxed modes.";
-"tipGuide" = "You have 3 free swaps across all boards. Pick two numbers in the same row, column or diagonal. After an odd number of swaps, the game fixes the last two misplaced numbers when the empty space is in its final position.";
+"tipCancel" = "Turn off Swap Tip";
+"tipStart" = "Drag a number onto any other tile or the empty space.";
+"tipTarget" = "Choose a destination.";
+"removeAdsBenefits" = "Pay once to remove ads permanently on every board.";
+"tipGuide" = "Swap Tip is free and unlimited on every board in both modes. Turn it on once to make consecutive swaps. Drag a number to any position, including the empty space. If a swap makes the puzzle unsolvable by sliding, the game fixes the last two misplaced numbers when the empty space is in its final position.";
