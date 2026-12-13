@@ -21,6 +21,10 @@ struct PurchaseView: View {
                 .foregroundColor(Color.white)
                 .shadow(radius: 10)
 
+            Text("tipBenefits")
+                .foregroundColor(.white)
+                .multilineTextAlignment(.center)
+
             if isPurchasing {
                 ProgressView("Processing...")
                     .foregroundColor(.yellow)

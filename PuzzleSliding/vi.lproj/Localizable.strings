@@ -35,3 +35,11 @@
 "Best" = "Kỷ lục";
 "Time left" = "Còn lại";
 "Slide tiles next to the empty space. Arrange the numbers in order from left to right, top to bottom, with the empty space at the bottom right." = "Chạm vào ô cạnh ô trống để trượt. Xếp các số tăng dần từ trái sang phải, từ trên xuống dưới và để ô trống ở góc dưới bên phải.";
+"tip" = "Mẹo đổi chỗ";
+"tipCancel" = "Hủy đổi chỗ";
+"tipStart" = "Chọn một số để đổi chỗ.";
+"tipTarget" = "Chọn số sáng cùng hàng, cột hoặc đường chéo. Chạm lại số đã chọn để bỏ chọn.";
+"tipEmpty" = "Đã hết lượt đổi chỗ miễn phí";
+"tipBuy" = "Xem gói nâng cấp";
+"tipBenefits" = "Gỡ quảng cáo và đổi chỗ không giới hạn ở mọi cấp độ, cả khi tính giờ và thư giãn.";
+"tipGuide" = "Bạn có 3 lượt đổi chỗ miễn phí dùng chung cho mọi bàn. Chọn hai số cùng hàng, cột hoặc đường chéo. Sau số lượt đổi lẻ, nếu ô trống đúng vị trí và chỉ còn hai số sai, game sẽ tự đổi chúng để hoàn thành bàn.";

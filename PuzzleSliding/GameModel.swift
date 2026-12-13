@@ -12,6 +12,10 @@ final class PuzzleGame: ObservableObject {
     @Published private(set) var bestMoves: Int?
     @Published private(set) var hasWon = false
 
+    static let freeTips = 3
+    static let tipsKey = "tipsUsed"
+    private var oddSwaps = false
+
     let columns: Int
     private let defaults: UserDefaults
     private let recordsKey: String
@@ -45,6 +49,7 @@ final class PuzzleGame: ObservableObject {
         }
 
         tiles = board
+        oddSwaps = false
         moves = 0
         hasWon = false
     }
@@ -57,7 +62,37 @@ final class PuzzleGame: ObservableObject {
               neighbors(of: empty).contains(index) else { return false }
 
         tiles.swapAt(empty, index)
+        return finishMove()
+    }
+
+    func canSwap(_ first: Int, _ second: Int) -> Bool {
+        guard first != second, first != 0, second != 0,
+              let a = tiles.firstIndex(where: { $0.value == first }),
+              let b = tiles.firstIndex(where: { $0.value == second }) else { return false }
+        let dx = abs(a % columns - b % columns)
+        let dy = abs(a / columns - b / columns)
+        return dx == 0 || dy == 0 || dx == dy
+    }
+
+    func swapNumbers(_ first: Int, _ second: Int) -> Bool {
+        let used = defaults.integer(forKey: Self.tipsKey)
+        let unlimited = defaults.bool(forKey: Constants.AppKey.AdRemoves)
+        guard !hasWon, unlimited || used < Self.freeTips, canSwap(first, second),
+              let a = tiles.firstIndex(where: { $0.value == first }),
+              let b = tiles.firstIndex(where: { $0.value == second }) else { return false }
+        if !unlimited { defaults.set(used + 1, forKey: Self.tipsKey) }
+        tiles.swapAt(a, b)
+        oddSwaps.toggle()
+        return finishMove()
+    }
+
+    private func finishMove() -> Bool {
         moves += 1
+        // An odd number of transpositions makes the normal goal unreachable by sliding.
+        if oddSwaps && tiles.last?.value == 0 {
+            let wrong = tiles.indices.dropLast().filter { tiles[$0].value != $0 + 1 }
+            if wrong.count == 2 { tiles.swapAt(wrong[0], wrong[1]) }
+        }
         if tiles.last?.value == 0 && tiles.dropLast().enumerated().allSatisfy({ $0.element.value == $0.offset + 1 }) {
             hasWon = true
             points += columns - 2

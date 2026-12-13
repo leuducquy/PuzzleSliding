@@ -13,14 +13,28 @@ class PurchaseManager: ObservableObject {
 
 
     @Published var products: [Product] = []
-    @Published var purchasedProducts: [Product] = []
+
     @Published var purchaseError: PurchaseError?
     
 
-    init() {
-        Task {
-            await fetchProducts()
+    static func observePurchases() async {
+        for await result in Transaction.updates {
+            guard case .verified(let transaction) = result,
+                  transaction.productID == Constants.AppKey.ProductId else { continue }
+            UserDefaults.standard.set(transaction.revocationDate == nil, forKey: Constants.AppKey.AdRemoves)
+            await transaction.finish()
         }
+    }
+
+    static func refreshAccess() async {
+        for await result in Transaction.currentEntitlements {
+            guard case .verified(let transaction) = result,
+                  transaction.productID == Constants.AppKey.ProductId,
+                  transaction.revocationDate == nil else { continue }
+            UserDefaults.standard.set(true, forKey: Constants.AppKey.AdRemoves)
+            return
+        }
+        UserDefaults.standard.set(false, forKey: Constants.AppKey.AdRemoves)
     }
     
     // Fetch in-app purchase products from App Store
@@ -71,34 +85,20 @@ class PurchaseManager: ObservableObject {
     
     // Handle a completed purchase
     func handlePurchased(transaction: StoreKit.Transaction, onCompletion: @escaping () -> Void) {
-        print("Purchased \(transaction.productID)")
-        if let purchasedProduct = products.first(where: { $0.id == transaction.productID }) {
-            purchasedProducts.append(purchasedProduct)
-            onCompletion()
-        }
-        
-        // Finish the transaction
-        Task {
-            await transaction.finish()
-            
-        }
+        guard transaction.productID == Constants.AppKey.ProductId,
+              transaction.revocationDate == nil else { return }
+        UserDefaults.standard.set(true, forKey: Constants.AppKey.AdRemoves)
+        onCompletion()
+        Task { await transaction.finish() }
     }
-    
-    // Restore purchases
+
     func restorePurchases(onCompletion: @escaping () -> Void) async {
         do {
-            for await result in Transaction.currentEntitlements {
-                switch result {
-                case .verified(let transaction):
-                    handlePurchased(transaction: transaction,onCompletion: onCompletion)
-                case .unverified(_, _):
-                
-                    print("Unverified transaction.")
-                }
-            }
+            try await AppStore.sync()
+            await Self.refreshAccess()
+            if Constants.isAdsRemoved { onCompletion() }
         } catch {
-           
-            print("Failed to restore purchases: \(error)")
+            purchaseError = PurchaseError(error: error)
         }
     }
 }

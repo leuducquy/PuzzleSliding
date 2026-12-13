@@ -18,10 +18,12 @@ struct PuzzleSlidingApp: App {
     var body: some Scene {
         WindowGroup {
             ContentView()
+                .task { await PurchaseManager.observePurchases() }
                 .task(id: scenePhase) {
                     guard scenePhase == .active, !didStartServices else { return }
                     didStartServices = true
 
+                    await PurchaseManager.refreshAccess()
                     if ATTrackingManager.trackingAuthorizationStatus == .notDetermined {
                         _ = await ATTrackingManager.requestTrackingAuthorization()
                     }

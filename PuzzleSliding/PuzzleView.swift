@@ -5,6 +5,12 @@ struct PuzzleView: View {
     @StateObject private var game: PuzzleGame
     @StateObject private var interstitial = InterstitialViewModel()
     @StateObject private var countdownTimer = CountdownTimer(300)
+    @AppStorage(Constants.AppKey.AdRemoves) private var premium = false
+    @AppStorage(PuzzleGame.tipsKey) private var used = 0
+    @State private var tipping = false
+    @State private var selected: Int?
+    @State private var offer = false
+    @State private var checkout = false
     @State private var showGuide = false
     @State private var isVisible = false
     @State private var shuffleCount = 0
@@ -40,13 +46,41 @@ struct PuzzleView: View {
                 } else if expired {
                     Label("Time’s up", systemImage: "timer")
                         .font(.headline)
+                } else if tipping {
+                    Text(LocalizedStringKey(selected == nil ? "tipStart" : "tipTarget"))
+                        .font(.subheadline)
+                        .multilineTextAlignment(.center)
                 } else if game.moves == 0 {
                     Text("Tap a tile next to the empty space.")
                         .font(.subheadline)
                         .multilineTextAlignment(.center)
                 }
 
+                if !game.hasWon && !expired {
+                    Button {
+                        if tipping {
+                            cancelTip()
+                        } else if premium || used < PuzzleGame.freeTips {
+                            tipping = true
+                        } else {
+                            offer = true
+                        }
+                    } label: {
+                        HStack {
+                            Label(LocalizedStringKey(tipping ? "tipCancel" : "tip"), systemImage: tipping ? "xmark.circle" : "lightbulb.fill")
+                            if !tipping {
+                                Text(verbatim: premium ? "∞" : "\(max(0, PuzzleGame.freeTips - used))/\(PuzzleGame.freeTips)")
+                                    .monospacedDigit()
+                            }
+                        }
+                        .frame(maxWidth: .infinity, minHeight: 36)
+                    }
+                    .buttonStyle(.bordered)
+                    .tint(PuzzlePalette.accent)
+                }
+
                 Button {
+                    cancelTip()
                     countdownTimer.pause()
                     interstitial.beforeNewGame(moves: game.moves, finished: game.hasWon || expired) {
                         withAnimation(reduceMotion ? nil : .easeInOut(duration: 0.24)) {
@@ -70,7 +104,7 @@ struct PuzzleView: View {
                 }
                 .buttonStyle(.borderedProminent)
 
-                if !Constants.isAdsRemoved {
+                if !premium {
                     NavigationLink(destination: PurchaseView()) {
                         Text("removeAds")
                             .font(.footnote)
@@ -97,10 +131,19 @@ struct PuzzleView: View {
                 }
             }
         }
+        .navigationDestination(isPresented: $checkout) { PurchaseView() }
+        .alert("tipEmpty", isPresented: $offer) {
+            Button("tipBuy") { checkout = true }
+            Button("later", role: .cancel) {}
+        } message: {
+            Text("tipBenefits")
+        }
+        .onChange(of: offer) { _ in updateClock() }
+        .onChange(of: checkout) { _ in updateClock() }
         .alert("guideTitle", isPresented: $showGuide) {
             Button("gotIt", role: .cancel) {}
         } message: {
-            Text("Slide tiles next to the empty space. Arrange the numbers in order from left to right, top to bottom, with the empty space at the bottom right.")
+            Text("Slide tiles next to the empty space. Arrange the numbers in order from left to right, top to bottom, with the empty space at the bottom right.") + Text("\n\n") + Text("tipGuide")
         }
         .onAppear {
             isVisible = true
@@ -164,6 +207,13 @@ struct PuzzleView: View {
                                 } label: {
                                     PuzzleTileFace(value: tile.value)
                                 }
+                                .overlay {
+                                    if selected == tile.value {
+                                        RoundedRectangle(cornerRadius: 8).strokeBorder(.yellow, lineWidth: 4)
+                                    }
+                                }
+                                .opacity(isTarget(tile) ? 1 : 0.4)
+                                .disabled(!isTarget(tile))
                                 .buttonStyle(TilePressStyle(reduceMotion: reduceMotion))
                                 .accessibilityLabel(Text("\(tile.value)"))
                             }
@@ -189,10 +239,30 @@ struct PuzzleView: View {
         .disabled(game.hasWon || expired)
     }
 
+    private func isTarget(_ tile: Tile) -> Bool {
+        guard let selected else { return true }
+        return selected == tile.value || game.canSwap(selected, tile.value)
+    }
+
+    private func cancelTip() {
+        tipping = false
+        selected = nil
+    }
+
     private func move(_ tile: Tile) {
         guard !expired else { return }
+        if tipping && (selected == nil || selected == tile.value) {
+            selected = selected == nil ? tile.value : nil
+            return
+        }
         let moved = withAnimation(reduceMotion ? nil : .spring(response: 0.26, dampingFraction: 0.82)) {
-            game.moveTile(tile)
+            if let selected {
+                let swapped = game.swapNumbers(selected, tile.value)
+                cancelTip()
+                if !swapped && !premium && used >= PuzzleGame.freeTips { offer = true }
+                return swapped
+            }
+            return game.moveTile(tile)
         }
         guard moved else { return }
         if game.hasWon {
@@ -206,7 +276,7 @@ struct PuzzleView: View {
     }
 
     private func updateClock() {
-        if timed && isVisible && scenePhase == .active && !showGuide && !game.hasWon {
+        if timed && isVisible && scenePhase == .active && !showGuide && !offer && !checkout && !game.hasWon {
             countdownTimer.resumeTimer()
         } else {
             countdownTimer.pause()
