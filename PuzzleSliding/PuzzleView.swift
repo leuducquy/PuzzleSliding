@@ -66,8 +66,7 @@ struct PuzzleView: View {
                               systemImage: tipping ? "xmark.circle" : "lightbulb.fill")
                             .frame(maxWidth: .infinity, minHeight: 36)
                     }
-                    .buttonStyle(.bordered)
-                    .tint(PuzzlePalette.accent)
+                    .buttonStyle(GameButtonStyle(kind: .secondary))
                 }
 
                 Button {
@@ -85,15 +84,14 @@ struct PuzzleView: View {
                 } label: {
                     Label {
                         Text("New game")
-                            .foregroundStyle(.white)
                             .fontWeight(.bold)
                     } icon: {
                         Image(systemName: "shuffle")
-                            .foregroundStyle(.yellow)
+                            .foregroundStyle(PuzzlePalette.gold)
                     }
                     .frame(maxWidth: .infinity, minHeight: 44)
                 }
-                .buttonStyle(.borderedProminent)
+                .buttonStyle(GameButtonStyle(kind: .primary))
 
                 if !premium {
                     NavigationLink(destination: PurchaseView()) {

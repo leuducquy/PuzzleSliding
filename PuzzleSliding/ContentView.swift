@@ -41,18 +41,16 @@ struct ContentView: View {
                     NavigationLink {
                         PuzzleView(columns: 3, timed: timed)
                     } label: {
-                      
                         Label {
                             Text("Play 3 × 3")
-                                .foregroundStyle(.white)
+                                .fontWeight(.bold)
                         } icon: {
                             Image(systemName: "shuffle")
-                                .foregroundStyle(.yellow)
+                                .foregroundStyle(PuzzlePalette.gold)
                         }
-                            
-                            .frame(maxWidth: .infinity, minHeight: 44)
+                        .frame(maxWidth: .infinity, minHeight: 44)
                     }
-                    .buttonStyle(.borderedProminent)
+                    .buttonStyle(GameButtonStyle(kind: .primary))
 
                     VStack(spacing: 12) {
                         Text("Choose a larger board")
@@ -83,10 +81,69 @@ struct ContentView: View {
                     Text("\(size) × \(size)")
                         .frame(maxWidth: .infinity, minHeight: 34)
                 }
-                .buttonStyle(.bordered)
+                .buttonStyle(GameButtonStyle(kind: .secondary))
             }
         }
     }
+}
+
+enum GameButtonKind: Equatable {
+    case primary
+    case secondary
+    case subtle
+}
+
+struct GameButtonStyle: ButtonStyle {
+    let kind: GameButtonKind
+
+    func makeBody(configuration: Configuration) -> some View {
+        configuration.label
+            .fontWeight(kind == .primary ? .bold : .semibold)
+            .foregroundStyle(foregroundColor)
+            .padding(.horizontal, 16)
+            .background {
+                RoundedRectangle(cornerRadius: kind == .primary ? 24 : 16, style: .continuous)
+                    .fill(backgroundColor(pressed: configuration.isPressed))
+                    .overlay {
+                        RoundedRectangle(cornerRadius: kind == .primary ? 24 : 16, style: .continuous)
+                            .strokeBorder(borderColor, lineWidth: kind == .primary ? 1 : 1.5)
+                    }
+                    .shadow(color: shadowColor, radius: configuration.isPressed ? 1 : 3,
+                            x: 0, y: configuration.isPressed ? 1 : 3)
+            }
+            .offset(y: configuration.isPressed ? 2 : 0)
+            .animation(.easeOut(duration: 0.12), value: configuration.isPressed)
+    }
+
+    private var foregroundColor: Color {
+        switch kind {
+        case .primary: return .white
+        case .secondary, .subtle: return PuzzlePalette.ink
+        }
+    }
+
+    private func backgroundColor(pressed: Bool) -> Color {
+        switch kind {
+        case .primary: return pressed ? PuzzlePalette.woodShadow : PuzzlePalette.wood
+        case .secondary: return pressed ? PuzzlePalette.wood : PuzzlePalette.woodLight
+        case .subtle: return pressed ? PuzzlePalette.woodLight : PuzzlePalette.background
+        }
+    }
+
+    private var borderColor: Color {
+        kind == .primary ? PuzzlePalette.woodHighlight.opacity(0.7) : PuzzlePalette.woodShadow.opacity(0.3)
+    }
+
+    private var shadowColor: Color {
+        kind == .primary ? PuzzlePalette.woodShadow.opacity(0.28) : PuzzlePalette.woodShadow.opacity(0.12)
+    }
+}
+
+extension PuzzlePalette {
+    static let woodLight = Color(red: 0.91, green: 0.75, blue: 0.56)
+    static let woodShadow = Color(red: 0.43, green: 0.25, blue: 0.14)
+    static let woodHighlight = Color(red: 0.98, green: 0.85, blue: 0.67)
+    static let gold = Color(red: 1.0, green: 0.78, blue: 0.18)
 }
 
 struct PuzzleTileFace: View {
